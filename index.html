@@ -160,8 +160,15 @@ input:focus,select:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 4px r
 .plan li{margin:6px 0;padding:10px 14px 10px 40px;background:#f5f9ff;border-radius:12px;position:relative}
 .plan li::before{content:"✓";position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:6px;background:var(--teal);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
 .disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed #bfdbfe;padding-top:12px;margin-top:14px}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 16px 30px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 16px 30px;max-width:980px;margin:0 auto}
 footer a{color:var(--p);font-weight:600}
+.author{display:inline-flex;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 20px;box-shadow:var(--shadow);margin-bottom:12px;color:var(--ink);font-size:14px;line-height:1.5}
+.author b{font-size:16px}
+.author .av{flex:none;width:52px;height:52px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:24px}
+.author .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal)}
+.author.big{display:flex;background:var(--p-xl);box-shadow:none;border:0;margin:0}
+.credit{display:none}
+@media print{.credit{display:block;font-size:12px;color:var(--muted);margin-top:8px}}
 /* Tra cứu – chi tiết – so sánh */
 .filters{display:grid;grid-template-columns:2fr 1.3fr 1.3fr 1.2fr;gap:10px;margin:14px 0 16px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -180,6 +187,13 @@ footer a{color:var(--p);font-weight:600}
 .dsec p:last-child{margin:0}
 .badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700}
 .badge.vh{background:#d1fae5;color:#047857} .badge.h{background:#dbeafe;color:#1d4ed8} .badge.n{background:#f1f5f9;color:var(--muted)}
+.badge.ai0{background:#e0e7ff;color:#3730a3} .badge.ai1{background:#dcfce7;color:#15803d} .badge.ai2{background:#fef3c7;color:#b45309} .badge.ai3{background:#ffe4e6;color:#be123c}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill.link{cursor:pointer} .pill.link:hover{background:var(--p);color:#fff}
+.name.link{cursor:pointer;color:var(--p);font-weight:600}
+.ailv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.aibox{border-radius:14px;padding:14px;margin-top:14px;border:1px solid var(--line);background:linear-gradient(135deg,#eef2ff,#ecfdf5)}
+.aibox h4{margin:0 0 6px;color:var(--navy)}
 /* Hướng dẫn */
 .gsteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gstep{display:flex;gap:12px;align-items:flex-start;background:var(--p-xl);border-radius:14px;padding:14px}
@@ -222,7 +236,7 @@ ol.guide li{margin:8px 0}
   .topbar h1{font-size:16px}
   .topbar .logo{width:34px;height:34px;border-radius:10px}
   /* Thanh điều hướng dưới đáy */
-  .tnav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,64,175,.08)}
+  .tnav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,64,175,.08)}
   .tnav button{flex-direction:column;gap:2px;background:none;border:0;color:var(--muted);border-radius:12px;padding:6px 4px;font-size:12px}
   .tnav button .ic{font-size:22px}
   .tnav button.on{color:var(--p);background:var(--p-xl)}
@@ -280,15 +294,25 @@ ol.guide li{margin:8px 0}
   </div>
   <nav class="tnav noprint" aria-label="Điều hướng chính">
     <button data-go="home"><span class="ic" aria-hidden="true">🏠</span><span>Trang đầu</span></button>
-    <button data-go="lib"><span class="ic" aria-hidden="true">🔎</span><span>Tra cứu nghề</span></button>
+    <button data-go="lib"><span class="ic" aria-hidden="true">🔎</span><span>Tra cứu</span></button>
     <button data-go="cmp"><span class="ic" aria-hidden="true">⚖️</span><span>So sánh <span id="cmpN"></span></span></button>
+    <button data-go="ai"><span class="ic" aria-hidden="true">🤖</span><span>Xu hướng</span></button>
     <button data-go="help"><span class="ic" aria-hidden="true">📘</span><span>Hướng dẫn</span></button>
   </nav>
 </header>
 <main id="app"></main>
 <footer class="noprint">
-  Công cụ hỗ trợ định hướng nghề nghiệp · Kết quả mang tính tham khảo ·
-  <a href="#" id="teacherLink">Dành cho giáo viên</a>
+  <div class="author">
+    <div class="av" aria-hidden="true">✍️</div>
+    <div>
+      <div class="lbl">Người biên soạn</div>
+      <b>ThS. Dương Thị Thu Hiền</b>
+      <div>Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</div>
+      <div>📞 Điện thoại: <a href="tel:0353036999">035.3036.999</a></div>
+    </div>
+  </div>
+  <div class="fnote">Công cụ hỗ trợ định hướng nghề nghiệp · Kết quả mang tính tham khảo ·
+  <a href="#" id="teacherLink">Dành cho giáo viên</a></div>
 </footer>
 
 <script type="text/plain" id="gsCode">/**
@@ -598,7 +622,7 @@ const DETAIL = {
  'Hành chính – Quản lý nhà nước':{cv:['Tham mưu, soạn thảo văn bản','Quản lý hồ sơ, thủ tục hành chính','Thực hiện chính sách tại địa phương'],noi:'UBND các cấp, sở, ban, ngành',tv:{m:'Ổn định',t:'Tuyển dụng qua thi công chức, cạnh tranh.'},tr:['Các học viện, trường đại học có ngành Quản lý nhà nước / Hành chính học (xem danh sách tuyển sinh năm hiện hành)']},
  'Quản trị kinh doanh':{cv:['Lập kế hoạch kinh doanh','Quản lý nhóm, dự án','Phân tích thị trường, bán hàng'],noi:'Mọi doanh nghiệp, tự khởi nghiệp',tv:{m:'Cao',t:'Ngành rộng, linh hoạt nhưng nhiều người học.'},tr:['ĐH Kinh tế Quốc dân','ĐH Ngoại thương','ĐH Kinh tế TP.HCM']},
  'Marketing – Truyền thông số':{cv:['Lên chiến dịch quảng cáo','Quản lý mạng xã hội, nội dung','Nghiên cứu khách hàng'],noi:'Agency quảng cáo, phòng marketing doanh nghiệp',tv:{m:'Rất cao',t:'Doanh nghiệp đẩy mạnh bán hàng trên nền tảng số.'},tr:['ĐH Kinh tế Quốc dân','ĐH Thương mại','ĐH Tài chính – Marketing']},
- 'Kế toán – Kiểm toán':{cv:['Ghi sổ, lập báo cáo tài chính','Kê khai thuế','Kiểm tra, kiểm toán số liệu'],noi:'Mọi doanh nghiệp, công ty kiểm toán, cơ quan thuế',tv:{m:'Ổn định',t:'Doanh nghiệp nào cũng cần kế toán.'},tr:['Học viện Tài chính','ĐH Kinh tế Quốc dân','ĐH Kinh tế TP.HCM']},
+ 'Kế toán – Kiểm toán':{cv:['Ghi sổ, lập báo cáo tài chính','Kê khai thuế','Kiểm tra, kiểm toán số liệu'],noi:'Mọi doanh nghiệp, công ty kiểm toán, cơ quan thuế',tv:{m:'Ổn định',t:'Doanh nghiệp nào cũng cần kế toán, nhưng việc ghi sổ, nhập liệu đang được AI tự động hóa – cần thêm kỹ năng phân tích.'},tr:['Học viện Tài chính','ĐH Kinh tế Quốc dân','ĐH Kinh tế TP.HCM']},
  'Tài chính – Ngân hàng':{cv:['Tư vấn, chăm sóc khách hàng ngân hàng','Thẩm định tín dụng, cho vay','Phân tích đầu tư'],noi:'Ngân hàng, công ty chứng khoán, bảo hiểm, fintech',tv:{m:'Cao',t:'Ngân hàng số, fintech phát triển nhanh.'},tr:['Học viện Ngân hàng','ĐH Ngân hàng TP.HCM','Học viện Tài chính']},
  'Logistics – Quản lý chuỗi cung ứng':{cv:['Điều phối vận chuyển hàng hóa','Làm thủ tục hải quan, xuất nhập khẩu','Quản lý kho'],noi:'Công ty logistics, cảng biển, doanh nghiệp xuất nhập khẩu',tv:{m:'Rất cao',t:'Thương mại điện tử và xuất khẩu tăng mạnh.'},tr:['ĐH Ngoại thương','ĐH Giao thông vận tải','ĐH Hàng hải Việt Nam']},
  'Thương mại điện tử':{cv:['Vận hành gian hàng trên sàn TMĐT','Chạy quảng cáo, livestream bán hàng','Phân tích dữ liệu khách hàng'],noi:'Sàn TMĐT, doanh nghiệp bán lẻ, tự kinh doanh online',tv:{m:'Rất cao',t:'Việt Nam thuộc nhóm thị trường TMĐT tăng nhanh nhất khu vực.'},tr:['ĐH Thương mại','ĐH Kinh tế Quốc dân','ĐH Kinh tế – Luật (ĐHQG TP.HCM)']},
@@ -670,7 +694,7 @@ const PAGES = buildPages();
 function go(fn){
   document.body.classList.remove('quiz');
   fn();
-  const v = {renderWelcome:'home', renderLibrary:'lib', renderGuide:'help'}[fn.name] || (String(fn).includes('renderCompare')?'cmp':'');
+  const v = {renderWelcome:'home', renderLibrary:'lib', renderTrends:'ai', renderGuide:'help'}[fn.name] || (String(fn).includes('renderCompare')?'cmp':'');
   $$('.tnav button').forEach(b=>b.classList.toggle('on', b.dataset.go===v));
   window.scrollTo({top:0, behavior:'instant'});
 }
@@ -705,8 +729,13 @@ function renderWelcome(){
   <div class="card">
     <div class="feat"><div class="ico" style="background:#dbeafe">🔎</div><div style="flex:1"><b>Thư viện nghề nghiệp</b><p class="muted" style="margin:2px 0 0">${CAREERS.length} ngành thuộc ${GROUPS.length} lĩnh vực: công việc, nơi làm việc, triển vọng, môn học, tổ hợp, trường đào tạo. So sánh tối đa 3 ngành.</p></div></div>
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="bLibW">Mở thư viện nghề nghiệp →</button></div>
+  </div>
+  <div class="card">
+    <div class="feat"><div class="ico" style="background:#e0e7ff">🤖</div><div style="flex:1"><b>Nghề nghiệp trong thời đại AI</b><p class="muted" style="margin:2px 0 0">Nghề nào tăng, nghề nào giảm đến năm 2032 theo báo cáo của Diễn đàn Kinh tế Thế giới (WEF)? Mỗi ngành đều có nhãn tác động của AI và 7 kỹ năng tương lai bạn cần rèn luyện.</p></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="bAiW">Xem xu hướng nghề nghiệp →</button></div>
   </div>`;
   $('#bLibW').onclick = ()=>go(renderLibrary);
+  $('#bAiW').onclick = ()=>go(renderTrends);
   $('#bGuide').onclick = ()=>go(renderGuide);
   $('#bNew').onclick = ()=>{ st=newState(); save(); go(renderInfo); };
   if(resume) $('#bResume').onclick = ()=> go(()=>renderPage(st.page));
@@ -924,6 +953,9 @@ function buildPlan(r){
   const skills=[...new Set([...t1.s,...t2.s])].slice(0,4);
   nam.push(`Rèn các kỹ năng nghề cần có: ${esc(skills.join(', '))}.`);
   nam.push(TIPS[r.code[0]]);
+  nam.push('Học cách dùng AI có trách nhiệm: nhờ AI giải thích, gợi ý ý tưởng, luyện ngoại ngữ – luôn kiểm chứng thông tin và không đưa dữ liệu cá nhân lên AI.');
+  const risky=[t1,t2,t3].filter(c=>aiOf(c).lv===3);
+  if(risky.length) hk.push(`Ngành <b>${esc(risky[0].n)}</b> đang thay đổi mạnh vì AI: tìm hiểu xem công việc nào của ngành sẽ do AI làm, và học thêm một kỹ năng bổ trợ (dữ liệu, ngoại ngữ, giao tiếp…) để có lợi thế.`);
   nam.push('Làm lại bài khảo sát này sau 1 học kỳ để xem sở thích, năng lực của bạn thay đổi thế nào.');
   return {ngay, hk, nam};
 }
@@ -987,6 +1019,7 @@ function renderResult(r, isReview){
         <div class="top"><div><span class="name link" data-i="${t.idx}" title="Xem chi tiết ngành">${GICON[c.g]||''} ${esc(c.n)}</span><div class="grp">${esc(c.g)} · mã ${c.c}</div></div>
           <div class="match" style="color:${t.score>=75?'var(--ok)':t.score>=60?'var(--p2)':'var(--warn)'}">${t.score}% · ${matchLabel(t.score)}</div></div>
         <div class="mbar"><div style="width:${t.score}%"></div></div>
+        <div class="badges" style="margin-top:6px">${tvBadge(c.tv)}${aiBadge(c)}</div>
         <div style="margin-top:4px">${esc(c.d)}</div>
         <div style="margin-top:6px">${c.mon.map(m=>`<span class="pill">${SUBJ[m].split(' (')[0].split(' /')[0]}</span>`).join('')}${r.info.cap==='THPT'?c.k.map(k=>`<span class="pill t">${k}</span>`).join(''):''}</div>
         <div class="why">✔ ${t.why.join(' · ') || 'Phù hợp tổng thể'}${c.p?`<br>↳ Lối đi cao đẳng/nghề: ${esc(c.p)}`:''}</div>
@@ -1019,7 +1052,19 @@ function renderResult(r, isReview){
     <h4>⚡ Ngay trong tuần này</h4><ul>${r.plan.ngay.map(x=>`<li>${x}</li>`).join('')}</ul>
     <h4>📅 Trong học kỳ này</h4><ul>${r.plan.hk.map(x=>`<li>${x}</li>`).join('')}</ul>
     <h4>🏁 Trong năm học</h4><ul>${r.plan.nam.map(x=>`<li>${x}</li>`).join('')}</ul>
+  </div>
+
+  <div class="card keep">
+    <h3><span class="num">6</span>Sẵn sàng cho thời đại AI</h3>
+    <p>AI đang thay đổi nhiều nghề nghiệp. Dưới đây là mức tác động của AI tới 3 ngành phù hợp nhất với bạn:</p>
+    ${r.top.slice(0,3).map(t=>{const c=CAREERS[t.idx], a=aiOf(c); return `<div class="ailv"><div class="spread"><b>${esc(c.n)}</b><span class="badge ${a.cls}">${a.ic} ${a.t}</span></div><p class="muted" style="margin:6px 0 0">${esc(a.note)}</p></div>`;}).join('')}
+    <div class="aibox"><h4>💡 Dùng AI hiệu quả cho nhóm ${r.code[0]} – ${TYPES[r.code[0]].ten}</h4><p style="margin:0">${AITIP[r.code[0]]}</p></div>
+    <h4 style="color:var(--p);margin:16px 0 8px">Kỹ năng tương lai bạn nên rèn luyện</h4>
+    <div>${FSKILLS.map(s=>`<span class="pill" title="${s[2]}">${s[0]} ${s[1]}</span>`).join('')}</div>
+    <p class="muted noprint" style="margin-top:10px">Xem thêm mục <b>🤖 Xu hướng</b> để biết nghề nào tăng, nghề nào giảm trong những năm tới.</p>
+    <div class="disclaimer">${AI_SRC}</div>
     <div class="disclaimer">Kết quả được tính từ câu trả lời tự đánh giá của bạn, chỉ mang tính tham khảo. Sở thích và năng lực có thể thay đổi theo thời gian – hãy kết hợp với ý kiến của thầy cô, gia đình và trải nghiệm thực tế trước khi quyết định.</div>
+    <div class="credit">Công cụ “Khám phá nghề nghiệp phù hợp” – Người biên soạn: ThS. Dương Thị Thu Hiền, Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk · ĐT: 035.3036.999</div>
   </div>
 
   <div class="row noprint" style="justify-content:center;margin-bottom:10px">
@@ -1125,6 +1170,8 @@ function renderGuide(){
       <div class="dsec"><h4>🔤 Mã Holland (ví dụ: IRC)</h4><p>3 chữ cái là 3 nhóm sở thích mạnh nhất, xếp từ cao xuống thấp; chữ đầu tiên quan trọng nhất. Nghề phù hợp thường có mã trùng 2–3 chữ với bạn.</p></div>
       <div class="dsec"><h4>📊 Mức phù hợp (%)</h4><p>Tổng hợp từ sở thích (40%), năng lực môn học (25%), thế mạnh trí tuệ (20%) và giá trị (15%). <b>Từ 75%: rất phù hợp · 60–74%: phù hợp · dưới 60%: khá phù hợp.</b></p></div>
       <div class="dsec"><h4>⚠️ Môn cần cải thiện</h4><p>Là môn quan trọng của ngành nhưng bạn đang ở mức Trung bình/Yếu – “bài tập về nhà” nếu bạn muốn theo ngành đó.</p></div>
+      <div class="dsec"><h4>🤖 Nhãn tác động của AI</h4><p>🚀 Tăng trưởng nhờ AI · 🛡️ Bền vững trước AI · 🔄 AI thay đổi cách làm · ⚠️ AI thay đổi mạnh. Nhãn ⚠️ <b>không có nghĩa nghề sẽ biến mất</b> – chỉ là bạn cần chuẩn bị thêm kỹ năng.</p></div>
+      <div class="dsec"><h4>🚀 Sẵn sàng cho thời đại AI</h4><p>Mục 6 của phiếu cho biết AI ảnh hưởng thế nào tới 3 ngành hợp nhất với bạn, cách dùng AI hợp với tính cách của bạn và các kỹ năng tương lai.</p></div>
       <div class="dsec"><h4>🗺️ Kế hoạch hành động</h4><p>Chia theo 3 mốc: tuần này – học kỳ này – năm học. Hãy chọn 2–3 việc và bắt tay làm ngay.</p></div>
     </div>
     <div class="alert info" style="margin-top:14px">💡 Kết quả là <b>gợi ý để tham khảo</b>, không phải quyết định cuối cùng. Một ngành ở vị trí thấp vẫn có thể phù hợp nếu bạn thật sự đam mê và chịu cố gắng.</div>
@@ -1133,7 +1180,8 @@ function renderGuide(){
   <div class="card">
     <h3><span class="num">4</span>Khám phá sâu hơn sau khi có kết quả</h3>
     <div class="gsteps">
-      ${step('🔎','','Tra cứu nghề',`Mở <b>Thư viện nghề nghiệp</b> với ${CAREERS.length} ngành: lọc theo lĩnh vực, nhóm Holland, sắp xếp theo mức phù hợp hoặc nhu cầu nhân lực.`)}
+      ${step('🔎','','Tra cứu nghề',`Mở <b>Thư viện nghề nghiệp</b> với ${CAREERS.length} ngành: lọc theo lĩnh vực, nhóm Holland, sắp xếp theo mức phù hợp, nhu cầu nhân lực hoặc mức bền vững trước AI.`)}
+      ${step('🤖','','Xem xu hướng thời AI','Mở mục <b>Xu hướng</b> để biết nghề tăng – giảm đến 2032 theo WEF và 7 kỹ năng tương lai cần rèn luyện.')}
       ${step('📄','','Xem chi tiết ngành','Chạm vào tên ngành để xem công việc cụ thể, nơi làm việc, triển vọng, môn học, tổ hợp xét tuyển, trường đào tạo.')}
       ${step('⚖️','','So sánh 2–3 ngành','Bấm “+ So sánh” ở các ngành bạn phân vân, rồi mở mục <b>So sánh</b> để xem bảng đối chiếu.')}
       ${step('🖨️','','Lưu & chia sẻ','Bấm <b>In / Lưu PDF</b> để lưu phiếu kết quả, gửi bố mẹ, thầy cô cùng trao đổi.')}
@@ -1143,7 +1191,7 @@ function renderGuide(){
   <div class="card">
     <h3><span class="num">5</span>Dùng trên điện thoại</h3>
     <div class="tips">
-      <div class="tip">📱 Thanh điều hướng nằm ở <b>cuối màn hình</b>: Trang đầu · Tra cứu · So sánh · Hướng dẫn.</div>
+      <div class="tip">📱 Thanh điều hướng nằm ở <b>cuối màn hình</b>: Trang đầu · Tra cứu · So sánh · Xu hướng · Hướng dẫn.</div>
       <div class="tip">👆 Khi làm bài, chọn đáp án là trang <b>tự cuộn tới câu tiếp theo</b>; nút Quay lại / Tiếp tục luôn ở cuối màn hình.</div>
       <div class="tip">💾 Bài làm <b>được lưu tự động</b> – lỡ thoát ra, mở lại và chọn “Tiếp tục bài đang làm”.</div>
       <div class="tip">🏠 Thêm vào màn hình chính: Chrome (Android) bấm <b>⋮ → Thêm vào màn hình chính</b>; Safari (iPhone) bấm <b>Chia sẻ → Thêm vào MH chính</b>.</div>
@@ -1175,9 +1223,23 @@ function renderGuide(){
     ${qa('Làm lại bài có được không? Kết quả có thay đổi không?','Được. Bấm “Làm lại bài” ở cuối phiếu kết quả. Nên làm lại sau mỗi học kỳ – sở thích và năng lực thay đổi theo thời gian là chuyện bình thường.')}
     ${qa('Ngành tôi thích không nằm trong 6 ngành gợi ý thì sao?','Hãy gõ tên ngành ở ô “Ngành bạn quan tâm” (Phần 4) để xem mức phù hợp và thứ hạng, hoặc tra trong Thư viện nghề. Nếu thật sự đam mê, bạn vẫn có thể theo đuổi – chú ý cải thiện các môn và kỹ năng còn thiếu.')}
     ${qa('Các nhóm Holland của tôi điểm gần bằng nhau?','Điều đó cho thấy bạn có sở thích đa dạng. Hãy xem các ngành có mã kết hợp những nhóm đó và thử trải nghiệm nhiều hoạt động khác nhau.')}
+    ${qa('AI có “cướp” mất việc của ngành tôi chọn không?','AI thay thế <b>một số công việc</b> chứ hiếm khi thay thế cả một nghề. Theo WEF, AI vừa xóa bỏ vừa tạo ra việc làm mới với số lượng gần ngang nhau. Hãy xem nhãn tác động AI của ngành trong Thư viện nghề, mục “Xu hướng”, và chuẩn bị kỹ năng tương lai – người biết dùng AI sẽ có lợi thế hơn người không biết.')}
     ${qa('Kết quả của tôi có bị người khác xem không?','Kết quả lưu trên máy của bạn và (nếu trường đã kết nối) gửi riêng về bảng tính của giáo viên. Bạn bè không xem được.')}
     ${qa('Thông tin tổ hợp, trường đào tạo có cập nhật không?','Đây là thông tin tham khảo. Tổ hợp, chỉ tiêu, tên trường có thể thay đổi theo năm – luôn kiểm tra đề án tuyển sinh mới nhất trên trang của trường.')}
     ${qa('Mất mạng khi đang làm bài thì sao?','Công cụ vẫn chạy bình thường. Kết quả chưa gửi được sẽ tự gửi lại khi bạn mở công cụ lúc có mạng.')}
+  </div>
+
+  <div class="card">
+    <h3><span class="num">8</span>Thông tin người biên soạn</h3>
+    <div class="author big">
+      <div class="av" aria-hidden="true">✍️</div>
+      <div>
+        <b>ThS. Dương Thị Thu Hiền</b>
+        <div>Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</div>
+        <div>📞 Điện thoại: <a href="tel:0353036999" style="color:var(--p);font-weight:600">035.3036.999</a></div>
+        <div class="muted" style="margin-top:4px">Mọi góp ý để hoàn thiện công cụ, thầy cô và các em vui lòng liên hệ theo số điện thoại trên.</div>
+      </div>
+    </div>
   </div>
 
   <div class="row noprint" style="justify-content:center">
@@ -1203,6 +1265,181 @@ const electFor = c=>ELECT.filter(e=>c.mon.includes(e.src) && (e.k==='am'?c.mi.in
 const khoiText = k=>{ const K=KHOI[k]; return `${k} (${K.m.map(shortSub).join(', ')}${K.nk?', '+K.nk:''})`; };
 const tvBadge = tv=>tv?`<span class="badge ${tv.m==='Rất cao'?'vh':tv.m==='Cao'?'h':'n'}">Nhu cầu: ${tv.m}</span>`:'';
 const matchHtml = s=>`<span class="match" style="color:${s>=75?'var(--ok)':s>=60?'var(--navy-2)':'var(--warn)'}">${s}% · ${matchLabel(s)}</span>`;
+/* ======================= TÁC ĐỘNG CỦA AI (tham khảo WEF – Tương lai việc làm, VnExpress 10/12/2026) ======================= */
+const AILV = [
+  {k:'up',  ic:'🚀', t:'Tăng trưởng nhờ AI',     cls:'ai0', d:'AI và chuyển đổi số tạo thêm nhiều việc làm cho ngành này.'},
+  {k:'safe',ic:'🛡️', t:'Bền vững trước AI',      cls:'ai1', d:'Cần con người trực tiếp: chăm sóc, tay nghề, hiện trường, quan hệ con người. AI chủ yếu là công cụ hỗ trợ.'},
+  {k:'adapt',ic:'🔄',t:'AI thay đổi cách làm',  cls:'ai2', d:'Một phần công việc được AI tự động hóa; người biết dùng AI sẽ có lợi thế lớn.'},
+  {k:'risk',ic:'⚠️', t:'AI thay đổi mạnh',        cls:'ai3', d:'Nhiều việc lặp lại, giấy tờ bị AI thay thế; vị trí mới vào nghề giảm – cần kết hợp thêm kỹ năng khác.'}
+];
+const AIX = {
+ 'Kỹ thuật cơ khí – Cơ điện tử':[1,'AI hỗ trợ thiết kế, mô phỏng; nhà máy càng tự động càng cần kỹ sư lập trình, vận hành, bảo trì robot.'],
+ 'Kỹ thuật điện – điện tử – viễn thông':[1,'Hạ tầng số, mạng 5G, trung tâm dữ liệu cho AI cần nhiều kỹ sư điện – viễn thông.'],
+ 'Công nghệ ô tô':[1,'Xe điện, xe thông minh tăng nhanh; việc chẩn đoán, sửa chữa vẫn cần tay nghề con người. Nên học thêm điện – điện tử ô tô.'],
+ 'Điện công nghiệp – Điện lạnh':[1,'Công việc lắp đặt, sửa chữa tại hiện trường rất khó tự động hóa; nhu cầu ổn định.'],
+ 'Kỹ thuật xây dựng':[1,'WEF dự báo công nhân xây dựng thuộc nhóm tăng nhiều việc làm nhất (+10 triệu). AI hỗ trợ thiết kế, BIM, giám sát.'],
+ 'Kiến trúc':[2,'AI tạo phương án phối cảnh rất nhanh; kiến trúc sư cần mạnh ở ý tưởng, hiểu con người, kỹ thuật và pháp lý xây dựng.'],
+ 'Công nghệ thông tin – Kỹ thuật phần mềm':[2,'WEF dự báo lập trình web giảm khoảng 22%, kiểm thử phần mềm giảm 16% vì AI viết code. Nhưng kỹ sư phần mềm toàn diện, công nghệ tài chính tăng ~18% – hãy học sâu, biết dùng AI để lập trình.'],
+ 'Khoa học dữ liệu – Trí tuệ nhân tạo':[0,'Chuyên gia AI và học máy thuộc nhóm tăng nhanh nhất (+38% theo WEF).'],
+ 'An toàn thông tin':[0,'Chuyên gia an ninh là nghề tăng nhanh nhất (+44% theo WEF); AI càng phổ biến, nguy cơ tấn công mạng càng lớn.'],
+ 'Vi mạch – Bán dẫn':[0,'Chip là “bộ não” của AI; Việt Nam đang đặt mục tiêu đào tạo hàng chục nghìn kỹ sư bán dẫn.'],
+ 'Y khoa (Bác sĩ)':[1,'AI hỗ trợ đọc phim, gợi ý chẩn đoán; quyết định điều trị và chăm sóc người bệnh vẫn do bác sĩ đảm nhận.'],
+ 'Răng – Hàm – Mặt':[1,'Công nghệ số (quét 3D, in 3D) hỗ trợ; điều trị cần đôi tay khéo léo của bác sĩ.'],
+ 'Dược học':[2,'AI và máy tự động hỗ trợ cấp phát thuốc, nghiên cứu thuốc mới; dược sĩ cần mạnh về tư vấn, dược lâm sàng.'],
+ 'Điều dưỡng':[1,'Theo WEF, điều dưỡng tăng +8 triệu việc làm (+33%) – nghề duy nhất có mặt ở cả 2 danh sách tăng trưởng và không chịu tác động lớn của AI.'],
+ 'Công nghệ sinh học':[1,'AI giúp tăng tốc nghiên cứu gen, protein; nhà khoa học vẫn thiết kế thí nghiệm và kiểm chứng.'],
+ 'Nông nghiệp công nghệ cao':[1,'WEF dự báo lao động nông nghiệp tăng nhiều nhất (+12 triệu). Nông nghiệp thông minh dùng cảm biến, drone, AI – rất cần người hiểu công nghệ.'],
+ 'Thú y':[1,'Khám, điều trị động vật cần con người trực tiếp; nhu cầu chăn nuôi, thú cưng tăng.'],
+ 'Khoa học – Kỹ thuật môi trường':[1,'Chuyển đổi xanh tạo thêm việc; AI hỗ trợ quan trắc, phân tích dữ liệu môi trường.'],
+ 'Khoa học Trái đất (Địa chất, Khí tượng, Hải dương)':[2,'AI dự báo thời tiết ngày càng chính xác; chuyên gia cần giỏi phân tích dữ liệu và lập trình.'],
+ 'Sư phạm (Giáo viên)':[1,'AI là “trợ giảng” soạn bài, chấm bài; người thầy truyền cảm hứng, giáo dục nhân cách thì không thể thay thế.'],
+ 'Tâm lý học':[1,'Thấu cảm, lắng nghe là thế mạnh của con người; nhu cầu chăm sóc sức khỏe tinh thần tăng cao.'],
+ 'Công tác xã hội':[1,'Làm việc trực tiếp với con người, cộng đồng – AI khó thay thế.'],
+ 'Luật':[2,'AI tra cứu luật, soạn thảo hợp đồng rất nhanh; luật sư cần mạnh tư duy phản biện, tranh tụng, đàm phán.'],
+ 'Hành chính – Quản lý nhà nước':[3,'WEF dự báo trợ lý hành chính giảm khoảng 5 triệu việc làm. Việc giấy tờ, nhập liệu chuyển sang chính quyền số – cần kỹ năng số, phân tích chính sách.'],
+ 'Quản trị kinh doanh':[2,'AI hỗ trợ phân tích, báo cáo; nhà quản lý cần kỹ năng lãnh đạo, ra quyết định, biết ứng dụng AI vào doanh nghiệp.'],
+ 'Marketing – Truyền thông số':[2,'AI viết nội dung, chạy quảng cáo tự động; người làm marketing cần chiến lược, sáng tạo và đọc dữ liệu.'],
+ 'Kế toán – Kiểm toán':[3,'Kế toán nằm trong nhóm nghề giảm mạnh mà WEF nêu tên: ghi sổ, nhập liệu được tự động hóa. Hướng đi: phân tích tài chính, kiểm toán dữ liệu, tư vấn thuế.'],
+ 'Tài chính – Ngân hàng':[2,'Giao dịch viên, nhập liệu giảm do ngân hàng số; tăng nhu cầu phân tích dữ liệu, quản trị rủi ro, công nghệ tài chính (fintech).'],
+ 'Logistics – Quản lý chuỗi cung ứng':[2,'Quản lý kho thủ công giảm (~5 triệu việc theo WEF) vì kho tự động; tăng nhu cầu điều phối, phân tích, tối ưu chuỗi cung ứng.'],
+ 'Thương mại điện tử':[2,'Thu ngân giảm mạnh nhất (−11 triệu) khi mua sắm chuyển lên mạng – TMĐT là bên hưởng lợi, nhưng cần biết dùng AI, dữ liệu.'],
+ 'Du lịch – Khách sạn – Nhà hàng':[1,'Trải nghiệm, sự hiếu khách cần con người; AI hỗ trợ đặt chỗ, chăm sóc khách hàng.'],
+ 'Kỹ thuật chế biến món ăn – Ẩm thực':[1,'Nấu ăn sáng tạo, tay nghề đầu bếp khó thay thế.'],
+ 'Ngôn ngữ Anh – Biên phiên dịch':[3,'AI dịch thuật rất mạnh, việc dịch văn bản thông thường giảm. Nên kết hợp ngoại ngữ với một chuyên môn (kinh doanh, du lịch, giáo dục…) hoặc phiên dịch trực tiếp, hiệu đính bản dịch AI.'],
+ 'Quan hệ quốc tế – Kinh tế đối ngoại':[2,'AI hỗ trợ nghiên cứu, dịch thuật; đàm phán, ngoại giao vẫn cần con người.'],
+ 'Báo chí – Truyền thông':[2,'AI viết tin ngắn nhanh; nhà báo cần điều tra, kiểm chứng thông tin, chống tin giả.'],
+ 'Thiết kế đồ họa':[3,'AI tạo ảnh làm giảm việc thiết kế đơn giản. Hãy mạnh về ý tưởng, thương hiệu, hiểu khách hàng và dùng thành thạo công cụ AI.'],
+ 'Thiết kế game – Đa phương tiện':[2,'AI hỗ trợ tạo hình ảnh, âm thanh; thiết kế lối chơi và câu chuyện cần sáng tạo của con người.'],
+ 'Thiết kế thời trang':[2,'AI gợi ý mẫu, dự báo xu hướng; bản sắc thiết kế và may đo vẫn cần con người.'],
+ 'Âm nhạc – Nghệ thuật biểu diễn':[1,'Biểu diễn trực tiếp, cảm xúc sân khấu là thế mạnh không thể thay thế.'],
+ 'Công an – Quân đội':[1,'Nhiệm vụ đặc thù cần con người; tăng nhu cầu an ninh mạng, công nghệ quốc phòng.'],
+ 'Giáo dục thể chất – Huấn luyện thể thao':[1,'Huấn luyện, vận động trực tiếp – AI chỉ hỗ trợ phân tích kỹ thuật.'],
+ 'Hàng không':[1,'WEF: khoảng 2/3 doanh nghiệp hàng không dự kiến mở rộng nhân sự. Kỹ thuật, khai thác bay cần con người được cấp phép.'],
+ 'Lịch sử – Văn hóa – Khảo cổ':[1,'AI hỗ trợ số hóa di sản; nghiên cứu, bảo tồn, giáo dục văn hóa cần chuyên gia.'],
+ 'Kỹ thuật năng lượng – Năng lượng tái tạo':[1,'Chuyển đổi xanh tạo nhiều việc làm; trung tâm dữ liệu AI cũng cần rất nhiều điện.'],
+ 'Kỹ thuật điều khiển – Tự động hóa':[0,'Chuyên gia tự động hóa quy trình tăng +43% theo WEF – thuộc nhóm tăng nhanh nhất.'],
+ 'Internet vạn vật (IoT) – Hệ thống nhúng':[0,'Thiết bị thông minh, nhà máy thông minh và AI trên thiết bị tạo nhu cầu lớn.'],
+ 'Quản trị mạng – Hỗ trợ kỹ thuật máy tính':[2,'Chatbot thay một phần việc hỗ trợ cơ bản; quản trị hạ tầng, bảo mật, điện toán đám mây tăng nhu cầu.'],
+ 'Thiết kế trải nghiệm – giao diện (UX/UI)':[2,'AI tạo giao diện nhanh; người thiết kế cần hiểu người dùng, nghiên cứu, thử nghiệm sản phẩm.'],
+ 'Kỹ thuật y sinh':[1,'Thiết bị y tế thông minh, AI y tế cần kỹ sư vận hành, bảo trì, kiểm định.'],
+ 'Kỹ thuật xét nghiệm y học':[2,'Máy xét nghiệm tự động ngày càng nhiều; kỹ thuật viên cần kiểm soát chất lượng, vận hành thiết bị hiện đại.'],
+ 'Y học cổ truyền':[1,'Bắt mạch, châm cứu, xoa bóp cần con người trực tiếp.'],
+ 'Kỹ thuật phục hồi chức năng (Vật lý trị liệu)':[1,'Trị liệu trực tiếp; dân số già hóa làm nhu cầu tăng.'],
+ 'Dinh dưỡng – Công nghệ thực phẩm':[1,'AI hỗ trợ xây dựng thực đơn; nghiên cứu, kiểm soát an toàn thực phẩm cần chuyên gia.'],
+ 'Giáo dục Mầm non':[1,'Chăm sóc, giáo dục trẻ nhỏ là công việc AI không thể làm thay.'],
+ 'Quản trị nhân lực':[3,'Chuyên viên tuyển dụng nằm trong nhóm giảm mạnh mà WEF nêu tên (AI lọc hồ sơ). Hướng đi: phát triển, đào tạo lại nhân sự, văn hóa doanh nghiệp.'],
+ 'Kinh doanh quốc tế':[2,'AI hỗ trợ dịch, phân tích thị trường; đàm phán, xây dựng quan hệ đối tác cần con người.'],
+ 'Kinh doanh bất động sản':[1,'WEF: khoảng 2/3 doanh nghiệp bất động sản dự kiến tăng nhân sự. AI hỗ trợ định giá; tư vấn, đàm phán cần con người.'],
+ 'Kinh tế – Phân tích kinh doanh':[2,'AI tự động tạo báo cáo; nhà phân tích cần đặt đúng câu hỏi, hiểu nghiệp vụ và biết dùng AI.'],
+ 'Sáng tạo nội dung số – Truyền thông đa phương tiện':[2,'AI tạo nội dung hàng loạt; người sáng tạo cần cá tính, câu chuyện riêng và đạo đức truyền thông.'],
+ 'Điện ảnh – Nhiếp ảnh':[2,'AI tạo ảnh, dựng video; tác phẩm có ý tưởng, cảm xúc, quay thực tế vẫn cần con người.'],
+ 'Thiết kế nội thất':[2,'AI gợi ý phối cảnh nhanh; khảo sát thực tế, thi công, hiểu khách hàng cần con người.'],
+ 'Ngôn ngữ Trung – Hàn – Nhật':[3,'Dịch văn bản bằng AI ngày càng tốt. Ngoại ngữ nên đi kèm chuyên môn (sản xuất, kinh doanh, du lịch) để làm việc tại doanh nghiệp FDI.'],
+ 'Quản trị sự kiện – Dịch vụ giải trí':[1,'Tổ chức sự kiện trực tiếp, xử lý tình huống cần con người.'],
+ 'Tiếp viên – Dịch vụ hàng không':[1,'Phục vụ, an toàn bay cần con người; ngành hàng không đang mở rộng.'],
+ 'Nuôi trồng thủy sản':[1,'Lao động nông nghiệp – thủy sản tăng; cảm biến, AI giúp quản lý ao nuôi.'],
+ 'Lâm nghiệp – Quản lý tài nguyên rừng':[1,'Công việc hiện trường; drone, ảnh vệ tinh hỗ trợ giám sát rừng.'],
+ 'Hàng hải – Điều khiển tàu biển':[1,'Vận hành tàu cần người được cấp chứng chỉ; tự động hóa hỗ trợ dẫn đường.'],
+ 'Gia công cơ khí – Hàn – CNC':[2,'Robot hàn, máy CNC tự động tăng; thợ cần biết lập trình CNC, vận hành và bảo trì máy.'],
+ 'Chăm sóc sắc đẹp – Spa':[1,'Dịch vụ trực tiếp bằng đôi tay – AI khó thay thế.'],
+ 'Thông tin – Thư viện – Lưu trữ':[3,'Nhập liệu, số hóa thủ công giảm mạnh (WEF nêu tên nhân viên nhập liệu). Hướng đi: quản trị dữ liệu, thư viện số.']
+};
+const aiOf = c=>{ const x=AIX[c.n]||[2,'']; return {...AILV[x[0]], lv:x[0], note:x[1]}; };
+const aiBadge = c=>{ const a=aiOf(c); return `<span class="badge ${a.cls}" title="${a.d}">${a.ic} ${a.t}</span>`; };
+const FSKILLS = [
+  ['🤖','AI & dữ liệu','Biết dùng AI để học tập, làm việc; đọc hiểu dữ liệu – kỹ năng được doanh nghiệp ưu tiên hàng đầu.'],
+  ['🔐','An ninh mạng & hiểu biết công nghệ','Dùng công nghệ an toàn, bảo vệ dữ liệu cá nhân, hiểu cách các hệ thống số vận hành.'],
+  ['💡','Tư duy sáng tạo','Nghĩ ra ý tưởng mới – điều AI chỉ có thể hỗ trợ chứ không làm thay.'],
+  ['🧐','Tư duy phân tích & phản biện','Đặt câu hỏi đúng, kiểm chứng thông tin AI đưa ra, phát hiện tin giả.'],
+  ['🌱','Linh hoạt, bền bỉ, thích nghi','Sẵn sàng thay đổi: theo WEF, khoảng 6/10 người chuyển nghề phải đổi hẳn lĩnh vực.'],
+  ['📖','Tò mò & học suốt đời','64% người lao động cần học lại, học thêm kỹ năng đến năm 2032.'],
+  ['🤝','Giao tiếp, hợp tác, thấu cảm','Làm việc nhóm, chăm sóc, thuyết phục – thế mạnh riêng của con người.']
+];
+const AITIP = {
+  R:'Xem video, mô phỏng 3D, dùng AI hướng dẫn thực hành; học thêm lập trình robot, vận hành máy tự động.',
+  I:'Nhờ AI giải thích bài khó theo nhiều cách, gợi ý câu hỏi nghiên cứu – nhưng luôn tự kiểm chứng lại kết quả.',
+  A:'Dùng AI để tìm ý tưởng, phác thảo nhanh; giữ dấu ấn cá nhân và tôn trọng bản quyền tác phẩm.',
+  S:'Luyện giao tiếp, thuyết trình, ngoại ngữ cùng AI; dùng AI hỗ trợ dạy kèm bạn bè – thấu cảm là thế mạnh của bạn.',
+  E:'Nhờ AI phân tích thị trường, lập kế hoạch dự án, khởi nghiệp; rèn khả năng ra quyết định và lãnh đạo.',
+  C:'Học bảng tính, tự động hóa công việc với AI; chuyển từ “nhập liệu” sang “kiểm soát và phân tích dữ liệu”.'
+};
+const AI_SRC = 'Nguồn tham khảo: Báo cáo Tương lai Việc làm của Diễn đàn Kinh tế Thế giới (WEF), khảo sát hơn 1.500 doanh nghiệp, dự báo đến năm 2032 – theo VnExpress (10/12/2026). Mức tác động của từng ngành do người biên soạn đánh giá, chỉ mang tính tham khảo.';
+
+/* ======================= XU HƯỚNG NGHỀ NGHIỆP THỜI AI ======================= */
+function renderTrends(){
+  const idx = n=>CAREERS.findIndex(c=>c.n===n);
+  const lnk = (label,n)=>{ const i=idx(n); return i<0?esc(label):`<span class="name link" data-i="${i}">${esc(label)}</span>`; };
+  const r = myResult();
+  const byLv = l=>CAREERS.map((c,i)=>({c,i})).filter(x=>aiOf(x.c).lv===l);
+  app.innerHTML = `
+  <div class="card hero">
+    <span class="tag">🤖 Xu hướng nghề nghiệp thời AI</span>
+    <h2>Nghề nào tăng, nghề nào giảm trong 5 năm tới?</h2>
+    <p>AI không chỉ lấy đi việc làm mà còn tạo ra việc làm mới. Điều quan trọng là chọn ngành phù hợp với bản thân <b>và</b> chuẩn bị kỹ năng để làm việc cùng AI.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>+217 tr</b><span>việc làm mới dự kiến đến 2032</span></div>
+    <div class="kpi"><b>−128 tr</b><span>việc làm bị cắt giảm (mọi nguyên nhân)</span></div>
+    <div class="kpi"><b>64%</b><span>người lao động cần học lại, học thêm kỹ năng</span></div>
+    <div class="kpi"><b>45% → 23%</b><span>doanh nghiệp coi bằng đại học là tiêu chí quan trọng nhất</span></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">1</span>Theo báo cáo của WEF</h3>
+    <div class="two">
+      <div class="dsec" style="background:#ecfdf5"><h4>📈 Nghề tăng trưởng</h4><ul>
+        <li>${lnk('Chuyên gia an ninh mạng','An toàn thông tin')} <b>+44%</b></li>
+        <li>${lnk('Chuyên gia tự động hóa quy trình','Kỹ thuật điều khiển – Tự động hóa')} <b>+43%</b></li>
+        <li>${lnk('Chuyên gia AI và học máy','Khoa học dữ liệu – Trí tuệ nhân tạo')} <b>+38%</b></li>
+        <li>${lnk('Điều dưỡng','Điều dưỡng')} <b>+33%</b> (+8 triệu việc)</li>
+        <li>${lnk('Lao động nông nghiệp','Nông nghiệp công nghệ cao')} <b>+12 triệu</b> việc</li>
+        <li>${lnk('Công nhân xây dựng','Kỹ thuật xây dựng')} <b>+10 triệu</b> việc</li>
+      </ul></div>
+      <div class="dsec" style="background:#fff1f2"><h4>📉 Nghề suy giảm</h4><ul>
+        <li>Thu ngân <b>−11 triệu</b> việc</li>
+        <li>Quản lý kho <b>−5 triệu</b> (${lnk('Logistics','Logistics – Quản lý chuỗi cung ứng')})</li>
+        <li>${lnk('Trợ lý hành chính','Hành chính – Quản lý nhà nước')} <b>−5 triệu</b></li>
+        <li>${lnk('Lập trình viên web','Công nghệ thông tin – Kỹ thuật phần mềm')} <b>−22%</b>, kiểm thử phần mềm <b>−16%</b></li>
+        <li>${lnk('Kế toán','Kế toán – Kiểm toán')}, nhập liệu, ${lnk('chuyên viên tuyển dụng','Quản trị nhân lực')}: khoảng 1/3 số việc mất đi do AI tạo sinh</li>
+      </ul></div>
+    </div>
+    <div class="alert info" style="margin-top:12px">💡 Ngành “giảm” <b>không có nghĩa là biến mất</b>: những công việc lặp lại sẽ giảm, nhưng người giỏi chuyên môn, biết dùng AI vẫn được cần. Ví dụ lập trình viên web có thể chuyển sang kỹ sư phần mềm toàn diện, công nghệ tài chính – nhóm được dự báo tăng khoảng 18%.</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span>Ngành nghề trong công cụ được phân loại thế nào?</h3>
+    <p class="muted">Mỗi ngành trong thư viện có nhãn tác động của AI. Chạm vào tên ngành để xem chi tiết.</p>
+    ${AILV.map((L,l)=>`<div class="ailv"><div class="spread"><span class="badge ${L.cls}">${L.ic} ${L.t}</span><span class="muted">${byLv(l).length} ngành</span></div>
+      <p class="muted" style="margin:6px 0">${L.d}</p>
+      <div>${byLv(l).map(x=>`<span class="pill link" data-i="${x.i}">${esc(x.c.n)}</span>`).join('')}</div></div>`).join('')}
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="tLib">🔎 Xem thư viện, sắp xếp theo “Bền vững trước AI”</button></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span>7 kỹ năng cho tương lai</h3>
+    <div class="gsteps">${FSKILLS.map(s=>`<div class="gstep"><div class="gnum" style="font-size:18px">${s[0]}</div><div><b>${s[1]}</b><p class="muted" style="margin:2px 0 0">${s[2]}</p></div></div>`).join('')}</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">4</span>Học sinh nên làm gì ngay từ bây giờ?</h3>
+    <div class="tips">
+      <div class="tip ok">✅ Chọn ngành theo <b>sở thích + năng lực</b> trước, sau đó xem ngành đó thay đổi thế nào vì AI – đừng chạy theo “nghề hot”.</div>
+      <div class="tip ok">✅ Học tốt <b>Toán, Tin học, Tiếng Anh</b> – nền tảng để học và làm việc cùng AI ở mọi ngành.</div>
+      <div class="tip ok">✅ Dùng AI như một <b>gia sư</b>: hỏi giải thích, gợi ý cách làm – không chép nguyên đáp án.</div>
+      <div class="tip ok">✅ Luôn <b>kiểm chứng</b> thông tin AI đưa ra với sách giáo khoa, thầy cô, nguồn chính thống.</div>
+      <div class="tip ok">✅ Rèn kỹ năng “con người”: giao tiếp, làm việc nhóm, thấu cảm, sáng tạo.</div>
+      <div class="tip ok">✅ Học nghề, cao đẳng cũng là lựa chọn tốt: nhiều nghề kỹ thuật, chăm sóc, dịch vụ được dự báo tăng.</div>
+      <div class="tip no">❌ Không đưa thông tin cá nhân (họ tên, số điện thoại, ảnh, mật khẩu) vào công cụ AI.</div>
+      <div class="tip no">❌ Không dùng AI để làm bài kiểm tra, gian lận – bạn sẽ mất chính kỹ năng mình cần nhất.</div>
+    </div>
+    ${r?`<div class="alert ok" style="margin-top:12px"><b>Gợi ý dùng AI cho nhóm ${r.code[0]} – ${TYPES[r.code[0]].ten} của bạn:</b> ${AITIP[r.code[0]]}</div>`:''}
+    <div class="disclaimer">${AI_SRC}</div>
+  </div>`;
+  $$('#app [data-i]').forEach(e=>e.onclick=()=>go(()=>renderDetail(+e.dataset.i, renderTrends)));
+  $('#tLib').onclick=()=>{ libF.sort='ai'; libF.userSort=true; go(renderLibrary); };
+}
+
 const SCHOOL_NOTE = 'Danh sách trường chỉ mang tính tham khảo, chưa đầy đủ. Tên trường, ngành, tổ hợp và chỉ tiêu có thể thay đổi – luôn kiểm tra đề án tuyển sinh năm hiện hành.';
 
 let libF = {q:'', g:'', t:'', sort:'fit'};
@@ -1218,7 +1455,7 @@ function renderLibrary(){
       <input type="text" id="lq" placeholder="Tìm ngành: bác sĩ, IT, giáo viên…" value="${esc(libF.q)}" aria-label="Tìm ngành">
       <select id="lg" aria-label="Lĩnh vực"><option value="">Tất cả lĩnh vực</option>${GROUPS.map(g=>`<option ${libF.g===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
       <select id="lt" aria-label="Nhóm Holland"><option value="">Mọi nhóm Holland</option>${TORDER.map(t=>`<option value="${t}" ${libF.t===t?'selected':''}>${t} · ${TYPES[t].ten}</option>`).join('')}</select>
-      <select id="ls" aria-label="Sắp xếp">${r?`<option value="fit" ${libF.sort==='fit'?'selected':''}>Phù hợp nhất</option>`:''}<option value="az" ${libF.sort==='az'?'selected':''}>Tên A → Z</option><option value="tv" ${libF.sort==='tv'?'selected':''}>Nhu cầu cao</option></select>
+      <select id="ls" aria-label="Sắp xếp">${r?`<option value="fit" ${libF.sort==='fit'?'selected':''}>Phù hợp nhất</option>`:''}<option value="az" ${libF.sort==='az'?'selected':''}>Tên A → Z</option><option value="tv" ${libF.sort==='tv'?'selected':''}>Nhu cầu cao</option><option value="ai" ${libF.sort==='ai'?'selected':''}>Bền vững trước AI</option></select>
     </div>
     <div class="spread" style="margin-bottom:10px"><span class="muted" id="lcount"></span><button class="btn sm" id="lcmp">Xem so sánh</button></div>
     <div class="lgrid" id="llist"></div>
@@ -1230,6 +1467,7 @@ function renderLibrary(){
       .filter(x=>(!libF.g||x.c.g===libF.g) && (!libF.t||x.c.c[0]===libF.t) && (!q || (norm(x.c.n)+' '+x.c.a+' '+norm(x.c.g)).includes(q)));
     if(libF.sort==='fit') L.sort((a,b)=>b.s-a.s);
     else if(libF.sort==='tv') L.sort((a,b)=>(TV[b.c.tv&&b.c.tv.m]||0)-(TV[a.c.tv&&a.c.tv.m]||0) || a.c.n.localeCompare(b.c.n,'vi'));
+    else if(libF.sort==='ai') L.sort((a,b)=>aiOf(a.c).lv-aiOf(b.c).lv || (r?b.s-a.s:a.c.n.localeCompare(b.c.n,'vi')));
     else L.sort((a,b)=>a.c.n.localeCompare(b.c.n,'vi'));
     const cl=cmpList();
     $('#lcount').textContent = `Hiển thị ${L.length} ngành · Đã chọn so sánh: ${cl.length}/3`;
@@ -1237,7 +1475,7 @@ function renderLibrary(){
       <div class="lcard">
         <div class="lhead"><span class="gico" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><span class="name" data-i="${i}">${esc(c.n)}</span>
           <div class="grp" style="font-size:12px;color:var(--muted)">${esc(c.g)} · mã ${c.c}</div></div></div>
-        <div class="spread">${tvBadge(c.tv)}${s!=null?matchHtml(s):''}</div>
+        <div class="spread"><div class="badges">${tvBadge(c.tv)}${aiBadge(c)}</div>${s!=null?matchHtml(s):''}</div>
         <p>${esc(c.d)}</p>
         <div class="row"><button class="btn sm ghost" data-d="${i}">Chi tiết</button><button class="btn sm ghost" data-c="${i}" aria-pressed="${cl.includes(c.n)}">${cl.includes(c.n)?'✔ Đã chọn':'+ So sánh'}</button></div>
       </div>`).join('') : '<div class="alert info">Không tìm thấy ngành phù hợp bộ lọc. Hãy thử từ khóa khác.</div>';
@@ -1260,7 +1498,7 @@ function renderDetail(i, back){
   <div class="card">
     <div class="spread noprint" style="margin-bottom:10px"><button class="btn sm ghost" id="dBack">← Quay lại</button>
       <div class="row"><button class="btn sm ghost" id="dCmp" aria-pressed="${inCmp}">${inCmp?'✔ Đã chọn so sánh':'+ Thêm vào so sánh'}</button><button class="btn sm ghost" id="dPrint">In</button></div></div>
-    <div class="lhead"><span class="gico" style="width:52px;height:52px;font-size:28px;border-radius:16px" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><h2>${esc(c.n)}</h2>${tvBadge(c.tv)}</div></div>
+    <div class="lhead"><span class="gico" style="width:52px;height:52px;font-size:28px;border-radius:16px" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><h2>${esc(c.n)}</h2><div class="badges">${tvBadge(c.tv)}${aiBadge(c)}</div></div></div>
     <p class="muted">${esc(c.g)} · Mã Holland <b>${c.c}</b> (${c.c.split('').map(l=>TYPES[l].ten).join(' – ')})</p>
     <p>${esc(c.d)}</p>
     ${s?`<div class="alert ${s.score>=60?'ok':'warn'}"><b>Mức phù hợp với bạn: ${s.score}% · ${matchLabel(s.score)}</b>${s.why.length?'<br>✔ '+esc(s.why.join(' · ')):''}${s.weak.length?`<br>⚠ Cần cải thiện: ${s.weak.map(shortSub).join(', ')}`:''}</div>`:`<div class="alert info noprint">Làm bài khảo sát để biết ngành này phù hợp với bạn đến mức nào.</div>`}
@@ -1273,6 +1511,9 @@ function renderDetail(i, back){
       <div class="dsec"><h4>Kỹ năng – phẩm chất cần có</h4>${li(c.s)}</div>
       <div class="dsec"><h4>Lối đi cao đẳng / học nghề</h4><p>${esc(c.p||'Chủ yếu đào tạo trình độ đại học.')}</p></div>
     </div>
+    ${(()=>{const a=aiOf(c); return `<div class="aibox"><h4>🤖 Tác động của AI: <span class="badge ${a.cls}">${a.ic} ${a.t}</span></h4>
+      <p style="margin:0 0 6px">${esc(a.note)}</p>
+      <p class="muted" style="margin:0">${a.lv>=2?'👉 Để đứng vững: học sâu chuyên môn, thành thạo công cụ AI của ngành, rèn tư duy phản biện và kết hợp thêm một kỹ năng khác (ngoại ngữ, dữ liệu, giao tiếp…).':'👉 Vẫn nên học cách dùng AI và công nghệ số để làm việc hiệu quả hơn trong ngành này.'}</p></div>`;})()}
     <div class="dsec" style="margin-top:14px"><h4>Một số nơi đào tạo tiêu biểu</h4>${li(c.tr)}</div>
     <div class="disclaimer">${SCHOOL_NOTE}</div>
   </div>`;
@@ -1302,6 +1543,7 @@ function renderCompare(back){
     ['Công việc cụ thể', x=>ul(x.c.cv)],
     ['Nơi làm việc', x=>esc(x.c.noi||'—')],
     ['Triển vọng', x=>x.c.tv?`${tvBadge(x.c.tv)}<br>${esc(x.c.tv.t)}`:'—'],
+    ['Tác động của AI', x=>`${aiBadge(x.c)}<br>${esc(aiOf(x.c).note)}`],
     ['Môn học quan trọng', x=>x.c.mon.map(m=>`<span class="pill">${shortSub(m)}</span>`).join('')],
     ['Môn lựa chọn lớp 10', x=>electFor(x.c).join(', ')||'Chọn tự do (môn quan trọng đều là môn bắt buộc)'],
     ['Tổ hợp xét tuyển', x=>x.c.k.length?x.c.k.map(khoiText).join('<br>'):'Xét học bạ (học nghề)'],
@@ -1530,7 +1772,7 @@ function tStats(){
 
 /* ======================= KHỞI ĐỘNG ======================= */
 $('#teacherLink').onclick=e=>{ e.preventDefault(); go(renderTeacherLogin); };
-$$('.tnav button').forEach(b=>b.onclick=()=>go({home:renderWelcome, lib:renderLibrary, cmp:()=>renderCompare(), help:renderGuide}[b.dataset.go]));
+$$('.tnav button').forEach(b=>b.onclick=()=>go({home:renderWelcome, lib:renderLibrary, cmp:()=>renderCompare(), ai:renderTrends, help:renderGuide}[b.dataset.go]));
 updCmpN();
 setSchoolLabel();
 go(renderWelcome);
