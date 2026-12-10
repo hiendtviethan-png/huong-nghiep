@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khám phá nghề nghiệp phù hợp – Công cụ định hướng nghề nghiệp cho học sinh</title>
+<script id="cfg">
+/* ====== CẤU HÌNH (giáo viên có thể sửa trực tiếp, hoặc dùng trang Giáo viên > Cài đặt) ====== */
+const CONFIG = {
+  schoolName: "",
+  scriptUrl: "",
+  teacherPin: "1234"
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{
+  /* Bảng màu hiện đại: xanh dương – xanh da trời – xanh lá ngọc */
+  --p:#1d4ed8; --p2:#0284c7; --p-l:#dbeafe; --p-xl:#eff6ff;
+  --navy:#1e3a8a; --navy-2:#2563eb;
+  --teal:#059669; --teal-l:#d1fae5; --acc:#10b981; --acc-l:#dcfce7;
+  --grad:linear-gradient(135deg,#1d4ed8 0%,#0ea5e9 55%,#10b981 100%);
+  --grad-2:linear-gradient(135deg,#06b6d4,#10b981);
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f0f7ff; --card:#fff;
+  --warn:#c2410c; --ok:#059669; --err:#e11d48;
+  --R:#ea580c; --I:#2563eb; --A:#c026d3; --S:#16a34a; --E:#e11d48; --C:#0891b2;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(30,64,175,.08);
+  --shadow-h:0 4px 10px rgba(15,23,42,.06),0 16px 36px rgba(30,64,175,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;font-size:16px;
+  background:radial-gradient(1200px 600px at 100% -10%,#dbeafe 0%,transparent 60%),radial-gradient(900px 500px at -10% 10%,#d1fae5 0%,transparent 55%),var(--bg);background-attachment:fixed;min-height:100vh}
+/* Thanh trên */
+.topbar{position:sticky;top:0;z-index:20;background:var(--grad);color:#fff;padding:12px max(16px,calc((100vw - 980px)/2));display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(37,99,235,.25)}
+.topbar .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.95);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.topbar h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.2px}
+.topbar .school{font-size:13px;opacity:.9}
+.tnav{margin-left:auto;display:flex;gap:6px}
+.tnav button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+.tnav button:hover{background:rgba(255,255,255,.28)}
+.tnav .ic{font-size:16px;line-height:1}
+#cmpN:not(:empty){background:#f59e0b;color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+/* Thẻ */
+.card{background:var(--card);border:1px solid rgba(226,232,240,.8);border-radius:var(--r);padding:26px;margin-bottom:18px;box-shadow:var(--shadow);animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:24px;margin:0 0 6px;color:var(--ink);font-weight:800;letter-spacing:-.3px}
+h3{font-size:18px;margin:0 0 14px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}
+h3 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;font-size:14px;flex:none}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--grad);color:#fff;padding:12px 22px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(37,99,235,.28);transition:transform .15s,box-shadow .15s,filter .15s;min-height:46px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(37,99,235,.34);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid #bfdbfe;box-shadow:none}
+.btn.ghost:hover{background:var(--p-xl);border-color:#93c5fd}
+.btn.big{padding:16px 30px;font-size:17px;border-radius:16px}
+.btn.sm{padding:7px 14px;font-size:13px;min-height:36px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+/* Biểu mẫu */
+label.f{display:block;font-weight:600;font-size:15px;margin:16px 0 8px}
+input[type=text],input[type=password],input[type=url],select{width:100%;padding:12px 14px;border:1.5px solid #dbe4f0;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);min-height:48px;transition:.15s}
+input:focus,select:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 4px rgba(14,165,233,.15)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+/* Trang đầu */
+.hero{position:relative;overflow:hidden;background:var(--grad);color:#fff;border:0;padding:34px 30px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::before{width:260px;height:260px;right:-60px;top:-80px}
+.hero::after{width:160px;height:160px;right:120px;bottom:-90px;background:rgba(16,185,129,.45)}
+.hero > *{position:relative;z-index:1}
+.hero h2{color:#fff;font-size:30px;line-height:1.2;max-width:620px}
+.hero p{opacity:.95;max-width:620px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.hero .btn{background:#fff;color:var(--p);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0}
+.step{border-radius:16px;padding:16px;font-size:14px;background:#fff;border:1px solid var(--line);transition:.2s}
+.step:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.step .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+.step b{display:block;color:var(--ink);margin-bottom:2px;font-size:15px}
+.feat{display:flex;gap:14px;align-items:center}
+.feat .ico{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--acc-l)}
+/* Làm bài */
+.qhead{display:flex;align-items:center;gap:14px;margin:14px 0 6px}
+.qhead .ico{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(37,99,235,.3)}
+.qhead h2{margin:0;font-size:21px}
+.secs{display:flex;gap:6px;margin-bottom:6px}
+.secs span{flex:1;height:6px;border-radius:99px;background:#dbeafe}
+.secs span.on{background:var(--grad)}
+.progress{height:10px;background:#dbeafe;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress>div{height:100%;background:linear-gradient(90deg,#2563eb,#10b981);border-radius:99px;transition:width .4s}
+.q{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff;transition:.2s;scroll-margin:90px}
+.q.done{border-color:#93c5fd;background:var(--p-xl)}
+.q .t{flex:1;font-weight:500}
+.q .t .n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--p-l);color:var(--p);font-size:13px;font-weight:700;margin-right:8px}
+.q.missing{border-color:var(--err);background:#fff1f2}
+.q.missing .t{color:var(--err)}
+.q.missing .t::after{content:" (chưa trả lời)";font-size:13px}
+.opts{display:flex;gap:6px;flex:none}
+.opts button{border:1.5px solid #dbe4f0;background:#fff;padding:9px 12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;min-width:92px;color:var(--ink);border-radius:12px;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2;min-height:46px;justify-content:center}
+.opts button .em{font-size:20px}
+.opts button:hover{border-color:#60a5fa;background:var(--p-xl)}
+.opts button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3);transform:scale(1.03)}
+.opts.lv button[aria-pressed=true][data-v="0"]{background:#f43f5e}
+.opts.lv button[aria-pressed=true][data-v="1"]{background:#f59e0b}
+.opts.lv button[aria-pressed=true][data-v="2"]{background:#0ea5e9}
+.opts.lv button[aria-pressed=true][data-v="3"]{background:#10b981}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #dbe4f0;background:#fff;border-radius:99px;padding:10px 16px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;min-height:44px;transition:.15s;color:var(--ink)}
+.chip:hover{border-color:#60a5fa}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.alert{padding:12px 16px;border-radius:14px;font-size:14px;margin:10px 0;border:1px solid transparent}
+.alert.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.alert.err{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.alert.info{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.alert.warn{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+/* Kết quả */
+.res-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;background:var(--grad);color:#fff;margin:-26px -26px 20px;padding:26px;border-radius:var(--r) var(--r) 0 0}
+.res-head h2{color:#fff}
+.res-head .muted{color:rgba(255,255,255,.85)}
+.code{font-size:44px;font-weight:800;letter-spacing:8px;color:#fff;line-height:1.1;text-shadow:0 4px 14px rgba(0,0,0,.2)}
+.codebox{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:10px 18px;text-align:center}
+.two{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar .tr{height:12px;background:#dbeafe;border-radius:99px;overflow:hidden}
+.bar .tr>div{height:100%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#10b981)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.types{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.type{border-left:5px solid;padding:10px 14px;background:#f5f9ff;border-radius:0 14px 14px 0;font-size:14px}
+.career{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin-bottom:12px;break-inside:avoid;background:#fff;transition:.2s}
+.career:hover{box-shadow:var(--shadow-h);border-color:#93c5fd}
+.career .rank{position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--grad)}
+.career:nth-child(n+5) .rank{background:#93c5fd}
+.career .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.career .name{font-weight:700;font-size:17px;color:var(--ink)}
+.career .grp{font-size:12px;color:var(--muted)}
+.mbar{height:6px;border-radius:99px;background:#dbeafe;margin:8px 0 4px;overflow:hidden}
+.mbar>div{height:100%;border-radius:99px;background:linear-gradient(90deg,#06b6d4,#10b981)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--p-l);color:var(--p);margin:2px 4px 2px 0}
+.pill.t{background:var(--teal-l);color:#0f766e}
+.match{font-weight:800;white-space:nowrap}
+.why{font-size:13px;color:var(--muted);margin-top:6px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#eff6ff;font-weight:700;color:var(--ink)}
+.tbl tr:first-child th:first-child{border-top-left-radius:12px}
+.tbl tr:first-child th:last-child{border-top-right-radius:12px}
+.plan h4{margin:14px 0 8px;font-size:15px;color:var(--p);display:flex;align-items:center;gap:8px}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{margin:6px 0;padding:10px 14px 10px 40px;background:#f5f9ff;border-radius:12px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:6px;background:var(--teal);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed #bfdbfe;padding-top:12px;margin-top:14px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 16px 30px}
+footer a{color:var(--p);font-weight:600}
+/* Tra cứu – chi tiết – so sánh */
+.filters{display:grid;grid-template-columns:2fr 1.3fr 1.3fr 1.2fr;gap:10px;margin:14px 0 16px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lcard{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fff;transition:.2s}
+.lcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:#93c5fd}
+.lcard p{font-size:14px;margin:0;flex:1;color:#475569}
+.lcard .name{font-weight:700;color:var(--ink);cursor:pointer;font-size:16px}
+.gico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--p-l);font-size:20px;flex:none}
+.lhead{display:flex;gap:10px;align-items:flex-start}
+.lcard .name:hover,.career .name.link:hover{color:var(--p)}
+.career .name.link{cursor:pointer}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dsec{background:#f5f9ff;border-radius:14px;padding:14px 16px}
+.dsec h4{margin:0 0 8px;font-size:15px;color:var(--p)}
+.dsec ul{margin:0;padding-left:20px}
+.dsec p:last-child{margin:0}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.vh{background:#d1fae5;color:#047857} .badge.h{background:#dbeafe;color:#1d4ed8} .badge.n{background:#f1f5f9;color:var(--muted)}
+.cmp th{width:170px}
+.cmp td,.cmp th{font-size:14px}
+.cmp thead th{background:var(--grad);color:#fff;width:auto}
+.cmp tbody th,.cmp tr>th:first-child{position:sticky;left:0;z-index:1}
+/* Giáo viên */
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;background:#eff6ff;padding:6px;border-radius:14px}
+.tabs button{border:0;background:none;padding:10px 14px;font-size:14px;cursor:pointer;border-radius:10px;font-family:inherit;color:var(--muted);font-weight:600}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(30,64,175,.12)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{border-radius:16px;padding:16px;background:#f5f9ff;border:1px solid var(--line)}
+.kpi:first-child{background:var(--grad);color:#fff;border:0}
+.kpi:first-child b,.kpi:first-child span{color:#fff}
+.kpi b{display:block;font-size:28px;color:var(--p);font-weight:800}
+.kpi span{font-size:13px;color:var(--muted)}
+pre.code{background:#0f172a;color:#e0e7ff;padding:14px;border-radius:12px;font-size:12px;max-height:260px;overflow:auto;letter-spacing:0;white-space:pre;text-shadow:none;font-weight:400;line-height:1.5}
+ol.guide li{margin:8px 0}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* ===== Điện thoại ===== */
+@media (max-width:720px){
+  body{font-size:15.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  main{padding:14px 12px 24px}
+  .card{padding:18px;border-radius:16px;margin-bottom:14px}
+  h2{font-size:21px}
+  .topbar{padding:10px 14px}
+  .topbar h1{font-size:16px}
+  .topbar .logo{width:34px;height:34px;border-radius:10px}
+  /* Thanh điều hướng dưới đáy */
+  .tnav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,64,175,.08)}
+  .tnav button{flex-direction:column;gap:2px;background:none;border:0;color:var(--muted);border-radius:12px;padding:6px 4px;font-size:12px}
+  .tnav button .ic{font-size:22px}
+  .tnav button.on{color:var(--p);background:var(--p-xl)}
+  body.quiz .tnav{display:none}
+  body.quiz{padding-bottom:0}
+  .grid2,.two,.kpis,.lgrid,.dgrid{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr;gap:8px}
+  .filters input,.filters select:last-child{grid-column:1/-1}
+  .filters select{font-size:14px;padding:10px}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero{padding:26px 20px}
+  .hero h2{font-size:24px}
+  .hero .row .btn{flex:1}
+  .types{grid-template-columns:1fr}
+  .q{flex-direction:column;align-items:stretch;padding:14px}
+  .opts button{flex:1;min-width:0;padding:10px 4px;font-size:13px;min-height:58px}
+  .opts.lv button{min-height:48px}
+  .qhead .ico{width:44px;height:44px;font-size:22px}
+  .qhead h2{font-size:19px}
+  /* Nút Quay lại / Tiếp tục dính đáy màn hình */
+  body.quiz .nav{position:sticky;bottom:0;margin:16px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-radius:0 0 16px 16px;z-index:5}
+  .nav .btn{flex:1}
+  .res-head{margin:-18px -18px 18px;padding:20px 18px}
+  .code{font-size:36px}
+  .career{padding:14px 14px 14px 58px}
+  .career .rank{left:12px;top:14px;width:34px;height:34px}
+  .bar{grid-template-columns:100px 1fr 40px}
+  .row > .btn{flex:1 1 auto}
+  .kpis{grid-template-columns:1fr 1fr}
+  .cmp th{width:120px;min-width:120px}
+  .cmp td{min-width:180px}
+  .tabs button{flex:1;padding:10px 6px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:13px;padding:0}
+  .topbar,footer,.noprint,.nav,.tnav{display:none!important}
+  main{padding:0;max-width:none}
+  .card{border:0;padding:8px 0;margin:0;box-shadow:none;animation:none}
+  .res-head{margin:0 0 14px;border-radius:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .career,.card.keep{break-inside:avoid}
+  .career:hover,.lcard:hover{box-shadow:none;transform:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#10b981" stroke="#10b981"/></svg>
+  </div>
+  <div>
+    <h1>Khám phá nghề nghiệp phù hợp</h1>
+    <div class="school" id="schoolLabel"></div>
+  </div>
+  <nav class="tnav noprint" aria-label="Điều hướng chính">
+    <button data-go="home"><span class="ic" aria-hidden="true">🏠</span><span>Trang đầu</span></button>
+    <button data-go="lib"><span class="ic" aria-hidden="true">🔎</span><span>Tra cứu nghề</span></button>
+    <button data-go="cmp"><span class="ic" aria-hidden="true">⚖️</span><span>So sánh <span id="cmpN"></span></span></button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="noprint">
+  Công cụ hỗ trợ định hướng nghề nghiệp · Kết quả mang tính tham khảo ·
+  <a href="#" id="teacherLink">Dành cho giáo viên</a>
+</footer>
+
+<script type="text/plain" id="gsCode">/**
+ * APPS SCRIPT – NHẬN KẾT QUẢ HƯỚNG NGHIỆP VỀ GOOGLE SHEETS
+ * 1) Đổi MA_BI_MAT bên dưới thành mã riêng của thầy/cô (dùng để xem thống kê).
+ * 2) Chạy hàm caiDat() một lần để cấp quyền và tạo trang tính.
+ * 3) Triển khai > Tùy chọn triển khai mới > Ứng dụng web
+ *    - Thực thi dưới dạng: Tôi
+ *    - Người có quyền truy cập: Bất kỳ ai
+ * 4) Sao chép URL ứng dụng web, dán vào trang Giáo viên của công cụ.
+ */
+const MA_BI_MAT = 'doi-ma-nay';
+
+const TIEU_DE = ['Thời gian', 'Họ tên', 'Lớp', 'Trường', 'Cấp học', 'Mã Holland',
+  'R - Kỹ thuật (%)', 'I - Nghiên cứu (%)', 'A - Nghệ thuật (%)', 'S - Xã hội (%)', 'E - Quản lý (%)', 'C - Nghiệp vụ (%)',
+  'Ngôn ngữ (%)', 'Logic - Toán (%)', 'Không gian (%)', 'Vận động (%)', 'Âm nhạc (%)', 'Giao tiếp (%)', 'Nội tâm (%)', 'Tự nhiên (%)',
+  'Môn học mạnh', 'Giá trị nghề nghiệp', 'Dự định', 'Ngành quan tâm',
+  'Ngành gợi ý 1', 'Ngành gợi ý 2', 'Ngành gợi ý 3', 'Tổ hợp môn / Khối gợi ý'];
+
+const KHOA = ['hoten', 'lop', 'truong', 'cap', 'holland', 'R', 'I', 'A', 'S', 'E', 'C',
+  'NN', 'LG', 'KG', 'VD', 'AN', 'GT', 'NT', 'TN', 'monmanh', 'giatri', 'dudinh', 'quantam',
+  'nganh1', 'nganh2', 'nganh3', 'tohop'];
+
+function caiDat() { damBao_(); }
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const sh = damBao_();
+    const hang = [new Date()].concat(KHOA.map(function (k) { return lamSach_(d[k]); }));
+    sh.appendRow(hang);
+    return traVe_({ ok: true });
+  } catch (err) {
+    return traVe_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  let kq;
+  if (p.key !== MA_BI_MAT) {
+    kq = { ok: false, error: 'Sai mã bí mật' };
+  } else {
+    const sh = damBao_();
+    const v = sh.getDataRange().getValues();
+    v.shift();
+    const tz = Session.getScriptTimeZone();
+    kq = { ok: true, rows: v.map(function (r) {
+      return r.map(function (x) { return x instanceof Date ? Utilities.formatDate(x, tz, 'dd/MM/yyyy HH:mm') : x; });
+    }) };
+  }
+  const s = JSON.stringify(kq);
+  if (p.callback && /^[\w.]+$/.test(p.callback)) {
+    return ContentService.createTextOutput(p.callback + '(' + s + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.JSON);
+}
+
+function lamSach_(x) {
+  if (x === undefined || x === null) return '';
+  if (typeof x === 'number') return x;
+  x = String(x).slice(0, 300);
+  return /^[=+\-@]/.test(x) ? "'" + x : x;
+}
+
+function traVe_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function damBao_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('KetQua');
+  if (!sh) {
+    sh = ss.insertSheet('KetQua');
+    sh.appendRow(TIEU_DE);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, TIEU_DE.length).setFontWeight('bold').setBackground('#1e3a5f').setFontColor('#ffffff');
+    taoTongHop_(ss);
+  }
+  return sh;
+}
+
+function taoTongHop_(ss) {
+  if (ss.getSheetByName('TongHop')) return;
+  const t = ss.insertSheet('TongHop');
+  t.getRange('A1').setValue('TỔNG HỢP KẾT QUẢ HƯỚNG NGHIỆP').setFontWeight('bold').setFontSize(14);
+  t.getRange('A3').setValue('Tổng số học sinh');
+  t.getRange('B3').setFormula('=COUNTA(KetQua!B2:B)');
+  t.getRange('A5:C5').setValues([['Nhóm Holland', 'Số HS nổi trội', 'Điểm TB (%)']]).setFontWeight('bold');
+  const nhom = [['R - Kỹ thuật', 'R', 'G'], ['I - Nghiên cứu', 'I', 'H'], ['A - Nghệ thuật', 'A', 'I'],
+    ['S - Xã hội', 'S', 'J'], ['E - Quản lý', 'E', 'K'], ['C - Nghiệp vụ', 'C', 'L']];
+  nhom.forEach(function (n, i) {
+    const r = 6 + i;
+    t.getRange('A' + r).setValue(n[0]);
+    t.getRange('B' + r).setFormula('=COUNTIF(KetQua!F2:F,"' + n[1] + '*")');
+    t.getRange('C' + r).setFormula('=IFERROR(ROUND(AVERAGE(KetQua!' + n[2] + '2:' + n[2] + '),0),0)');
+  });
+  t.getRange('A13:B13').setValues([['Trí thông minh', 'Điểm TB (%)']]).setFontWeight('bold');
+  const mi = [['Ngôn ngữ', 'M'], ['Logic - Toán', 'N'], ['Không gian', 'O'], ['Vận động', 'P'],
+    ['Âm nhạc', 'Q'], ['Giao tiếp', 'R'], ['Nội tâm', 'S'], ['Tự nhiên', 'T']];
+  mi.forEach(function (m, i) {
+    const r = 14 + i;
+    t.getRange('A' + r).setValue(m[0]);
+    t.getRange('B' + r).setFormula('=IFERROR(ROUND(AVERAGE(KetQua!' + m[1] + '2:' + m[1] + '),0),0)');
+  });
+  t.getRange('E5').setValue('Ngành gợi ý số 1 phổ biến nhất').setFontWeight('bold');
+  t.getRange('E6').setFormula('=IFERROR(QUERY(KetQua!Y2:Y,"select Y, count(Y) where Y is not null group by Y order by count(Y) desc label count(Y) \'Số HS\'",0),"")');
+  t.getRange('H5').setValue('Số HS theo lớp').setFontWeight('bold');
+  t.getRange('H6').setFormula('=IFERROR(QUERY(KetQua!C2:C,"select C, count(C) where C is not null group by C order by C label count(C) \'Số HS\'",0),"")');
+  t.setColumnWidth(1, 170);
+  t.setColumnWidth(5, 280);
+}
+</script>
+
+<script>
+/* Bản gốc của trang (dùng để tạo file phát cho học sinh) – phải chạy trước mọi thay đổi DOM */
+const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+/* ======================= DỮ LIỆU ======================= */
+const TYPES = {
+  R:{ten:'Kỹ thuật', en:'Realistic', mota:'Thích làm việc với máy móc, công cụ, vật thể cụ thể; thực tế, khéo tay, ưa hành động.'},
+  I:{ten:'Nghiên cứu', en:'Investigative', mota:'Thích quan sát, tìm tòi, phân tích và giải quyết vấn đề bằng tư duy logic.'},
+  A:{ten:'Nghệ thuật', en:'Artistic', mota:'Giàu trí tưởng tượng, sáng tạo, thích tự do thể hiện bản thân.'},
+  S:{ten:'Xã hội', en:'Social', mota:'Thích giúp đỡ, giảng giải, chăm sóc và làm việc cùng con người.'},
+  E:{ten:'Quản lý', en:'Enterprising', mota:'Năng động, thích dẫn dắt, thuyết phục, kinh doanh và chấp nhận thử thách.'},
+  C:{ten:'Nghiệp vụ', en:'Conventional', mota:'Cẩn thận, ngăn nắp, thích làm việc với số liệu và quy trình rõ ràng.'}
+};
+const TORDER = ['R','I','A','S','E','C'];
+
+const RQ = {
+  R:['Sửa chữa đồ dùng, xe đạp, thiết bị trong nhà','Lắp ráp mô hình, đồ điện tử hoặc làm đồ thủ công','Làm việc ngoài trời: trồng cây, chăm sóc vật nuôi','Sử dụng, vận hành máy móc và dụng cụ kỹ thuật'],
+  I:['Tìm hiểu nguyên nhân của các hiện tượng tự nhiên','Giải các bài toán, câu đố logic khó','Làm thí nghiệm, quan sát và ghi chép kết quả','Đọc sách, xem video về khoa học – công nghệ'],
+  A:['Vẽ, thiết kế, trang trí hoặc chụp ảnh','Viết truyện, làm thơ, viết bài chia sẻ','Ca hát, chơi nhạc cụ, diễn kịch hoặc nhảy','Nghĩ ra những ý tưởng mới lạ, khác biệt'],
+  S:['Giảng bài, giúp bạn bè hiểu bài','Lắng nghe, chia sẻ, động viên người khác','Tham gia hoạt động tình nguyện, thiện nguyện','Chăm sóc trẻ nhỏ, người già hoặc người ốm'],
+  E:['Làm lớp trưởng, trưởng nhóm, dẫn dắt hoạt động','Thuyết phục người khác đồng ý với ý kiến của mình','Buôn bán, kinh doanh nhỏ, tổ chức sự kiện','Đặt mục tiêu cao và cạnh tranh để đạt được'],
+  C:['Sắp xếp tài liệu, đồ đạc gọn gàng, ngăn nắp','Ghi chép, tính toán thu chi cẩn thận, chính xác','Làm việc theo kế hoạch, quy trình rõ ràng','Nhập liệu, lập bảng biểu trên máy tính']
+};
+// Xen kẽ: mỗi trang 6 câu có đủ 6 nhóm
+const RIASEC_Q = [];
+for(let i=0;i<4;i++) TORDER.forEach(t=>RIASEC_Q.push({id:'r'+t+i, t, text:RQ[t][i]}));
+
+const MI = {
+  NN:{ten:'Ngôn ngữ', q:['Tôi diễn đạt ý tưởng bằng lời nói, bài viết khá dễ dàng','Tôi thích đọc sách, học từ mới hoặc ngoại ngữ']},
+  LG:{ten:'Logic – Toán', q:['Tôi tính nhẩm nhanh và thích tìm ra quy luật','Tôi hay hỏi “tại sao” và phân tích vấn đề từng bước']},
+  KG:{ten:'Không gian', q:['Tôi dễ hình dung hình ảnh, bản đồ, vật thể 3D','Tôi nhớ bài tốt hơn khi có hình vẽ, sơ đồ']},
+  VD:{ten:'Vận động', q:['Tôi khéo tay hoặc giỏi thể thao, múa','Tôi học tốt nhất khi được trực tiếp làm, thực hành']},
+  AN:{ten:'Âm nhạc', q:['Tôi cảm nhận nhịp điệu, giai điệu rất tốt','Tôi thuộc bài hát nhanh, hay ngân nga khi làm việc']},
+  GT:{ten:'Giao tiếp', q:['Tôi dễ kết bạn và làm việc nhóm hiệu quả','Tôi nhận ra cảm xúc, tâm trạng của người khác']},
+  NT:{ten:'Nội tâm', q:['Tôi hiểu rõ điểm mạnh, điểm yếu của bản thân','Tôi thích tự suy ngẫm và tự đặt mục tiêu cho mình']},
+  TN:{ten:'Tự nhiên', q:['Tôi yêu thích cây cối, động vật, thiên nhiên','Tôi dễ nhận biết, phân loại các loài và hiện tượng tự nhiên']}
+};
+const MORDER = ['NN','LG','KG','VD','AN','GT','NT','TN'];
+const MI_Q = [];
+for(let i=0;i<2;i++) MORDER.forEach(k=>MI_Q.push({id:'m'+k+i, k, text:MI[k].q[i]}));
+
+const SUBJ = {toan:'Toán',van:'Ngữ văn',anh:'Tiếng Anh',ly:'Vật lý',hoa:'Hóa học',sinh:'Sinh học',su:'Lịch sử',dia:'Địa lý',gdcd:'GDCD / GD Kinh tế & Pháp luật',tin:'Tin học',cn:'Công nghệ',nt:'Nghệ thuật (Âm nhạc, Mỹ thuật)'};
+const SORDER = Object.keys(SUBJ);
+const LEVEL = ['Yếu','Trung bình','Khá','Giỏi'];
+
+const VALS = {thunhap:'Thu nhập cao',ondinh:'Ổn định, an toàn',sangtao:'Được sáng tạo',giupdo:'Giúp ích cho người khác',lanhdao:'Lãnh đạo, có vị thế',tudo:'Tự do, linh hoạt',khampha:'Khám phá, thử thách mới',ngoaitroi:'Vận động, làm việc ngoài trời'};
+
+const PLANS = {
+  THCS:{thpt:'Học tiếp THPT',nghe:'Học nghề (trung cấp / mô hình 9+)',chuaro:'Chưa rõ'},
+  THPT:{daihoc:'Học đại học',caodang:'Học cao đẳng / học nghề',duhoc:'Du học',dilam:'Đi làm sớm',chuaro:'Chưa rõ'}
+};
+const XA = {xa:'Sẵn sàng học xa nhà',gan:'Muốn học gần nhà',chuaro:'Chưa nghĩ tới'};
+
+const KHOI = {
+  A00:{m:['toan','ly','hoa']}, A01:{m:['toan','ly','anh']}, B00:{m:['toan','hoa','sinh']}, B08:{m:['toan','sinh','anh']},
+  C00:{m:['van','su','dia']}, D01:{m:['toan','van','anh']}, D07:{m:['toan','hoa','anh']}, D08:{m:['toan','sinh','anh']},
+  D14:{m:['van','su','anh']}, V00:{m:['toan','ly'],nk:'Vẽ mỹ thuật'}, V01:{m:['toan','van'],nk:'Vẽ mỹ thuật'},
+  H00:{m:['van'],nk:'Năng khiếu vẽ 1, 2'}, N00:{m:['van'],nk:'Năng khiếu âm nhạc 1, 2'}, T00:{m:['toan','sinh'],nk:'Năng khiếu TDTT'},
+  M00:{m:['van','toan'],nk:'Đọc diễn cảm, Hát'}, S00:{m:['van'],nk:'Năng khiếu sân khấu – điện ảnh'}
+};
+
+// Ngành: n tên, g nhóm, c mã Holland, mi, mon, k khối, v giá trị, d mô tả, s kỹ năng, p lối đi cao đẳng/nghề, a từ khóa
+const CAREERS = [
+ {n:'Kỹ thuật cơ khí – Cơ điện tử',g:'Kỹ thuật – Công nghệ',c:'RIC',mi:['LG','KG','VD'],mon:['toan','ly','cn'],k:['A00','A01'],v:['ondinh','khampha'],d:'Thiết kế, chế tạo, vận hành máy móc, robot và dây chuyền sản xuất tự động.',s:['Đọc bản vẽ kỹ thuật','Tư duy không gian','Phần mềm CAD'],p:'Cao đẳng Cơ điện tử, Cắt gọt kim loại',a:'co khi robot'},
+ {n:'Kỹ thuật điện – điện tử – viễn thông',g:'Kỹ thuật – Công nghệ',c:'RIC',mi:['LG','KG'],mon:['toan','ly','cn','tin'],k:['A00','A01'],v:['thunhap','khampha'],d:'Thiết kế, lắp đặt, bảo trì hệ thống điện, thiết bị điện tử và mạng viễn thông.',s:['Lắp ráp mạch điện','Lập trình vi điều khiển','An toàn điện'],p:'Cao đẳng Điện tử công nghiệp',a:'dien tu vien thong'},
+ {n:'Công nghệ ô tô',g:'Kỹ thuật – Công nghệ',c:'RIE',mi:['VD','LG','KG'],mon:['toan','ly','cn'],k:['A00','A01'],v:['ondinh','thunhap'],d:'Chẩn đoán, bảo dưỡng, cải tiến ô tô, xe điện và hệ thống động lực.',s:['Chẩn đoán lỗi kỹ thuật','Khéo tay','Tiếng Anh kỹ thuật'],p:'Cao đẳng Công nghệ ô tô',a:'oto xe'},
+ {n:'Điện công nghiệp – Điện lạnh',g:'Kỹ thuật – Công nghệ',c:'RCI',mi:['VD','LG'],mon:['cn','ly','toan'],k:['A00','A01'],v:['ondinh','ngoaitroi'],d:'Lắp đặt, vận hành, bảo trì hệ thống điện, điều hòa, máy lạnh.',s:['An toàn điện','Khéo tay','Đọc sơ đồ mạch'],p:'Trung cấp / Cao đẳng Điện công nghiệp, Kỹ thuật máy lạnh',a:'dien lanh tho dien'},
+ {n:'Kỹ thuật xây dựng',g:'Kỹ thuật – Công nghệ',c:'RIC',mi:['KG','LG'],mon:['toan','ly'],k:['A00','A01'],v:['thunhap','ngoaitroi'],d:'Thiết kế, thi công, giám sát nhà cửa, cầu đường và công trình hạ tầng.',s:['Đọc bản vẽ','Tính toán kết cấu','Quản lý công trường'],p:'Cao đẳng Xây dựng dân dụng',a:'xay dung ky su cau duong'},
+ {n:'Kiến trúc',g:'Kỹ thuật – Công nghệ',c:'AIR',mi:['KG','LG'],mon:['toan','ly','nt','van'],k:['V00','V01'],v:['sangtao','thunhap'],d:'Thiết kế công trình, không gian sống vừa thẩm mỹ vừa tiện dụng.',s:['Vẽ mỹ thuật','Phần mềm 3D','Cảm quan thẩm mỹ'],a:'kien truc su'},
+ {n:'Công nghệ thông tin – Kỹ thuật phần mềm',g:'Công nghệ số',c:'ICR',mi:['LG'],mon:['toan','tin','anh','ly'],k:['A00','A01','D01'],v:['thunhap','khampha','tudo'],d:'Xây dựng phần mềm, ứng dụng di động, website và hệ thống thông tin.',s:['Lập trình','Giải quyết vấn đề','Tiếng Anh chuyên ngành'],p:'Cao đẳng Lập trình máy tính',a:'it cntt lap trinh phan mem may tinh'},
+ {n:'Khoa học dữ liệu – Trí tuệ nhân tạo',g:'Công nghệ số',c:'ICE',mi:['LG','NT'],mon:['toan','tin','anh'],k:['A00','A01','D07'],v:['thunhap','khampha'],d:'Phân tích dữ liệu lớn, xây dựng mô hình AI hỗ trợ ra quyết định.',s:['Xác suất – thống kê','Lập trình Python','Tư duy phản biện'],a:'ai tri tue nhan tao du lieu data'},
+ {n:'An toàn thông tin',g:'Công nghệ số',c:'ICR',mi:['LG','NT'],mon:['toan','tin','anh'],k:['A00','A01'],v:['thunhap','ondinh'],d:'Bảo vệ hệ thống, dữ liệu của tổ chức trước các cuộc tấn công mạng.',s:['Mạng máy tính','Cẩn trọng, tỉ mỉ','Đạo đức nghề nghiệp'],a:'an ninh mang bao mat hacker'},
+ {n:'Vi mạch – Bán dẫn',g:'Kỹ thuật – Công nghệ',c:'IRC',mi:['LG','KG'],mon:['toan','ly','tin','anh'],k:['A00','A01'],v:['thunhap','khampha'],d:'Thiết kế, sản xuất, kiểm thử chip – ngành mũi nhọn đang thiếu nhiều nhân lực.',s:['Vật lý chất rắn','Tư duy toán học','Tiếng Anh chuyên ngành'],a:'chip ban dan vi mach'},
+ {n:'Y khoa (Bác sĩ)',g:'Sức khỏe',c:'ISR',mi:['LG','GT','TN'],mon:['sinh','hoa','toan'],k:['B00','B08'],v:['giupdo','ondinh','thunhap'],d:'Khám, chẩn đoán và điều trị bệnh; thời gian học dài (6 năm) và cần nhiều nỗ lực.',s:['Kiên trì học tập','Giao tiếp với người bệnh','Chịu áp lực'],a:'bac si y khoa y da khoa'},
+ {n:'Răng – Hàm – Mặt',g:'Sức khỏe',c:'IRS',mi:['VD','LG'],mon:['sinh','hoa','toan'],k:['B00'],v:['thunhap','giupdo'],d:'Chăm sóc, điều trị và phục hình thẩm mỹ răng miệng.',s:['Khéo tay, tỉ mỉ','Giao tiếp','Cảm quan thẩm mỹ'],a:'nha khoa rang ham mat'},
+ {n:'Dược học',g:'Sức khỏe',c:'ICS',mi:['LG','TN'],mon:['hoa','sinh','toan'],k:['B00','A00'],v:['ondinh','thunhap'],d:'Nghiên cứu, sản xuất, kiểm nghiệm và tư vấn sử dụng thuốc an toàn.',s:['Hóa học','Cẩn thận, chính xác','Tư vấn khách hàng'],p:'Cao đẳng Dược',a:'duoc si thuoc'},
+ {n:'Điều dưỡng',g:'Sức khỏe',c:'SIR',mi:['GT','VD'],mon:['sinh','hoa'],k:['B00','B08'],v:['giupdo','ondinh'],d:'Chăm sóc, theo dõi, hỗ trợ điều trị người bệnh; nhu cầu lớn trong và ngoài nước.',s:['Ân cần, kiên nhẫn','Chịu áp lực','Ngoại ngữ'],p:'Cao đẳng Điều dưỡng',a:'dieu duong y ta'},
+ {n:'Công nghệ sinh học',g:'Khoa học tự nhiên',c:'IRC',mi:['TN','LG'],mon:['sinh','hoa'],k:['B00','A00','D08'],v:['khampha'],d:'Ứng dụng sinh học vào y dược, nông nghiệp, thực phẩm và môi trường.',s:['Kỹ năng thí nghiệm','Tiếng Anh khoa học','Kiên nhẫn'],a:'sinh hoc cong nghe sinh hoc'},
+ {n:'Nông nghiệp công nghệ cao',g:'Nông – Lâm – Thủy sản',c:'RIE',mi:['TN','VD'],mon:['sinh','hoa','cn'],k:['B00','A00'],v:['ngoaitroi','khampha'],d:'Ứng dụng IoT, công nghệ sinh học vào trồng trọt, chăn nuôi hiện đại.',s:['Ứng dụng công nghệ','Quản lý sản xuất','Yêu thiên nhiên'],p:'Cao đẳng Trồng trọt, Chăn nuôi',a:'nong nghiep trong trot chan nuoi'},
+ {n:'Thú y',g:'Nông – Lâm – Thủy sản',c:'IRS',mi:['TN','VD'],mon:['sinh','hoa'],k:['B00','A00'],v:['giupdo','ngoaitroi'],d:'Chăm sóc sức khỏe, phòng và chữa bệnh cho vật nuôi, thú cưng.',s:['Yêu động vật','Khéo tay','Bình tĩnh'],p:'Cao đẳng Thú y',a:'bac si thu y dong vat'},
+ {n:'Khoa học – Kỹ thuật môi trường',g:'Khoa học tự nhiên',c:'IRS',mi:['TN','LG'],mon:['sinh','hoa','dia'],k:['A00','B00','D07'],v:['giupdo','ngoaitroi'],d:'Bảo vệ môi trường, xử lý chất thải, ứng phó biến đổi khí hậu.',s:['Khảo sát thực địa','Phân tích mẫu','Lập báo cáo'],a:'moi truong'},
+ {n:'Khoa học Trái đất (Địa chất, Khí tượng, Hải dương)',g:'Khoa học tự nhiên',c:'IRC',mi:['TN','KG'],mon:['toan','ly','dia'],k:['A00','A01'],v:['khampha','ngoaitroi'],d:'Nghiên cứu, dự báo thời tiết, khai thác tài nguyên, phòng chống thiên tai.',s:['Làm việc thực địa','Phân tích dữ liệu','Bản đồ – GIS'],a:'dia chat khi tuong thoi tiet'},
+ {n:'Sư phạm (Giáo viên)',g:'Giáo dục',c:'SAE',mi:['GT','NN','NT'],mon:['van','toan','anh'],k:['C00','D01','A00'],v:['giupdo','ondinh'],d:'Giảng dạy, giáo dục học sinh; Nhà nước có chính sách hỗ trợ học phí và sinh hoạt phí.',s:['Thuyết trình','Kiên nhẫn','Hiểu tâm lý học sinh'],p:'Cao đẳng Sư phạm Mầm non',a:'giao vien su pham day hoc'},
+ {n:'Tâm lý học',g:'Xã hội – Nhân văn',c:'SIA',mi:['GT','NT'],mon:['van','sinh','gdcd'],k:['C00','D01','B00'],v:['giupdo'],d:'Tìm hiểu tâm lý con người, tư vấn – trị liệu, hỗ trợ sức khỏe tinh thần.',s:['Lắng nghe, thấu cảm','Bảo mật thông tin','Quan sát'],a:'tam ly tu van'},
+ {n:'Công tác xã hội',g:'Xã hội – Nhân văn',c:'SEA',mi:['GT','NT'],mon:['van','gdcd','su'],k:['C00','D01'],v:['giupdo'],d:'Hỗ trợ người yếu thế, kết nối nguồn lực để giải quyết vấn đề cộng đồng.',s:['Thấu cảm','Tổ chức hoạt động','Giải quyết vấn đề'],a:'cong tac xa hoi'},
+ {n:'Luật',g:'Xã hội – Nhân văn',c:'ESI',mi:['NN','LG','GT'],mon:['van','su','gdcd','toan','anh'],k:['C00','D01','A00'],v:['thunhap','lanhdao'],d:'Tư vấn pháp lý, tranh tụng, xây dựng và thực thi pháp luật.',s:['Lập luận chặt chẽ','Đọc hiểu văn bản','Hùng biện'],a:'luat su phap luat'},
+ {n:'Hành chính – Quản lý nhà nước',g:'Xã hội – Nhân văn',c:'CES',mi:['NN','GT'],mon:['van','su','gdcd'],k:['C00','D01'],v:['ondinh','lanhdao'],d:'Làm việc tại cơ quan nhà nước, quản lý hành chính, xây dựng chính sách công.',s:['Soạn thảo văn bản','Tổ chức công việc','Giao tiếp'],a:'cong chuc hanh chinh'},
+ {n:'Quản trị kinh doanh',g:'Kinh tế – Kinh doanh',c:'ECS',mi:['GT','LG'],mon:['toan','anh','van'],k:['A00','A01','D01'],v:['lanhdao','thunhap'],d:'Lập kế hoạch, tổ chức và điều hành hoạt động của doanh nghiệp.',s:['Lãnh đạo nhóm','Giao tiếp','Ra quyết định'],a:'kinh doanh quan tri doanh nghiep'},
+ {n:'Marketing – Truyền thông số',g:'Kinh tế – Kinh doanh',c:'EAS',mi:['GT','NN','KG'],mon:['toan','van','anh','tin'],k:['A00','A01','D01'],v:['sangtao','thunhap'],d:'Nghiên cứu thị trường, xây dựng thương hiệu, quảng cáo trên nền tảng số.',s:['Sáng tạo nội dung','Phân tích số liệu','Thuyết phục'],a:'marketing quang cao'},
+ {n:'Kế toán – Kiểm toán',g:'Kinh tế – Kinh doanh',c:'CEI',mi:['LG'],mon:['toan','anh'],k:['A00','A01','D01'],v:['ondinh'],d:'Ghi chép, phân tích và kiểm tra số liệu tài chính của tổ chức.',s:['Cẩn thận, trung thực','Thành thạo Excel','Hiểu luật thuế'],p:'Cao đẳng Kế toán doanh nghiệp',a:'ke toan kiem toan'},
+ {n:'Tài chính – Ngân hàng',g:'Kinh tế – Kinh doanh',c:'CEI',mi:['LG','GT'],mon:['toan','anh'],k:['A00','A01','D01'],v:['thunhap','ondinh'],d:'Quản lý vốn, đầu tư, tín dụng, dịch vụ ngân hàng và công nghệ tài chính.',s:['Phân tích số liệu','Giao tiếp khách hàng','Quản lý rủi ro'],a:'ngan hang tai chinh'},
+ {n:'Logistics – Quản lý chuỗi cung ứng',g:'Kinh tế – Kinh doanh',c:'ECR',mi:['LG','GT'],mon:['toan','anh','dia'],k:['A00','A01','D01'],v:['thunhap','khampha'],d:'Điều phối vận chuyển, kho bãi, xuất nhập khẩu hàng hóa.',s:['Lập kế hoạch','Tiếng Anh thương mại','Xử lý tình huống'],p:'Cao đẳng Logistics',a:'logistics xuat nhap khau van tai'},
+ {n:'Thương mại điện tử',g:'Kinh tế – Kinh doanh',c:'ECA',mi:['LG','GT'],mon:['toan','tin','anh'],k:['A00','A01','D01'],v:['thunhap','tudo'],d:'Kinh doanh trực tuyến, vận hành sàn thương mại điện tử, bán hàng đa kênh.',s:['Digital marketing','Phân tích dữ liệu','Chăm sóc khách hàng'],a:'thuong mai dien tu ban hang online'},
+ {n:'Du lịch – Khách sạn – Nhà hàng',g:'Dịch vụ',c:'ESA',mi:['GT','NN'],mon:['anh','van','dia'],k:['D01','C00'],v:['tudo','khampha'],d:'Tổ chức tour, hướng dẫn du lịch, quản lý dịch vụ lưu trú và ăn uống.',s:['Ngoại ngữ','Giao tiếp','Xử lý tình huống'],p:'Cao đẳng Quản trị khách sạn, Hướng dẫn du lịch',a:'du lich khach san huong dan vien'},
+ {n:'Kỹ thuật chế biến món ăn – Ẩm thực',g:'Dịch vụ',c:'RAE',mi:['VD','KG'],mon:['cn','sinh'],k:['D01','A00'],v:['sangtao','tudo'],d:'Chế biến món ăn, quản lý bếp, kinh doanh ẩm thực.',s:['Khéo tay','Sáng tạo món mới','An toàn thực phẩm'],p:'Trung cấp / Cao đẳng Kỹ thuật chế biến món ăn',a:'dau bep nau an am thuc'},
+ {n:'Ngôn ngữ Anh – Biên phiên dịch',g:'Ngôn ngữ – Quốc tế',c:'ASI',mi:['NN','GT'],mon:['anh','van'],k:['D01','D14'],v:['tudo','khampha'],d:'Biên dịch, phiên dịch, giảng dạy và làm việc trong môi trường quốc tế.',s:['4 kỹ năng tiếng Anh','Hiểu biết văn hóa','Diễn đạt tốt'],a:'tieng anh phien dich bien dich ngon ngu'},
+ {n:'Quan hệ quốc tế – Kinh tế đối ngoại',g:'Ngôn ngữ – Quốc tế',c:'ESI',mi:['NN','GT','LG'],mon:['anh','van','su','toan'],k:['D01','D14','A01'],v:['lanhdao','khampha'],d:'Hoạt động ngoại giao, hợp tác và thương mại quốc tế.',s:['Ngoại ngữ','Đàm phán','Hiểu biết thời sự'],a:'ngoai giao quan he quoc te'},
+ {n:'Báo chí – Truyền thông',g:'Nghệ thuật – Truyền thông',c:'AES',mi:['NN','GT'],mon:['van','su','dia','anh'],k:['C00','D01'],v:['sangtao','tudo'],d:'Viết tin bài, sản xuất chương trình và nội dung đa phương tiện.',s:['Viết','Phỏng vấn','Quay dựng video'],a:'bao chi nha bao mc'},
+ {n:'Thiết kế đồ họa',g:'Nghệ thuật – Truyền thông',c:'AER',mi:['KG'],mon:['nt','tin'],k:['H00','V01'],v:['sangtao','tudo'],d:'Thiết kế hình ảnh, logo, bao bì, giao diện ứng dụng.',s:['Vẽ','Photoshop, Illustrator','Cảm quan thẩm mỹ'],p:'Cao đẳng Thiết kế đồ họa',a:'do hoa thiet ke ve'},
+ {n:'Thiết kế game – Đa phương tiện',g:'Nghệ thuật – Truyền thông',c:'AIR',mi:['KG','LG'],mon:['tin','nt','toan'],k:['A00','A01','D01','H00'],v:['sangtao','tudo'],d:'Thiết kế, phát triển trò chơi, hoạt hình và hiệu ứng hình ảnh.',s:['Lập trình','Kể chuyện','Đồ họa 3D'],a:'game hoat hinh da phuong tien'},
+ {n:'Thiết kế thời trang',g:'Nghệ thuật – Truyền thông',c:'AER',mi:['KG','VD'],mon:['nt','van'],k:['H00'],v:['sangtao'],d:'Sáng tạo mẫu trang phục, phụ kiện, xây dựng bộ sưu tập.',s:['Vẽ phác thảo','Cảm thụ màu sắc','Kỹ thuật may'],p:'Cao đẳng Thiết kế thời trang',a:'thoi trang may mac'},
+ {n:'Âm nhạc – Nghệ thuật biểu diễn',g:'Nghệ thuật – Truyền thông',c:'ASE',mi:['AN','VD','GT'],mon:['nt','van'],k:['N00'],v:['sangtao','tudo'],d:'Biểu diễn, sáng tác, giảng dạy âm nhạc và sân khấu.',s:['Năng khiếu','Luyện tập bền bỉ','Tự tin trước đám đông'],a:'ca si nhac si am nhac dien vien'},
+ {n:'Công an – Quân đội',g:'An ninh – Quốc phòng',c:'RES',mi:['VD','GT','NT'],mon:['toan','ly','van','su'],k:['A00','A01','C00','D01'],v:['ondinh','lanhdao','ngoaitroi'],d:'Bảo vệ an ninh trật tự, chủ quyền Tổ quốc; có yêu cầu sức khỏe và sơ tuyển riêng.',s:['Kỷ luật','Thể lực tốt','Bản lĩnh'],a:'cong an canh sat quan doi bo doi'},
+ {n:'Giáo dục thể chất – Huấn luyện thể thao',g:'Giáo dục',c:'SRE',mi:['VD','GT'],mon:['sinh','toan'],k:['T00'],v:['ngoaitroi','giupdo'],d:'Huấn luyện, giảng dạy thể thao, tổ chức hoạt động thể chất.',s:['Thể lực','Truyền cảm hứng','Kỷ luật'],a:'the thao huan luyen vien the duc'},
+ {n:'Hàng không',g:'Kỹ thuật – Công nghệ',c:'RIE',mi:['KG','LG','VD'],mon:['toan','ly','anh'],k:['A00','A01'],v:['thunhap','khampha'],d:'Điều khiển, bảo dưỡng tàu bay, điều hành và dịch vụ hàng không.',s:['Tiếng Anh','Bình tĩnh','Sức khỏe tốt'],a:'phi cong hang khong may bay tiep vien'},
+ {n:'Lịch sử – Văn hóa – Khảo cổ',g:'Xã hội – Nhân văn',c:'IAS',mi:['NN','NT'],mon:['su','van','dia'],k:['C00','D14'],v:['khampha'],d:'Nghiên cứu, bảo tồn di sản, quản lý văn hóa, bảo tàng.',s:['Đọc tư liệu','Viết nghiên cứu','Tư duy phản biện'],a:'lich su van hoa khao co bao tang'},
+ /* ---- Ngành bổ sung ---- */
+ {n:'Kỹ thuật năng lượng – Năng lượng tái tạo',g:'Kỹ thuật – Công nghệ',c:'RIC',mi:['LG','TN'],mon:['toan','ly','cn'],k:['A00','A01'],v:['khampha','ngoaitroi'],d:'Thiết kế, vận hành hệ thống điện mặt trời, điện gió và sử dụng năng lượng tiết kiệm.',s:['Tính toán kỹ thuật','An toàn điện','Làm việc ngoài hiện trường'],p:'Cao đẳng Điện công nghiệp (năng lượng tái tạo)',a:'nang luong dien mat troi dien gio xanh',
+  cv:['Khảo sát, thiết kế hệ thống điện mặt trời áp mái, điện gió','Lắp đặt, vận hành, bảo trì nhà máy năng lượng','Tư vấn giải pháp tiết kiệm năng lượng'],noi:'Nhà máy điện, công ty năng lượng, doanh nghiệp lắp đặt điện mặt trời',tv:{m:'Rất cao',t:'Chuyển đổi năng lượng xanh là xu hướng tất yếu.'},tr:['ĐH Bách khoa Hà Nội','ĐH Điện lực','ĐH Bách khoa – ĐHQG TP.HCM']},
+ {n:'Kỹ thuật điều khiển – Tự động hóa',g:'Kỹ thuật – Công nghệ',c:'RIC',mi:['LG','KG'],mon:['toan','ly','tin'],k:['A00','A01'],v:['thunhap','khampha'],d:'Thiết kế hệ thống điều khiển, robot công nghiệp, dây chuyền và nhà máy thông minh.',s:['Lập trình PLC','Tư duy hệ thống','Tiếng Anh kỹ thuật'],p:'Cao đẳng Tự động hóa công nghiệp',a:'tu dong hoa robot plc',
+  cv:['Lập trình PLC, robot công nghiệp','Thiết kế, lắp đặt hệ thống điều khiển tự động','Bảo trì dây chuyền sản xuất'],noi:'Nhà máy, khu công nghiệp, công ty tích hợp hệ thống',tv:{m:'Rất cao',t:'Nhà máy thông minh, công nghiệp 4.0 cần nhiều kỹ sư.'},tr:['ĐH Bách khoa Hà Nội','ĐH Sư phạm Kỹ thuật TP.HCM','ĐH Công nghiệp Hà Nội']},
+ {n:'Internet vạn vật (IoT) – Hệ thống nhúng',g:'Công nghệ số',c:'IRC',mi:['LG','KG'],mon:['toan','tin','ly'],k:['A00','A01'],v:['khampha','thunhap'],d:'Phát triển thiết bị thông minh kết nối Internet: nhà thông minh, nông nghiệp thông minh, xe tự hành.',s:['Lập trình C/Python','Điện tử cơ bản','Sáng tạo sản phẩm'],a:'iot nha thong minh nhung arduino',
+  cv:['Thiết kế mạch và lập trình vi điều khiển','Xây dựng ứng dụng kết nối thiết bị – điện thoại','Thử nghiệm, cải tiến sản phẩm thông minh'],noi:'Công ty công nghệ, điện tử, startup sản phẩm thông minh',tv:{m:'Rất cao',t:'Thiết bị thông minh ngày càng phổ biến.'},tr:['Học viện Công nghệ Bưu chính Viễn thông','ĐH Công nghệ – ĐHQGHN','ĐH Bách khoa – ĐH Đà Nẵng']},
+ {n:'Quản trị mạng – Hỗ trợ kỹ thuật máy tính',g:'Công nghệ số',c:'RCI',mi:['LG','VD'],mon:['tin','toan','anh'],k:['A00','A01'],v:['ondinh','tudo'],d:'Lắp đặt, vận hành, sửa chữa máy tính và hệ thống mạng của cơ quan, doanh nghiệp.',s:['Cấu hình mạng','Xử lý sự cố','Giao tiếp người dùng'],p:'Trung cấp / Cao đẳng Quản trị mạng máy tính, Kỹ thuật sửa chữa – lắp ráp máy tính',a:'sua may tinh quan tri mang ky thuat vien it',
+  cv:['Cài đặt, sửa chữa máy tính, máy in, thiết bị mạng','Quản trị máy chủ, mạng nội bộ','Hỗ trợ người dùng xử lý sự cố'],noi:'Mọi cơ quan, trường học, doanh nghiệp, cửa hàng máy tính',tv:{m:'Cao',t:'Tổ chức nào cũng cần người phụ trách CNTT.'},tr:['Các trường cao đẳng kỹ thuật – công nghệ tại địa phương','Học viện Công nghệ Bưu chính Viễn thông']},
+ {n:'Thiết kế trải nghiệm – giao diện (UX/UI)',g:'Công nghệ số',c:'AIE',mi:['KG','GT'],mon:['nt','tin','van'],k:['A00','A01','D01','H00'],v:['sangtao','tudo','thunhap'],d:'Thiết kế giao diện ứng dụng, website sao cho đẹp, dễ dùng và hiểu người dùng.',s:['Phần mềm Figma','Thấu hiểu người dùng','Tư duy thiết kế'],a:'ux ui giao dien app thiet ke',
+  cv:['Nghiên cứu nhu cầu, thói quen người dùng','Vẽ khung, thiết kế giao diện ứng dụng, website','Thử nghiệm với người dùng và cải tiến'],noi:'Công ty phần mềm, ngân hàng số, thương mại điện tử, agency',tv:{m:'Cao',t:'Mọi sản phẩm số đều cần thiết kế trải nghiệm tốt.'},tr:['ĐH FPT','ĐH Mỹ thuật Công nghiệp','ĐH Công nghệ Thông tin – ĐHQG TP.HCM']},
+ {n:'Kỹ thuật y sinh',g:'Sức khỏe',c:'IRS',mi:['LG','TN'],mon:['toan','ly','sinh'],k:['A00','B00','A01'],v:['giupdo','khampha'],d:'Kết hợp kỹ thuật và y học: thiết bị y tế, chẩn đoán hình ảnh, vật liệu sinh học.',s:['Điện tử y sinh','Vận hành thiết bị','Tiếng Anh chuyên ngành'],a:'y sinh thiet bi y te',
+  cv:['Lắp đặt, vận hành, bảo trì thiết bị y tế','Nghiên cứu, phát triển thiết bị chẩn đoán','Tư vấn kỹ thuật cho bệnh viện'],noi:'Bệnh viện, công ty thiết bị y tế, viện nghiên cứu',tv:{m:'Cao',t:'Bệnh viện hiện đại hóa, thiết bị y tế tăng nhanh.'},tr:['ĐH Bách khoa Hà Nội','ĐH Quốc tế – ĐHQG TP.HCM']},
+ {n:'Kỹ thuật xét nghiệm y học',g:'Sức khỏe',c:'IRC',mi:['LG','TN'],mon:['sinh','hoa'],k:['B00','A00'],v:['ondinh','giupdo'],d:'Thực hiện xét nghiệm máu, vi sinh, sinh hóa giúp bác sĩ chẩn đoán bệnh.',s:['Tỉ mỉ, chính xác','Vận hành máy xét nghiệm','An toàn sinh học'],p:'Cao đẳng Kỹ thuật xét nghiệm',a:'xet nghiem ky thuat vien y',
+  cv:['Lấy mẫu, phân tích mẫu xét nghiệm','Vận hành, kiểm chuẩn máy xét nghiệm','Đọc và trả kết quả cho bác sĩ'],noi:'Bệnh viện, trung tâm y tế, phòng xét nghiệm tư nhân',tv:{m:'Cao',t:'Nhu cầu xét nghiệm và y tế dự phòng tăng.'},tr:['ĐH Y Hà Nội','ĐH Kỹ thuật Y tế Hải Dương','ĐH Y Dược TP.HCM']},
+ {n:'Y học cổ truyền',g:'Sức khỏe',c:'ISA',mi:['TN','GT'],mon:['sinh','hoa','van'],k:['B00'],v:['giupdo','ondinh'],d:'Chữa bệnh bằng thuốc nam, châm cứu, xoa bóp kết hợp y học hiện đại.',s:['Kiên nhẫn','Hiểu biết dược liệu','Khéo tay (châm cứu, xoa bóp)'],p:'Cao đẳng Y học cổ truyền',a:'dong y cham cuu thuoc nam',
+  cv:['Khám, bắt mạch, kê đơn thuốc y học cổ truyền','Châm cứu, xoa bóp, bấm huyệt','Nghiên cứu dược liệu'],noi:'Bệnh viện y học cổ truyền, phòng khám, cơ sở dược liệu',tv:{m:'Ổn định',t:'Được Nhà nước khuyến khích phát triển.'},tr:['Học viện Y Dược học cổ truyền Việt Nam','ĐH Y Dược TP.HCM']},
+ {n:'Kỹ thuật phục hồi chức năng (Vật lý trị liệu)',g:'Sức khỏe',c:'SRI',mi:['VD','GT'],mon:['sinh','toan'],k:['B00','B08'],v:['giupdo','ondinh'],d:'Giúp người bệnh, người khuyết tật, vận động viên phục hồi khả năng vận động.',s:['Thể lực tốt','Kiên nhẫn, động viên','Hiểu giải phẫu cơ thể'],p:'Cao đẳng Kỹ thuật phục hồi chức năng',a:'vat ly tri lieu phuc hoi chuc nang',
+  cv:['Đánh giá khả năng vận động của người bệnh','Hướng dẫn bài tập, trị liệu bằng máy','Theo dõi tiến triển phục hồi'],noi:'Bệnh viện, trung tâm phục hồi chức năng, câu lạc bộ thể thao',tv:{m:'Cao',t:'Dân số già hóa, nhu cầu phục hồi tăng.'},tr:['ĐH Y Hà Nội','ĐH Kỹ thuật Y tế Hải Dương','ĐH Y Dược TP.HCM']},
+ {n:'Dinh dưỡng – Công nghệ thực phẩm',g:'Khoa học tự nhiên',c:'IRC',mi:['TN','LG'],mon:['hoa','sinh'],k:['A00','B00','D07'],v:['khampha','giupdo'],d:'Nghiên cứu, sản xuất thực phẩm an toàn, xây dựng chế độ dinh dưỡng hợp lý.',s:['Thí nghiệm','An toàn vệ sinh thực phẩm','Sáng tạo sản phẩm'],p:'Cao đẳng Công nghệ thực phẩm',a:'thuc pham dinh duong',
+  cv:['Phát triển sản phẩm thực phẩm mới','Kiểm tra chất lượng, an toàn thực phẩm','Tư vấn chế độ dinh dưỡng'],noi:'Nhà máy thực phẩm, bệnh viện, trung tâm kiểm nghiệm',tv:{m:'Cao',t:'Công nghiệp thực phẩm là thế mạnh của Việt Nam.'},tr:['ĐH Bách khoa Hà Nội','Học viện Nông nghiệp Việt Nam','ĐH Công Thương TP.HCM']},
+ {n:'Giáo dục Mầm non',g:'Giáo dục',c:'SAE',mi:['GT','AN','VD'],mon:['van','nt','toan'],k:['M00'],v:['giupdo','ondinh'],d:'Chăm sóc, nuôi dưỡng và giáo dục trẻ từ 0–6 tuổi; được hỗ trợ học phí theo chính sách sư phạm.',s:['Yêu trẻ, kiên nhẫn','Hát, múa, kể chuyện','Sáng tạo trò chơi'],p:'Cao đẳng Sư phạm Mầm non',a:'giao vien mam non co giao',
+  cv:['Tổ chức hoạt động vui chơi, học tập cho trẻ','Chăm sóc bữa ăn, giấc ngủ, vệ sinh','Phối hợp với phụ huynh'],noi:'Trường mầm non công lập, tư thục, trung tâm giáo dục sớm',tv:{m:'Cao',t:'Nhiều địa phương vẫn thiếu giáo viên mầm non.'},tr:['ĐH Sư phạm Hà Nội','ĐH Sư phạm TP.HCM','CĐ Sư phạm Trung ương']},
+ {n:'Quản trị nhân lực',g:'Kinh tế – Kinh doanh',c:'ESC',mi:['GT','NT'],mon:['toan','van','anh'],k:['A00','D01','C00'],v:['lanhdao','ondinh'],d:'Tuyển dụng, đào tạo, đánh giá và chăm lo cho người lao động trong tổ chức.',s:['Giao tiếp','Đánh giá con người','Hiểu luật lao động'],a:'nhan su tuyen dung',
+  cv:['Tuyển dụng, phỏng vấn ứng viên','Xây dựng chính sách lương, thưởng','Tổ chức đào tạo, gắn kết nhân viên'],noi:'Phòng nhân sự doanh nghiệp, công ty tuyển dụng',tv:{m:'Ổn định',t:'Doanh nghiệp nào cũng cần bộ phận nhân sự.'},tr:['ĐH Kinh tế Quốc dân','ĐH Lao động – Xã hội','ĐH Kinh tế TP.HCM']},
+ {n:'Kinh doanh quốc tế',g:'Kinh tế – Kinh doanh',c:'ESC',mi:['GT','NN','LG'],mon:['toan','anh'],k:['A01','D01','A00'],v:['thunhap','khampha'],d:'Mua bán, hợp tác kinh doanh với đối tác nước ngoài, mở rộng thị trường quốc tế.',s:['Ngoại ngữ','Đàm phán','Hiểu biết văn hóa'],a:'kinh doanh quoc te xuat khau',
+  cv:['Tìm kiếm, đàm phán với đối tác nước ngoài','Lập hợp đồng ngoại thương','Nghiên cứu thị trường quốc tế'],noi:'Doanh nghiệp xuất nhập khẩu, tập đoàn đa quốc gia',tv:{m:'Cao',t:'Việt Nam hội nhập sâu, xuất khẩu tăng mạnh.'},tr:['ĐH Ngoại thương','ĐH Kinh tế Quốc dân','ĐH Kinh tế TP.HCM']},
+ {n:'Kinh doanh bất động sản',g:'Kinh tế – Kinh doanh',c:'ECS',mi:['GT','LG'],mon:['toan','van','anh'],k:['A00','D01'],v:['thunhap','tudo'],d:'Tư vấn, môi giới, định giá và quản lý dự án nhà đất.',s:['Thuyết phục','Đàm phán','Hiểu luật đất đai'],a:'bat dong san nha dat moi gioi',
+  cv:['Tư vấn, môi giới mua bán, cho thuê','Định giá bất động sản','Quản lý, vận hành tòa nhà'],noi:'Công ty bất động sản, sàn giao dịch, ngân hàng',tv:{m:'Ổn định',t:'Thu nhập phụ thuộc thị trường, cạnh tranh cao.'},tr:['ĐH Kinh tế Quốc dân','ĐH Kinh tế TP.HCM']},
+ {n:'Kinh tế – Phân tích kinh doanh',g:'Kinh tế – Kinh doanh',c:'ICE',mi:['LG'],mon:['toan','anh','tin'],k:['A00','A01','D01'],v:['thunhap','khampha'],d:'Phân tích số liệu kinh tế, thị trường để đưa ra quyết định kinh doanh và chính sách.',s:['Thống kê','Excel, Power BI','Tư duy phân tích'],a:'kinh te hoc thong ke phan tich du lieu kinh doanh',
+  cv:['Thu thập, phân tích số liệu kinh doanh','Lập báo cáo, dự báo xu hướng','Tham mưu cho lãnh đạo'],noi:'Doanh nghiệp, ngân hàng, cơ quan thống kê, viện nghiên cứu',tv:{m:'Cao',t:'Doanh nghiệp ngày càng ra quyết định dựa trên dữ liệu.'},tr:['ĐH Kinh tế Quốc dân','ĐH Kinh tế – Luật (ĐHQG TP.HCM)','ĐH Kinh tế – ĐHQGHN']},
+ {n:'Sáng tạo nội dung số – Truyền thông đa phương tiện',g:'Nghệ thuật – Truyền thông',c:'AES',mi:['KG','NN','GT'],mon:['van','tin','nt'],k:['C00','D01','H00'],v:['sangtao','tudo'],d:'Lên ý tưởng, quay dựng video, chụp ảnh, sản xuất nội dung cho mạng xã hội và thương hiệu.',s:['Kể chuyện','Quay – dựng video','Bắt xu hướng'],p:'Cao đẳng Truyền thông đa phương tiện',a:'youtuber tiktok content video quay dung',
+  cv:['Lên kịch bản, ý tưởng nội dung','Quay, chụp, dựng video','Quản lý kênh mạng xã hội'],noi:'Agency, doanh nghiệp, đài truyền hình, tự do (freelancer)',tv:{m:'Cao',t:'Nhu cầu nội dung số rất lớn nhưng cạnh tranh mạnh.'},tr:['Học viện Báo chí và Tuyên truyền','ĐH FPT','ĐH Khoa học Xã hội và Nhân văn (ĐHQGHN, ĐHQG TP.HCM)']},
+ {n:'Điện ảnh – Nhiếp ảnh',g:'Nghệ thuật – Truyền thông',c:'ARE',mi:['KG','VD'],mon:['nt','van'],k:['S00'],v:['sangtao','tudo'],d:'Đạo diễn, quay phim, chụp ảnh nghệ thuật, sản xuất phim và quảng cáo.',s:['Cảm quan hình ảnh','Sử dụng máy quay','Làm việc nhóm'],a:'dao dien quay phim nhiep anh dien anh',
+  cv:['Quay phim, chụp ảnh','Dựng phim, xử lý hậu kỳ','Đạo diễn, sản xuất phim, MV, quảng cáo'],noi:'Hãng phim, đài truyền hình, studio, tự do',tv:{m:'Ổn định',t:'Cần đam mê và sản phẩm thực tế để khẳng định.'},tr:['ĐH Sân khấu – Điện ảnh Hà Nội','ĐH Sân khấu – Điện ảnh TP.HCM']},
+ {n:'Thiết kế nội thất',g:'Nghệ thuật – Truyền thông',c:'AER',mi:['KG'],mon:['nt','toan'],k:['H00','V00','V01'],v:['sangtao','thunhap'],d:'Thiết kế không gian bên trong nhà ở, văn phòng, cửa hàng đẹp và tiện nghi.',s:['Vẽ phối cảnh','Phần mềm 3D','Cảm thụ màu sắc, vật liệu'],p:'Cao đẳng Thiết kế nội thất',a:'noi that trang tri nha',
+  cv:['Khảo sát, tư vấn ý tưởng cho khách hàng','Thiết kế bản vẽ 3D','Giám sát thi công nội thất'],noi:'Công ty kiến trúc – nội thất, xưởng đồ gỗ, tự do',tv:{m:'Cao',t:'Nhu cầu nhà ở, văn phòng hiện đại tăng.'},tr:['ĐH Kiến trúc Hà Nội','ĐH Mỹ thuật Công nghiệp','ĐH Kiến trúc TP.HCM']},
+ {n:'Ngôn ngữ Trung – Hàn – Nhật',g:'Ngôn ngữ – Quốc tế',c:'ASE',mi:['NN','GT'],mon:['anh','van'],k:['D01','D14'],v:['khampha','thunhap'],d:'Biên – phiên dịch, làm việc cho doanh nghiệp Trung Quốc, Hàn Quốc, Nhật Bản tại Việt Nam.',s:['Ngoại ngữ thứ hai','Hiểu văn hóa','Giao tiếp'],a:'tieng trung tieng han tieng nhat ngon ngu',
+  cv:['Phiên dịch, biên dịch tài liệu','Làm việc tại doanh nghiệp FDI','Hướng dẫn du lịch, giảng dạy ngoại ngữ'],noi:'Doanh nghiệp FDI, công ty du lịch, trung tâm ngoại ngữ',tv:{m:'Rất cao',t:'Doanh nghiệp Hàn, Nhật, Trung đầu tư mạnh vào Việt Nam.'},tr:['ĐH Ngoại ngữ – ĐHQGHN','ĐH Hà Nội','ĐH Khoa học Xã hội và Nhân văn – ĐHQG TP.HCM']},
+ {n:'Quản trị sự kiện – Dịch vụ giải trí',g:'Dịch vụ',c:'ESA',mi:['GT','NN','KG'],mon:['van','anh'],k:['D01','C00'],v:['sangtao','tudo'],d:'Lên kế hoạch, tổ chức hội nghị, lễ hội, đám cưới, chương trình giải trí.',s:['Tổ chức, điều phối','Xử lý tình huống','Giao tiếp'],p:'Cao đẳng Quản trị dịch vụ giải trí, sự kiện',a:'su kien event mc to chuc',
+  cv:['Lên ý tưởng, kế hoạch sự kiện','Điều phối nhân sự, nhà cung cấp','Dẫn chương trình, chăm sóc khách mời'],noi:'Công ty tổ chức sự kiện, khách sạn, khu vui chơi',tv:{m:'Cao',t:'Ngành dịch vụ, du lịch phục hồi mạnh.'},tr:['ĐH Văn hóa Hà Nội','ĐH Kinh tế Quốc dân','ĐH Văn hóa TP.HCM']},
+ {n:'Tiếp viên – Dịch vụ hàng không',g:'Dịch vụ',c:'SEA',mi:['GT','NN'],mon:['anh','van'],k:['D01','A01'],v:['khampha','thunhap'],d:'Phục vụ hành khách trên máy bay và tại sân bay; có yêu cầu ngoại hình, sức khỏe.',s:['Tiếng Anh giao tiếp','Phong thái chuyên nghiệp','Xử lý tình huống khẩn cấp'],a:'tiep vien hang khong san bay',
+  cv:['Phục vụ, đảm bảo an toàn hành khách trên chuyến bay','Làm thủ tục, hướng dẫn tại sân bay','Chăm sóc khách hàng hãng bay'],noi:'Hãng hàng không, sân bay, công ty dịch vụ mặt đất',tv:{m:'Cao',t:'Ngành hàng không tăng trưởng nhanh.'},tr:['Học viện Hàng không Việt Nam','Trung tâm đào tạo của các hãng bay']},
+ {n:'Nuôi trồng thủy sản',g:'Nông – Lâm – Thủy sản',c:'RIE',mi:['TN','VD'],mon:['sinh','hoa','cn'],k:['B00','A00'],v:['ngoaitroi','khampha'],d:'Nuôi tôm, cá, rong biển theo hướng công nghệ cao, bền vững.',s:['Quan sát môi trường nước','Phòng bệnh thủy sản','Quản lý trang trại'],p:'Cao đẳng Nuôi trồng thủy sản',a:'thuy san nuoi tom ca',
+  cv:['Quản lý ao nuôi, chất lượng nước','Phòng, trị bệnh cho thủy sản','Ứng dụng công nghệ nuôi tuần hoàn'],noi:'Trang trại, doanh nghiệp thủy sản, trạm khuyến ngư',tv:{m:'Cao',t:'Thủy sản là mặt hàng xuất khẩu chủ lực.'},tr:['ĐH Nha Trang','ĐH Cần Thơ','Học viện Nông nghiệp Việt Nam']},
+ {n:'Lâm nghiệp – Quản lý tài nguyên rừng',g:'Nông – Lâm – Thủy sản',c:'RIS',mi:['TN','VD'],mon:['sinh','dia'],k:['B00','A00'],v:['ngoaitroi','giupdo'],d:'Trồng, bảo vệ, phát triển rừng và đa dạng sinh học.',s:['Làm việc thực địa','Nhận biết loài cây','Bản đồ – GIS'],p:'Cao đẳng Lâm nghiệp',a:'lam nghiep kiem lam rung',
+  cv:['Quy hoạch, trồng và chăm sóc rừng','Tuần tra, bảo vệ rừng, phòng cháy','Bảo tồn động thực vật'],noi:'Ban quản lý rừng, vườn quốc gia, hạt kiểm lâm',tv:{m:'Ổn định',t:'Gắn với mục tiêu phát triển xanh, tín chỉ carbon.'},tr:['ĐH Lâm nghiệp Việt Nam','ĐH Nông Lâm TP.HCM','ĐH Nông Lâm – ĐH Huế']},
+ {n:'Hàng hải – Điều khiển tàu biển',g:'Kỹ thuật – Công nghệ',c:'REI',mi:['KG','VD'],mon:['toan','ly','anh'],k:['A00','A01'],v:['khampha','thunhap'],d:'Điều khiển, vận hành tàu biển, quản lý cảng và vận tải biển quốc tế.',s:['Tiếng Anh hàng hải','Sức khỏe tốt','Kỷ luật'],p:'Cao đẳng Hàng hải',a:'thuyen truong tau bien hang hai',
+  cv:['Điều khiển, hành hải tàu biển','Vận hành máy tàu','Khai thác cảng, logistics biển'],noi:'Công ty vận tải biển, cảng biển, đội tàu quốc tế',tv:{m:'Cao',t:'Thu nhập tốt khi đi tàu viễn dương.'},tr:['ĐH Hàng hải Việt Nam','ĐH Giao thông vận tải TP.HCM']},
+ {n:'Gia công cơ khí – Hàn – CNC',g:'Kỹ thuật – Công nghệ',c:'RCE',mi:['VD','KG'],mon:['cn','toan','ly'],k:[],v:['ondinh','thunhap'],d:'Vận hành máy CNC, hàn, cắt gọt kim loại tạo ra chi tiết máy chính xác.',s:['Khéo tay','Đọc bản vẽ','An toàn lao động'],p:'Trung cấp / Cao đẳng Hàn, Cắt gọt kim loại, Vận hành máy CNC',a:'tho han cnc co khi tien phay',
+  cv:['Lập trình, vận hành máy CNC','Hàn, gia công chi tiết kim loại','Kiểm tra chất lượng sản phẩm'],noi:'Nhà máy cơ khí, khu công nghiệp; có cơ hội đi làm việc ở nước ngoài',tv:{m:'Rất cao',t:'Doanh nghiệp luôn thiếu thợ kỹ thuật lành nghề.'},tr:['Các trường cao đẳng kỹ thuật, công nghệ tại địa phương']},
+ {n:'Chăm sóc sắc đẹp – Spa',g:'Dịch vụ',c:'RAS',mi:['VD','GT','KG'],mon:['nt','sinh'],k:[],v:['sangtao','tudo'],d:'Chăm sóc da, trang điểm, làm tóc, làm móng và tư vấn làm đẹp.',s:['Khéo tay','Thẩm mỹ','Giao tiếp, tạo thiện cảm'],p:'Trung cấp / Cao đẳng Chăm sóc sắc đẹp',a:'spa trang diem lam toc lam nail',
+  cv:['Chăm sóc da, trang điểm','Tạo mẫu tóc, làm móng','Tư vấn sản phẩm làm đẹp'],noi:'Spa, thẩm mỹ viện, salon, tự mở cửa hàng',tv:{m:'Cao',t:'Dễ khởi nghiệp, nhu cầu làm đẹp tăng.'},tr:['Các trường trung cấp, cao đẳng nghề có ngành Chăm sóc sắc đẹp']},
+ {n:'Thông tin – Thư viện – Lưu trữ',g:'Xã hội – Nhân văn',c:'CIS',mi:['NN','NT'],mon:['van','tin','su'],k:['C00','D01'],v:['ondinh'],d:'Quản lý, số hóa tài liệu, sách, hồ sơ và hỗ trợ người dùng tìm thông tin.',s:['Cẩn thận, ngăn nắp','Tin học văn phòng','Số hóa tài liệu'],a:'thu vien luu tru van thu',
+  cv:['Phân loại, sắp xếp, số hóa tài liệu','Quản lý thư viện, kho lưu trữ','Hỗ trợ bạn đọc tìm thông tin'],noi:'Thư viện, trường học, cơ quan nhà nước, doanh nghiệp',tv:{m:'Ổn định',t:'Chuyển đổi số mở ra công việc quản trị dữ liệu, tài liệu số.'},tr:['ĐH Văn hóa Hà Nội','ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN','ĐH Khoa học Xã hội và Nhân văn – ĐHQG TP.HCM']}
+];
+
+/* Thông tin chi tiết cho 43 ngành gốc: cv công việc, noi nơi làm việc, tv triển vọng, tr trường đào tạo tiêu biểu */
+const DETAIL = {
+ 'Kỹ thuật cơ khí – Cơ điện tử':{cv:['Thiết kế chi tiết máy, robot bằng phần mềm CAD','Chế tạo, lắp ráp, vận hành máy móc','Bảo trì dây chuyền sản xuất'],noi:'Nhà máy, khu công nghiệp, công ty chế tạo máy',tv:{m:'Cao',t:'Công nghiệp chế tạo đang phát triển mạnh.'},tr:['ĐH Bách khoa Hà Nội','ĐH Bách khoa – ĐHQG TP.HCM','ĐH Sư phạm Kỹ thuật TP.HCM']},
+ 'Kỹ thuật điện – điện tử – viễn thông':{cv:['Thiết kế mạch, thiết bị điện tử','Lắp đặt, vận hành hệ thống điện, mạng viễn thông','Bảo trì trạm phát sóng, thiết bị'],noi:'Công ty điện lực, nhà mạng viễn thông, nhà máy điện tử',tv:{m:'Cao',t:'Nhu cầu lớn từ các nhà máy điện tử, viễn thông 5G.'},tr:['ĐH Bách khoa Hà Nội','Học viện Công nghệ Bưu chính Viễn thông','ĐH Bách khoa – ĐH Đà Nẵng']},
+ 'Công nghệ ô tô':{cv:['Chẩn đoán, sửa chữa ô tô, xe điện','Kiểm định an toàn phương tiện','Tư vấn kỹ thuật tại đại lý'],noi:'Gara, đại lý ô tô, nhà máy lắp ráp xe',tv:{m:'Cao',t:'Số lượng ô tô và xe điện tăng nhanh.'},tr:['ĐH Bách khoa Hà Nội','ĐH Công nghiệp Hà Nội','ĐH Sư phạm Kỹ thuật TP.HCM']},
+ 'Điện công nghiệp – Điện lạnh':{cv:['Lắp đặt hệ thống điện nhà xưởng, tòa nhà','Lắp đặt, sửa chữa điều hòa, kho lạnh','Bảo trì thiết bị điện'],noi:'Nhà máy, tòa nhà, công ty cơ điện; dễ tự mở dịch vụ',tv:{m:'Rất cao',t:'Thợ điện lành nghề luôn được tuyển dụng.'},tr:['ĐH Điện lực','ĐH Công nghiệp Hà Nội','Các trường cao đẳng kỹ thuật tại địa phương']},
+ 'Kỹ thuật xây dựng':{cv:['Thiết kế kết cấu công trình','Giám sát, chỉ huy thi công','Lập dự toán, quản lý dự án'],noi:'Công ty xây dựng, tư vấn thiết kế, ban quản lý dự án',tv:{m:'Cao',t:'Đầu tư hạ tầng giao thông, đô thị lớn.'},tr:['ĐH Xây dựng Hà Nội','ĐH Bách khoa – ĐHQG TP.HCM','ĐH Giao thông vận tải']},
+ 'Kiến trúc':{cv:['Lên ý tưởng, thiết kế công trình','Thể hiện bản vẽ, mô hình 3D','Phối hợp, giám sát thi công'],noi:'Công ty kiến trúc, tư vấn thiết kế, viện quy hoạch',tv:{m:'Ổn định',t:'Cần năng khiếu vẽ và sản phẩm sáng tạo.'},tr:['ĐH Kiến trúc Hà Nội','ĐH Kiến trúc TP.HCM','ĐH Xây dựng Hà Nội']},
+ 'Công nghệ thông tin – Kỹ thuật phần mềm':{cv:['Lập trình phần mềm, web, ứng dụng di động','Kiểm thử phần mềm','Phân tích, thiết kế hệ thống'],noi:'Công ty phần mềm, ngân hàng, doanh nghiệp mọi lĩnh vực, làm việc từ xa',tv:{m:'Rất cao',t:'Chuyển đổi số tạo nhu cầu nhân lực rất lớn.'},tr:['ĐH Bách khoa Hà Nội','ĐH Công nghệ – ĐHQGHN','ĐH Công nghệ Thông tin – ĐHQG TP.HCM']},
+ 'Khoa học dữ liệu – Trí tuệ nhân tạo':{cv:['Thu thập, làm sạch, phân tích dữ liệu','Xây dựng mô hình học máy, AI','Trực quan hóa dữ liệu hỗ trợ quyết định'],noi:'Công ty công nghệ, ngân hàng, thương mại điện tử, viện nghiên cứu',tv:{m:'Rất cao',t:'AI là lĩnh vực ưu tiên của quốc gia.'},tr:['ĐH Bách khoa Hà Nội','ĐH Công nghệ – ĐHQGHN','ĐH Khoa học Tự nhiên – ĐHQG TP.HCM']},
+ 'An toàn thông tin':{cv:['Giám sát, phát hiện tấn công mạng','Kiểm tra lỗ hổng bảo mật','Xây dựng chính sách bảo mật'],noi:'Ngân hàng, công ty an ninh mạng, cơ quan nhà nước',tv:{m:'Rất cao',t:'Thiếu hụt chuyên gia an ninh mạng.'},tr:['Học viện Kỹ thuật Mật mã','Học viện Công nghệ Bưu chính Viễn thông','ĐH Công nghệ Thông tin – ĐHQG TP.HCM']},
+ 'Vi mạch – Bán dẫn':{cv:['Thiết kế vi mạch (chip)','Kiểm thử, đóng gói chip','Nghiên cứu vật liệu bán dẫn'],noi:'Công ty thiết kế chip, nhà máy bán dẫn, viện nghiên cứu',tv:{m:'Rất cao',t:'Nhà nước đặt mục tiêu đào tạo hàng chục nghìn kỹ sư bán dẫn.'},tr:['ĐH Bách khoa Hà Nội','ĐH Bách khoa – ĐHQG TP.HCM','ĐH Công nghệ – ĐHQGHN']},
+ 'Y khoa (Bác sĩ)':{cv:['Khám, chẩn đoán bệnh','Điều trị, phẫu thuật, kê đơn','Tư vấn sức khỏe, phòng bệnh'],noi:'Bệnh viện, trạm y tế, phòng khám',tv:{m:'Rất cao',t:'Luôn cần bác sĩ, đặc biệt ở tuyến cơ sở.'},tr:['ĐH Y Hà Nội','ĐH Y Dược TP.HCM','ĐH Y Dược – ĐH Huế']},
+ 'Răng – Hàm – Mặt':{cv:['Khám, điều trị bệnh răng miệng','Niềng răng, làm răng sứ, cấy ghép','Tư vấn chăm sóc răng'],noi:'Bệnh viện, phòng khám nha khoa',tv:{m:'Rất cao',t:'Nhu cầu thẩm mỹ răng tăng mạnh.'},tr:['ĐH Y Hà Nội','ĐH Y Dược TP.HCM','ĐH Y Dược Cần Thơ']},
+ 'Dược học':{cv:['Tư vấn, bán thuốc tại nhà thuốc','Sản xuất, kiểm nghiệm thuốc','Nghiên cứu thuốc mới'],noi:'Nhà thuốc, bệnh viện, công ty dược',tv:{m:'Cao',t:'Ngành dược phát triển ổn định.'},tr:['ĐH Dược Hà Nội','ĐH Y Dược TP.HCM','ĐH Y Dược Cần Thơ']},
+ 'Điều dưỡng':{cv:['Chăm sóc, theo dõi người bệnh','Thực hiện y lệnh của bác sĩ','Hướng dẫn người bệnh tự chăm sóc'],noi:'Bệnh viện, viện dưỡng lão; có cơ hội làm việc tại Nhật, Đức',tv:{m:'Rất cao',t:'Thiếu nhiều điều dưỡng trong và ngoài nước.'},tr:['ĐH Điều dưỡng Nam Định','ĐH Y Dược TP.HCM','ĐH Kỹ thuật Y tế Hải Dương']},
+ 'Công nghệ sinh học':{cv:['Nghiên cứu trong phòng thí nghiệm','Sản xuất vắc-xin, chế phẩm sinh học','Kiểm nghiệm, chọn tạo giống'],noi:'Viện nghiên cứu, công ty dược, thực phẩm, nông nghiệp',tv:{m:'Cao',t:'Phát triển mạnh trong y dược và nông nghiệp.'},tr:['ĐH Khoa học Tự nhiên (ĐHQGHN, ĐHQG TP.HCM)','Học viện Nông nghiệp Việt Nam','ĐH Bách khoa Hà Nội']},
+ 'Nông nghiệp công nghệ cao':{cv:['Quản lý trang trại, nhà kính thông minh','Ứng dụng IoT, cảm biến trong canh tác','Kinh doanh nông sản sạch'],noi:'Doanh nghiệp nông nghiệp, trang trại, hợp tác xã, khởi nghiệp',tv:{m:'Cao',t:'Nông nghiệp là thế mạnh, đang hiện đại hóa.'},tr:['Học viện Nông nghiệp Việt Nam','ĐH Nông Lâm TP.HCM','ĐH Cần Thơ']},
+ 'Thú y':{cv:['Khám, chữa bệnh cho vật nuôi, thú cưng','Tiêm phòng, kiểm dịch','Tư vấn chăn nuôi'],noi:'Phòng khám thú y, trang trại, công ty thức ăn chăn nuôi',tv:{m:'Cao',t:'Nuôi thú cưng và chăn nuôi quy mô lớn tăng.'},tr:['Học viện Nông nghiệp Việt Nam','ĐH Nông Lâm TP.HCM','ĐH Nông Lâm – ĐH Huế']},
+ 'Khoa học – Kỹ thuật môi trường':{cv:['Quan trắc, đánh giá chất lượng môi trường','Thiết kế hệ thống xử lý nước thải, rác thải','Lập báo cáo đánh giá tác động môi trường'],noi:'Sở Tài nguyên – Môi trường, công ty môi trường, khu công nghiệp',tv:{m:'Cao',t:'Yêu cầu bảo vệ môi trường ngày càng chặt.'},tr:['ĐH Tài nguyên và Môi trường Hà Nội','ĐH Khoa học Tự nhiên – ĐHQGHN','ĐH Bách khoa Hà Nội']},
+ 'Khoa học Trái đất (Địa chất, Khí tượng, Hải dương)':{cv:['Dự báo thời tiết, thiên tai','Khảo sát địa chất, tài nguyên','Nghiên cứu biển, biến đổi khí hậu'],noi:'Trung tâm khí tượng, viện nghiên cứu, công ty khảo sát',tv:{m:'Ổn định',t:'Quan trọng trong ứng phó biến đổi khí hậu.'},tr:['ĐH Mỏ – Địa chất','ĐH Khoa học Tự nhiên – ĐHQGHN','ĐH Tài nguyên và Môi trường Hà Nội']},
+ 'Sư phạm (Giáo viên)':{cv:['Soạn giáo án, giảng dạy','Chủ nhiệm, giáo dục học sinh','Đổi mới phương pháp, ứng dụng công nghệ'],noi:'Trường phổ thông, trung tâm giáo dục',tv:{m:'Cao',t:'Nhiều môn, nhiều địa phương còn thiếu giáo viên.'},tr:['ĐH Sư phạm Hà Nội','ĐH Sư phạm TP.HCM','ĐH Sư phạm – ĐH Đà Nẵng']},
+ 'Tâm lý học':{cv:['Tư vấn tâm lý học đường, gia đình','Đánh giá, trị liệu tâm lý','Nghiên cứu hành vi con người'],noi:'Trường học, bệnh viện, trung tâm tư vấn, doanh nghiệp',tv:{m:'Cao',t:'Sức khỏe tinh thần ngày càng được quan tâm.'},tr:['ĐH Khoa học Xã hội và Nhân văn (ĐHQGHN, ĐHQG TP.HCM)','ĐH Sư phạm Hà Nội']},
+ 'Công tác xã hội':{cv:['Hỗ trợ trẻ em, người già, người khuyết tật','Tham vấn, kết nối dịch vụ xã hội','Tổ chức chương trình cộng đồng'],noi:'Trung tâm bảo trợ xã hội, bệnh viện, trường học, tổ chức phi chính phủ',tv:{m:'Ổn định',t:'Nhu cầu tăng ở bệnh viện, trường học.'},tr:['ĐH Lao động – Xã hội','ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN','Học viện Phụ nữ Việt Nam']},
+ 'Luật':{cv:['Tư vấn pháp luật cho cá nhân, doanh nghiệp','Tranh tụng tại tòa','Soạn thảo hợp đồng, văn bản pháp lý'],noi:'Văn phòng luật sư, tòa án, viện kiểm sát, doanh nghiệp',tv:{m:'Cao',t:'Doanh nghiệp ngày càng cần pháp chế.'},tr:['ĐH Luật Hà Nội','ĐH Luật TP.HCM','ĐH Luật – ĐHQGHN']},
+ 'Hành chính – Quản lý nhà nước':{cv:['Tham mưu, soạn thảo văn bản','Quản lý hồ sơ, thủ tục hành chính','Thực hiện chính sách tại địa phương'],noi:'UBND các cấp, sở, ban, ngành',tv:{m:'Ổn định',t:'Tuyển dụng qua thi công chức, cạnh tranh.'},tr:['Các học viện, trường đại học có ngành Quản lý nhà nước / Hành chính học (xem danh sách tuyển sinh năm hiện hành)']},
+ 'Quản trị kinh doanh':{cv:['Lập kế hoạch kinh doanh','Quản lý nhóm, dự án','Phân tích thị trường, bán hàng'],noi:'Mọi doanh nghiệp, tự khởi nghiệp',tv:{m:'Cao',t:'Ngành rộng, linh hoạt nhưng nhiều người học.'},tr:['ĐH Kinh tế Quốc dân','ĐH Ngoại thương','ĐH Kinh tế TP.HCM']},
+ 'Marketing – Truyền thông số':{cv:['Lên chiến dịch quảng cáo','Quản lý mạng xã hội, nội dung','Nghiên cứu khách hàng'],noi:'Agency quảng cáo, phòng marketing doanh nghiệp',tv:{m:'Rất cao',t:'Doanh nghiệp đẩy mạnh bán hàng trên nền tảng số.'},tr:['ĐH Kinh tế Quốc dân','ĐH Thương mại','ĐH Tài chính – Marketing']},
+ 'Kế toán – Kiểm toán':{cv:['Ghi sổ, lập báo cáo tài chính','Kê khai thuế','Kiểm tra, kiểm toán số liệu'],noi:'Mọi doanh nghiệp, công ty kiểm toán, cơ quan thuế',tv:{m:'Ổn định',t:'Doanh nghiệp nào cũng cần kế toán.'},tr:['Học viện Tài chính','ĐH Kinh tế Quốc dân','ĐH Kinh tế TP.HCM']},
+ 'Tài chính – Ngân hàng':{cv:['Tư vấn, chăm sóc khách hàng ngân hàng','Thẩm định tín dụng, cho vay','Phân tích đầu tư'],noi:'Ngân hàng, công ty chứng khoán, bảo hiểm, fintech',tv:{m:'Cao',t:'Ngân hàng số, fintech phát triển nhanh.'},tr:['Học viện Ngân hàng','ĐH Ngân hàng TP.HCM','Học viện Tài chính']},
+ 'Logistics – Quản lý chuỗi cung ứng':{cv:['Điều phối vận chuyển hàng hóa','Làm thủ tục hải quan, xuất nhập khẩu','Quản lý kho'],noi:'Công ty logistics, cảng biển, doanh nghiệp xuất nhập khẩu',tv:{m:'Rất cao',t:'Thương mại điện tử và xuất khẩu tăng mạnh.'},tr:['ĐH Ngoại thương','ĐH Giao thông vận tải','ĐH Hàng hải Việt Nam']},
+ 'Thương mại điện tử':{cv:['Vận hành gian hàng trên sàn TMĐT','Chạy quảng cáo, livestream bán hàng','Phân tích dữ liệu khách hàng'],noi:'Sàn TMĐT, doanh nghiệp bán lẻ, tự kinh doanh online',tv:{m:'Rất cao',t:'Việt Nam thuộc nhóm thị trường TMĐT tăng nhanh nhất khu vực.'},tr:['ĐH Thương mại','ĐH Kinh tế Quốc dân','ĐH Kinh tế – Luật (ĐHQG TP.HCM)']},
+ 'Du lịch – Khách sạn – Nhà hàng':{cv:['Hướng dẫn du lịch, điều hành tour','Lễ tân, quản lý khách sạn','Quản lý nhà hàng'],noi:'Công ty du lịch, khách sạn, khu nghỉ dưỡng',tv:{m:'Cao',t:'Du lịch là ngành kinh tế mũi nhọn.'},tr:['ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN','ĐH Văn hóa Hà Nội','CĐ Du lịch Hà Nội']},
+ 'Kỹ thuật chế biến món ăn – Ẩm thực':{cv:['Chế biến món ăn Á, Âu','Xây dựng thực đơn','Quản lý bếp, nhà hàng'],noi:'Nhà hàng, khách sạn, bếp ăn công nghiệp, tự kinh doanh',tv:{m:'Cao',t:'Đầu bếp giỏi luôn được săn đón.'},tr:['CĐ Du lịch Hà Nội','CĐ Du lịch Sài Gòn','Các trường cao đẳng du lịch tại địa phương']},
+ 'Ngôn ngữ Anh – Biên phiên dịch':{cv:['Biên dịch tài liệu','Phiên dịch hội nghị, đàm phán','Giảng dạy tiếng Anh'],noi:'Doanh nghiệp nước ngoài, trung tâm ngoại ngữ, tổ chức quốc tế',tv:{m:'Cao',t:'Tiếng Anh là lợi thế ở mọi ngành.'},tr:['ĐH Ngoại ngữ – ĐHQGHN','ĐH Hà Nội','ĐH Sư phạm TP.HCM']},
+ 'Quan hệ quốc tế – Kinh tế đối ngoại':{cv:['Nghiên cứu, phân tích quan hệ quốc tế','Tổ chức hợp tác, sự kiện quốc tế','Đàm phán thương mại'],noi:'Bộ Ngoại giao, đại sứ quán, tổ chức quốc tế, doanh nghiệp',tv:{m:'Ổn định',t:'Cạnh tranh cao, cần ngoại ngữ xuất sắc.'},tr:['Học viện Ngoại giao','ĐH Ngoại thương','ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN']},
+ 'Báo chí – Truyền thông':{cv:['Viết tin, bài, phóng sự','Biên tập, dẫn chương trình','Sản xuất nội dung đa nền tảng'],noi:'Tòa soạn báo, đài truyền hình, công ty truyền thông',tv:{m:'Ổn định',t:'Chuyển mạnh sang báo chí số, đa phương tiện.'},tr:['Học viện Báo chí và Tuyên truyền','ĐH Khoa học Xã hội và Nhân văn (ĐHQGHN, ĐHQG TP.HCM)']},
+ 'Thiết kế đồ họa':{cv:['Thiết kế logo, nhận diện thương hiệu','Thiết kế ấn phẩm, bao bì, quảng cáo','Minh họa, thiết kế giao diện'],noi:'Agency, công ty in ấn, truyền thông, làm tự do',tv:{m:'Cao',t:'Nhu cầu hình ảnh số rất lớn.'},tr:['ĐH Mỹ thuật Công nghiệp','ĐH Kiến trúc TP.HCM','ĐH FPT']},
+ 'Thiết kế game – Đa phương tiện':{cv:['Thiết kế nhân vật, màn chơi','Lập trình game','Làm hoạt hình, kỹ xảo'],noi:'Studio game, công ty hoạt hình, quảng cáo',tv:{m:'Cao',t:'Ngành game Việt Nam đang vươn ra thế giới.'},tr:['ĐH FPT','ĐH Công nghệ Thông tin – ĐHQG TP.HCM','Học viện Công nghệ Bưu chính Viễn thông']},
+ 'Thiết kế thời trang':{cv:['Vẽ mẫu, thiết kế trang phục','Chọn chất liệu, may mẫu','Xây dựng thương hiệu thời trang'],noi:'Công ty may mặc, nhà mốt, tự mở thương hiệu',tv:{m:'Ổn định',t:'Dệt may là ngành xuất khẩu lớn.'},tr:['ĐH Mỹ thuật Công nghiệp','ĐH Công nghiệp Dệt May Hà Nội','ĐH Kiến trúc TP.HCM']},
+ 'Âm nhạc – Nghệ thuật biểu diễn':{cv:['Biểu diễn, ca hát, chơi nhạc cụ','Sáng tác, hòa âm','Giảng dạy âm nhạc'],noi:'Nhà hát, đoàn nghệ thuật, trường học, phòng thu',tv:{m:'Ổn định',t:'Phụ thuộc nhiều vào tài năng và sự kiên trì.'},tr:['Học viện Âm nhạc Quốc gia Việt Nam','Nhạc viện TP.HCM','ĐH Sân khấu – Điện ảnh Hà Nội']},
+ 'Công an – Quân đội':{cv:['Bảo vệ an ninh, trật tự xã hội','Điều tra, phòng chống tội phạm','Huấn luyện, bảo vệ Tổ quốc'],noi:'Lực lượng Công an nhân dân, Quân đội nhân dân',tv:{m:'Ổn định',t:'Được phân công công tác sau tốt nghiệp; tuyển sinh có sơ tuyển.'},tr:['Học viện An ninh nhân dân','Học viện Cảnh sát nhân dân','Các trường sĩ quan Quân đội']},
+ 'Giáo dục thể chất – Huấn luyện thể thao':{cv:['Dạy thể dục ở trường học','Huấn luyện vận động viên','Hướng dẫn tập luyện (PT) tại phòng gym'],noi:'Trường học, trung tâm thể thao, phòng gym',tv:{m:'Ổn định',t:'Phong trào rèn luyện sức khỏe phát triển.'},tr:['ĐH Thể dục Thể thao Bắc Ninh','ĐH Sư phạm TDTT Hà Nội','ĐH Thể dục Thể thao TP.HCM']},
+ 'Hàng không':{cv:['Lái máy bay','Bảo dưỡng tàu bay','Điều hành bay, khai thác cảng hàng không'],noi:'Hãng hàng không, sân bay, công ty bảo dưỡng máy bay',tv:{m:'Cao',t:'Thu nhập cao; đào tạo phi công chi phí lớn.'},tr:['Học viện Hàng không Việt Nam','ĐH Bách khoa Hà Nội (Kỹ thuật hàng không)']},
+ 'Lịch sử – Văn hóa – Khảo cổ':{cv:['Nghiên cứu lịch sử, văn hóa','Bảo tồn di tích, hiện vật','Thuyết minh bảo tàng, giảng dạy'],noi:'Bảo tàng, viện nghiên cứu, ban quản lý di tích, trường học',tv:{m:'Ổn định',t:'Gắn với phát triển du lịch văn hóa.'},tr:['ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN','ĐH Văn hóa Hà Nội','ĐH Sư phạm Hà Nội']}
+};
+CAREERS.forEach(c=>Object.assign(c, DETAIL[c.n]||{}));
+const GROUPS = [...new Set(CAREERS.map(c=>c.g))].sort((a,b)=>a.localeCompare(b,'vi'));
+const GICON = {'Kỹ thuật – Công nghệ':'⚙️','Công nghệ số':'💻','Sức khỏe':'🩺','Khoa học tự nhiên':'🔬','Nông – Lâm – Thủy sản':'🌾','Giáo dục':'🎓','Xã hội – Nhân văn':'🤝','Kinh tế – Kinh doanh':'📈','Dịch vụ':'🛎️','Ngôn ngữ – Quốc tế':'🌏','Nghệ thuật – Truyền thông':'🎨','An ninh – Quốc phòng':'🛡️'};
+
+const TIPS = {
+  R:'Tham gia CLB STEM, robotics, làm sản phẩm kỹ thuật hoặc trải nghiệm tại xưởng, nông trại.',
+  I:'Tham gia cuộc thi Khoa học kỹ thuật, CLB Toán – Khoa học; tự làm dự án nghiên cứu nhỏ.',
+  A:'Tham gia CLB nghệ thuật, truyền thông; bắt đầu lưu lại sản phẩm thành “hồ sơ năng lực” (portfolio).',
+  S:'Tham gia hoạt động tình nguyện, làm “gia sư” cho bạn, hỗ trợ các hoạt động của Đoàn – Đội.',
+  E:'Nhận vai trò ban cán sự, trưởng nhóm dự án; thử ý tưởng kinh doanh nhỏ hoặc tổ chức sự kiện.',
+  C:'Nhận nhiệm vụ thủ quỹ, thư ký lớp; luyện kỹ năng Excel, quản lý thời gian bằng kế hoạch.'
+};
+
+const ELECT = [
+  {k:'ly',n:'Vật lý',src:'ly'},{k:'hoa',n:'Hóa học',src:'hoa'},{k:'sinh',n:'Sinh học',src:'sinh'},
+  {k:'tin',n:'Tin học',src:'tin'},{k:'cn',n:'Công nghệ',src:'cn'},{k:'dia',n:'Địa lý',src:'dia'},
+  {k:'gdcd',n:'GD Kinh tế và Pháp luật',src:'gdcd'},{k:'am',n:'Âm nhạc',src:'nt'},{k:'my',n:'Mỹ thuật',src:'nt'}
+];
+
+/* ======================= TIỆN ÍCH ======================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const MEM = {}; // dự phòng khi trình duyệt chặn localStorage
+const LS = {
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in MEM?MEM[k]:d}},
+  set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}
+};
+const getUrl = () => LS.get('hn_t_url','') || CONFIG.scriptUrl;
+const getSchool = () => LS.get('hn_t_school','') || CONFIG.schoolName;
+function setSchoolLabel(){ $('#schoolLabel').textContent = getSchool() || 'Công cụ định hướng nghề nghiệp cho học sinh'; }
+
+/* ======================= TRẠNG THÁI ======================= */
+let st = LS.get('hn_state', null);
+function newState(){ return {info:{hoten:'',lop:'',truong:getSchool(),cap:''}, ans:{}, vals:[], dudinh:'', xa:'', quantam:'', page:-1}; }
+function save(){ LS.set('hn_state', st); }
+
+function buildPages(){
+  const P = [];
+  for(let i=0;i<4;i++) P.push({sec:1,ico:'🎯',title:'Phần 1/4 · Sở thích nghề nghiệp',hint:'Bạn có thích làm những việc sau không? Hãy trả lời theo cảm nhận thật của mình.',items:RIASEC_Q.slice(i*6,i*6+6),opts:['Không thích','Bình thường','Rất thích'],em:['😐','🙂','😍']});
+  for(let i=0;i<2;i++) P.push({sec:2,ico:'🧠',title:'Phần 2/4 · Thế mạnh trí tuệ',hint:'Mỗi câu dưới đây giống bạn đến mức nào?',items:MI_Q.slice(i*8,i*8+8),opts:['Không giống','Hơi giống','Rất giống'],em:['🙅','🤔','🙋']});
+  P.push({sec:3,ico:'📚',title:'Phần 3/4 · Năng lực học tập',hint:'Tự đánh giá mức học hiện tại của bạn ở từng môn (dựa vào điểm số gần đây).',items:SORDER.map(k=>({id:'s_'+k,text:SUBJ[k]})),opts:LEVEL,lv:true});
+  P.push({sec:4,ico:'💎',title:'Phần 4/4 · Giá trị & dự định',type:'values'});
+  return P;
+}
+const PAGES = buildPages();
+
+/* ======================= MÀN HÌNH ======================= */
+function go(fn){
+  document.body.classList.remove('quiz');
+  fn();
+  const v = {renderWelcome:'home', renderLibrary:'lib'}[fn.name] || (String(fn).includes('renderCompare')?'cmp':'');
+  $$('.tnav button').forEach(b=>b.classList.toggle('on', b.dataset.go===v));
+  window.scrollTo({top:0, behavior:'instant'});
+}
+const isPhone = ()=>window.matchMedia('(max-width:720px)').matches;
+
+function renderWelcome(){
+  const last = LS.get('hn_last', null);
+  const resume = st && st.page>=0 && st.page<PAGES.length;
+  app.innerHTML = `
+  <div class="card hero">
+    <span class="tag">✨ 8–10 phút · ${CAREERS.length} ngành nghề</span>
+    <h2>Bạn hợp với nghề gì? Cùng khám phá nhé!</h2>
+    <p>Trả lời 4 phần ngắn – không có đúng hay sai. Hãy chọn thật lòng để nhận gợi ý chính xác nhất về ngành nghề, môn học và con đường phía trước.</p>
+    <div class="row" style="margin-top:18px">
+      ${resume?`<button class="btn big" id="bResume">▶ Tiếp tục bài đang làm</button><button class="btn ghost" id="bNew">Làm bài mới</button>`:`<button class="btn big" id="bNew">🚀 Bắt đầu khám phá</button>`}
+      ${last?`<button class="btn ghost" id="bLast">📄 Xem kết quả gần nhất</button>`:''}
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="ico" style="background:#dbeafe">🎯</div><b>Sở thích</b><span class="muted">24 câu theo mô hình Holland</span></div>
+    <div class="step"><div class="ico" style="background:#e0f2fe">🧠</div><b>Thế mạnh</b><span class="muted">8 loại trí thông minh</span></div>
+    <div class="step"><div class="ico" style="background:#dcfce7">📚</div><b>Năng lực</b><span class="muted">Tự đánh giá 12 môn học</span></div>
+    <div class="step"><div class="ico" style="background:#ccfbf1">💎</div><b>Giá trị</b><span class="muted">Điều bạn coi trọng</span></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="feat"><div class="ico">🎁</div><div><b>Bạn sẽ nhận được</b><p class="muted" style="margin:2px 0 0">Mã Holland, thế mạnh trí tuệ, 6 ngành phù hợp nhất, gợi ý môn lớp 10 hoặc tổ hợp xét tuyển, và kế hoạch hành động riêng cho bạn.</p></div></div>
+  </div>
+  <div class="card">
+    <div class="feat"><div class="ico" style="background:#dbeafe">🔎</div><div style="flex:1"><b>Thư viện nghề nghiệp</b><p class="muted" style="margin:2px 0 0">${CAREERS.length} ngành thuộc ${GROUPS.length} lĩnh vực: công việc, nơi làm việc, triển vọng, môn học, tổ hợp, trường đào tạo. So sánh tối đa 3 ngành.</p></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="bLibW">Mở thư viện nghề nghiệp →</button></div>
+  </div>`;
+  $('#bLibW').onclick = ()=>go(renderLibrary);
+  $('#bNew').onclick = ()=>{ st=newState(); save(); go(renderInfo); };
+  if(resume) $('#bResume').onclick = ()=> go(()=>renderPage(st.page));
+  if(last) $('#bLast').onclick = ()=> go(()=>renderResult(last, true));
+}
+
+function renderInfo(){
+  const i = st.info;
+  document.body.classList.add('quiz');
+  app.innerHTML = `
+  <div class="card">
+    <div class="qhead" style="margin-top:0"><div class="ico" aria-hidden="true">👋</div><div><h2>Thông tin của bạn</h2><span class="muted">Bước chuẩn bị</span></div></div>
+    <p class="muted">Thông tin dùng để in trên phiếu kết quả và gửi cho giáo viên.</p>
+    <label class="f" for="hoten">Họ và tên</label>
+    <input type="text" id="hoten" value="${esc(i.hoten)}" autocomplete="name" placeholder="Nguyễn Văn An">
+    <div class="grid2">
+      <div><label class="f" for="lop">Lớp</label><input type="text" id="lop" value="${esc(i.lop)}" placeholder="9A1"></div>
+      <div><label class="f" for="truong">Trường</label><input type="text" id="truong" value="${esc(i.truong)}" placeholder="Tên trường"></div>
+    </div>
+    <label class="f">Bạn đang học cấp</label>
+    <div class="chips" id="cap">
+      <button class="chip" data-v="THCS" aria-pressed="${i.cap==='THCS'}">THCS (lớp 6–9)</button>
+      <button class="chip" data-v="THPT" aria-pressed="${i.cap==='THPT'}">THPT (lớp 10–12)</button>
+    </div>
+    <div id="msg"></div>
+    <div class="nav"><button class="btn ghost" id="bBack">← Quay lại</button><button class="btn" id="bNext">Bắt đầu làm bài →</button></div>
+  </div>`;
+  $$('#cap .chip').forEach(b=>b.onclick=()=>{ i.cap=b.dataset.v; if(st.dudinh && !PLANS[i.cap][st.dudinh]) st.dudinh=''; $$('#cap .chip').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
+  $('#bBack').onclick = ()=>go(renderWelcome);
+  $('#bNext').onclick = ()=>{
+    i.hoten=$('#hoten').value.trim(); i.lop=$('#lop').value.trim(); i.truong=$('#truong').value.trim();
+    const miss=[]; if(!i.hoten) miss.push('họ tên'); if(!i.lop) miss.push('lớp'); if(!i.truong) miss.push('trường'); if(!i.cap) miss.push('cấp học');
+    if(miss.length){ $('#msg').innerHTML=`<div class="alert err">Vui lòng nhập ${miss.join(', ')}.</div>`; return; }
+    st.page=0; save(); go(()=>renderPage(0));
+  };
+}
+
+function progressBar(p){
+  const pct = Math.round(p/PAGES.length*100), sec = PAGES[p].sec;
+  return `<div class="secs" aria-hidden="true">${[1,2,3,4].map(s=>`<span class="${s<=sec?'on':''}"></span>`).join('')}</div>
+    <div class="spread"><span class="muted">Trang ${p+1}/${PAGES.length}</span><span class="muted"><b style="color:var(--p)">${pct}%</b> hoàn thành</span></div>`;
+}
+function qHead(pg){ return `<div class="qhead"><div class="ico" aria-hidden="true">${pg.ico}</div><div><h2>${pg.title.split(' · ')[1]}</h2><span class="muted">${pg.title.split(' · ')[0]}</span></div></div>`; }
+
+function renderPage(p){
+  st.page=p; save();
+  const pg = PAGES[p];
+  document.body.classList.add('quiz');
+  if(pg.type==='values') return renderValues(p);
+  const base = PAGES.slice(0,p).filter(x=>x.sec===pg.sec && x.items).reduce((a,x)=>a+x.items.length,0);
+  app.innerHTML = `
+  <div class="card">
+    ${progressBar(p)}
+    ${qHead(pg)}
+    <p class="muted" style="margin-bottom:16px">${pg.hint}</p>
+    <div id="qs">${pg.items.map((q,n)=>`
+      <div class="q ${st.ans[q.id]!==undefined?'done':''}" data-id="${q.id}"><div class="t"><span class="n">${base+n+1}</span>${esc(q.text)}</div>
+        <div class="opts ${pg.lv?'lv':''}" role="radiogroup" aria-label="${esc(q.text)}">${pg.opts.map((o,v)=>`<button role="radio" data-v="${v}" aria-pressed="${st.ans[q.id]===v}" aria-checked="${st.ans[q.id]===v}">${pg.em?`<span class="em" aria-hidden="true">${pg.em[v]}</span>`:''}<span>${o}</span></button>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+    <div class="nav"><button class="btn ghost" id="bBack">← Quay lại</button><button class="btn" id="bNext">Tiếp tục →</button></div>
+  </div>`;
+  $$('#qs .q').forEach(row=>{
+    $$('button',row).forEach(b=>b.onclick=()=>{
+      const first = st.ans[row.dataset.id]===undefined;
+      st.ans[row.dataset.id]=+b.dataset.v; save(); row.classList.remove('missing'); row.classList.add('done');
+      $$('button',row).forEach(x=>{x.setAttribute('aria-pressed',x===b);x.setAttribute('aria-checked',x===b);});
+      // Trên điện thoại: tự cuộn tới câu chưa trả lời tiếp theo
+      if(first && isPhone()){
+        const next = $$('#qs .q').find(r=>st.ans[r.dataset.id]===undefined);
+        setTimeout(()=> next ? next.scrollIntoView({behavior:'smooth',block:'center'}) : $('#bNext').scrollIntoView({behavior:'smooth',block:'end'}), 180);
+      }
+    });
+  });
+  $('#bBack').onclick = ()=> go(()=> p===0 ? renderInfo() : renderPage(p-1));
+  $('#bNext').onclick = ()=>{
+    const miss = pg.items.filter(q=>st.ans[q.id]===undefined);
+    if(miss.length){ miss.forEach(q=>$(`.q[data-id="${q.id}"]`).classList.add('missing')); $(`.q[data-id="${miss[0].id}"]`).scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    go(()=>renderPage(p+1));
+  };
+}
+
+function renderValues(p){
+  const plans = PLANS[st.info.cap];
+  app.innerHTML = `
+  <div class="card">
+    ${progressBar(p)}
+    ${qHead(PAGES[p])}
+    <label class="f">Khi chọn nghề, điều gì quan trọng nhất với bạn? <span class="muted">(chọn tối đa 3)</span></label>
+    <div class="chips" id="vals">${Object.entries(VALS).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.vals.includes(k)}">${v}</button>`).join('')}</div>
+    <label class="f">Dự định của bạn sau khi tốt nghiệp ${st.info.cap}</label>
+    <div class="chips" id="plan">${Object.entries(plans).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.dudinh===k}">${v}</button>`).join('')}</div>
+    <label class="f">Nơi học tập trong tương lai</label>
+    <div class="chips" id="xa">${Object.entries(XA).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${st.xa===k}">${v}</button>`).join('')}</div>
+    <label class="f" for="qt">Ngành nghề bạn đang quan tâm hoặc gia đình mong muốn <span class="muted">(không bắt buộc)</span></label>
+    <input type="text" id="qt" value="${esc(st.quantam)}" placeholder="Ví dụ: bác sĩ, công nghệ thông tin, giáo viên...">
+    <div id="msg"></div>
+    <div class="nav"><button class="btn ghost" id="bBack">← Quay lại</button><button class="btn" id="bNext">🎉 Xem kết quả</button></div>
+  </div>`;
+  $$('#vals .chip').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.v, i=st.vals.indexOf(k);
+    if(i>=0) st.vals.splice(i,1); else { if(st.vals.length>=3){ $('#msg').innerHTML='<div class="alert warn">Chỉ chọn tối đa 3 điều quan trọng nhất. Bỏ chọn một mục trước khi chọn mục khác.</div>'; return; } st.vals.push(k); }
+    $('#msg').innerHTML=''; b.setAttribute('aria-pressed', st.vals.includes(k)); save();
+  });
+  const single=(id,key)=>$$('#'+id+' .chip').forEach(b=>b.onclick=()=>{ st[key]=b.dataset.v; save(); $$('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  single('plan','dudinh'); single('xa','xa');
+  $('#qt').oninput = e=>{ st.quantam=e.target.value; save(); };
+  $('#bBack').onclick = ()=>go(()=>renderPage(p-1));
+  $('#bNext').onclick = ()=>{
+    const miss=[]; if(!st.vals.length) miss.push('ít nhất 1 giá trị'); if(!st.dudinh) miss.push('dự định'); if(!st.xa) miss.push('nơi học tập');
+    if(miss.length){ $('#msg').innerHTML=`<div class="alert err">Vui lòng chọn ${miss.join(', ')}.</div>`; return; }
+    st.quantam=$('#qt').value.trim();
+    const res = computeResult(st);
+    LS.set('hn_last', res); st.page=PAGES.length; save();
+    go(()=>renderResult(res, false));
+  };
+}
+
+/* ======================= TÍNH KẾT QUẢ ======================= */
+const shortSub = k=>SUBJ[k].split(' (')[0].split(' /')[0];
+// r: {rp, mp, sub, code, vals} – dùng chung cho bài làm, tra cứu, so sánh
+function scoreCareer(c, r){
+  const w=[1,.6,.35]; let rf=0, ws=0;
+  c.c.split('').forEach((l,i)=>{rf+=w[i]*r.rp[l]/100; ws+=w[i];}); rf/=ws;
+  const mf = c.mi.reduce((a,k)=>a+r.mp[k]/100,0)/c.mi.length;
+  const sf = c.mon.reduce((a,k)=>a+r.sub[k]/3,0)/c.mon.length;
+  const hit = c.v.filter(v=>r.vals.includes(v));
+  const vf = r.vals.length ? Math.min(1, hit.length/Math.min(2,c.v.length)) : .5;
+  const score = .40*rf + .20*mf + .25*sf + .15*vf;
+  const why=[];
+  const inTop = c.c.split('').filter(l=>r.code.includes(l));
+  if(inTop.length) why.push('Hợp nhóm sở thích '+inTop.map(l=>TYPES[l].ten).join(', '));
+  const strongMi = c.mi.filter(k=>r.mp[k]>=60); if(strongMi.length) why.push('Thế mạnh '+strongMi.map(k=>MI[k].ten).join(', '));
+  const goodSub = c.mon.filter(k=>r.sub[k]>=2); if(goodSub.length) why.push('Học tốt '+goodSub.map(shortSub).join(', '));
+  if(hit.length) why.push('Đáp ứng giá trị: '+hit.map(v=>VALS[v].toLowerCase()).join(', '));
+  const weak = c.mon.filter(k=>r.sub[k]<=1);
+  return {score:Math.round(score*100), why, weak, hit};
+}
+function computeResult(s){
+  const rp={}, mp={}, sub={};
+  TORDER.forEach(t=>rp[t]=0); RIASEC_Q.forEach(q=>rp[q.t]+=s.ans[q.id]||0); TORDER.forEach(t=>rp[t]=Math.round(rp[t]/8*100));
+  MORDER.forEach(k=>mp[k]=0); MI_Q.forEach(q=>mp[q.k]+=s.ans[q.id]||0); MORDER.forEach(k=>mp[k]=Math.round(mp[k]/4*100));
+  SORDER.forEach(k=>sub[k]=s.ans['s_'+k]||0);
+  const code = [...TORDER].sort((a,b)=>rp[b]-rp[a] || TORDER.indexOf(a)-TORDER.indexOf(b)).slice(0,3).join('');
+
+  const scored = CAREERS.map((c,idx)=>({idx, n:c.n, ...scoreCareer(c,{rp,mp,sub,code,vals:s.vals})})).sort((a,b)=>b.score-a.score);
+  const top = scored.slice(0,6);
+
+  // THCS: môn lựa chọn lớp 10
+  let electives=null, khoi=null;
+  if(s.info.cap==='THCS'){
+    const tot = top.reduce((a,t)=>a+t.score,0)||1;
+    electives = ELECT.map(e=>{
+      let dem=0; const used=[];
+      top.forEach(t=>{ const c=CAREERS[t.idx]; let has=c.mon.includes(e.src);
+        if(e.k==='am') has = has && c.mi.includes('AN'); if(e.k==='my') has = has && !c.mi.includes('AN');
+        if(has){ dem+=t.score; used.push(c.n); } });
+      let r = sub[e.src]/3; if(e.k==='am') r=(r+mp.AN/100)/2; if(e.k==='my') r=(r+mp.KG/100)/2;
+      return {n:e.n, score:.55*dem/tot + .45*r, used, lv:LEVEL[sub[e.src]]};
+    }).sort((a,b)=>b.score-a.score).slice(0,4);
+  } else {
+    const acc={};
+    top.forEach(t=>{ CAREERS[t.idx].k.forEach(k=>{ acc[k]=acc[k]||{w:0,used:[]}; acc[k].w+=t.score; acc[k].used.push(CAREERS[t.idx].n); }); });
+    const maxw = Math.max(...Object.values(acc).map(a=>a.w));
+    khoi = Object.entries(acc).map(([k,a])=>{
+      const K=KHOI[k]; const fit = K.m.reduce((x,m)=>x+sub[m]/3,0)/K.m.length;
+      return {k, mon:K.m.map(m=>SUBJ[m].split(' (')[0].split(' /')[0]), nk:K.nk, fit:Math.round(fit*100), score:.45*a.w/maxw+.55*fit, used:a.used, lv:LEVEL[Math.round(fit*3)]};
+    }).sort((a,b)=>b.score-a.score).slice(0,4);
+  }
+
+  // Ngành quan tâm
+  let qt=null;
+  if(s.quantam){
+    const q = norm(s.quantam), toks=q.split(/[^a-z0-9]+/).filter(x=>x.length>=2);
+    let best=-1, bi=-1;
+    CAREERS.forEach((c,i)=>{ const hay=norm(c.n)+' '+c.a; let m=0; if(hay.includes(q)) m+=5; toks.forEach(t=>{ if(new RegExp('\\b'+t+'\\b').test(hay)) m++; }); if(m>best){best=m;bi=i;} });
+    if(best>0){ const rank=scored.findIndex(x=>x.idx===bi); qt={found:true, n:CAREERS[bi].n, score:scored[rank].score, rank:rank+1, total:CAREERS.length, raw:s.quantam}; }
+    else qt={found:false, raw:s.quantam};
+  }
+
+  const strong = SORDER.filter(k=>sub[k]>=2).sort((a,b)=>sub[b]-sub[a]);
+  const res = {info:{...s.info}, date:new Date().toLocaleDateString('vi-VN'), rp, mp, sub, code, top, electives, khoi, qt,
+    vals:[...s.vals], dudinh:s.dudinh, xa:s.xa, quantam:s.quantam, strong};
+  res.plan = buildPlan(res);
+  return res;
+}
+
+function buildPlan(r){
+  const ngay=[], hk=[], nam=[];
+  const t1=CAREERS[r.top[0].idx], t2=CAREERS[r.top[1].idx], t3=CAREERS[r.top[2].idx];
+  const short = k=>SUBJ[k].split(' (')[0].split(' /')[0];
+  ngay.push(`Tìm hiểu sâu 3 ngành đầu bảng (<b>${esc(t1.n)}</b>, ${esc(t2.n)}, ${esc(t3.n)}): xem video “một ngày làm nghề”, trò chuyện với người đang làm nghề.`);
+  ngay.push('Chia sẻ phiếu kết quả này với bố mẹ và giáo viên chủ nhiệm để cùng trao đổi.');
+  // Môn cần cải thiện
+  const need={};
+  r.top.slice(0,3).forEach(t=>CAREERS[t.idx].mon.forEach(k=>{ if(r.sub[k]<=1){ need[k]=need[k]||[]; need[k].push(CAREERS[t.idx].n);} }));
+  Object.entries(need).forEach(([k,ns])=>hk.push(`Nâng môn <b>${short(k)}</b> từ mức “${LEVEL[r.sub[k]]}” lên “Khá” trở lên – môn quan trọng của ngành ${esc(ns[0])}.`));
+  if(r.strong.length) hk.push(`Duy trì phong độ các môn thế mạnh: ${r.strong.slice(0,4).map(short).join(', ')}.`);
+  if(r.info.cap==='THCS'){
+    ngay.push('Hỏi trường THPT bạn dự định đăng ký xem trường đang dạy những tổ hợp môn lựa chọn nào.');
+    if(r.dudinh==='nghe') hk.push('Tìm hiểu các trường trung cấp, cao đẳng có mô hình 9+ (vừa học nghề vừa học văn hóa THPT) gần nơi bạn sống.');
+    if(r.dudinh==='chuaro') hk.push('Tham gia các buổi tư vấn tuyển sinh lớp 10 và ngày hội hướng nghiệp của nhà trường.');
+    hk.push('Ôn tập vững Toán, Ngữ văn, Tiếng Anh – các môn quan trọng cho kỳ thi tuyển sinh lớp 10.');
+  } else {
+    hk.push(`Đọc đề án tuyển sinh của 2–3 trường có ngành ${esc(t1.n)}: phương thức xét tuyển, tổ hợp, điểm chuẩn các năm gần đây.`);
+    const needAnh = r.top.slice(0,3).some(t=>CAREERS[t.idx].mon.includes('anh'));
+    if(needAnh && r.sub.anh<3) nam.push('Đầu tư cho Tiếng Anh; cân nhắc chứng chỉ quốc tế (IELTS…) vì nhiều trường dùng để xét tuyển hoặc quy đổi điểm.');
+    nam.push('Tìm hiểu kỳ thi Đánh giá năng lực / Đánh giá tư duy nếu các trường bạn chọn sử dụng kết quả này.');
+    if(r.dudinh==='caodang'){ const ps=r.top.map(t=>CAREERS[t.idx].p).filter(Boolean).slice(0,3); if(ps.length) hk.push(`Tìm hiểu các chương trình: ${esc(ps.join('; '))}.`); }
+    if(r.dudinh==='duhoc') nam.push('Chuẩn bị sớm chứng chỉ ngoại ngữ, bảng điểm và hồ sơ hoạt động ngoại khóa cho du học.');
+    if(r.dudinh==='dilam') hk.push('Học thêm một khóa kỹ năng nghề ngắn hạn và tìm hiểu nhu cầu tuyển dụng tại địa phương.');
+    if(r.dudinh==='chuaro') hk.push('Tham dự ngày hội tư vấn tuyển sinh, tham quan 1–2 trường đại học/cao đẳng.');
+  }
+  if(r.xa==='gan') hk.push('Lập danh sách các trường có ngành phù hợp tại tỉnh/thành phố của bạn hoặc khu vực lân cận.');
+  const skills=[...new Set([...t1.s,...t2.s])].slice(0,4);
+  nam.push(`Rèn các kỹ năng nghề cần có: ${esc(skills.join(', '))}.`);
+  nam.push(TIPS[r.code[0]]);
+  nam.push('Làm lại bài khảo sát này sau 1 học kỳ để xem sở thích, năng lực của bạn thay đổi thế nào.');
+  return {ngay, hk, nam};
+}
+
+/* ======================= HIỂN THỊ KẾT QUẢ ======================= */
+function radar(rp){
+  const cx=160, cy=145, R=100;
+  const pt=(i,r)=>{const a=(-90+60*i)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
+  const poly=f=>TORDER.map((t,i)=>pt(i,f(t)).map(n=>n.toFixed(1)).join(',')).join(' ');
+  let g='';
+  [.25,.5,.75,1].forEach(l=>g+=`<polygon points="${poly(()=>R*l)}" fill="none" stroke="#e2e8f0"/>`);
+  TORDER.forEach((t,i)=>{const [x,y]=pt(i,R); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8f0"/>`;});
+  g+=`<polygon points="${poly(t=>R*Math.max(rp[t],3)/100)}" fill="rgba(14,165,233,.22)" stroke="#0284c7" stroke-width="2"/>`;
+  TORDER.forEach((t,i)=>{const [x,y]=pt(i,R*rp[t]/100); g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--${t})"/>`;});
+  TORDER.forEach((t,i)=>{const [x,y]=pt(i,R+24); g+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="var(--${t})">${t}</tspan> ${TYPES[t].ten}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="11" fill="#6b7280">${rp[t]}%</text>`;});
+  return `<svg viewBox="0 0 320 300" width="100%" role="img" aria-label="Biểu đồ Holland">${g}</svg>`;
+}
+const barRow=(label,v,color)=>`<div class="bar"><span>${label}</span><div class="tr"><div style="width:${v}%;${color?'background:'+color:''}"></div></div><span class="v">${v}%</span></div>`;
+const matchLabel=s=> s>=75?'Rất phù hợp':s>=60?'Phù hợp':'Khá phù hợp';
+
+function renderResult(r, isReview){
+  const i=r.info;
+  const sorted = [...MORDER].sort((a,b)=>r.mp[b]-r.mp[a]);
+  app.innerHTML = `
+  <div class="card keep">
+    <div class="res-head">
+      <div><div class="muted">🎉 Phiếu kết quả hướng nghiệp</div><h2>${esc(i.hoten)}</h2>
+        <div>Lớp ${esc(i.lop)} · ${esc(i.truong)}</div>
+        <div class="muted">Cấp ${esc(i.cap)} · Ngày làm bài: ${esc(r.date)}</div></div>
+      <div class="codebox"><div class="muted">Mã Holland của bạn</div><div class="code">${r.code}</div></div>
+    </div>
+    <div id="sendBox" class="noprint"></div>
+    <h3><span class="num">1</span>Nhóm sở thích nghề nghiệp (Holland)</h3>
+    <div class="two">
+      <div>${radar(r.rp)}</div>
+      <div>
+        <p>Ba nhóm nổi trội nhất của bạn là <b>${r.code.split('').map(l=>TYPES[l].ten).join(' – ')}</b>.</p>
+        ${r.code.split('').map(l=>`<div class="type" style="border-color:var(--${l});margin-bottom:8px"><b style="color:var(--${l})">${l} · ${TYPES[l].ten}</b> (${TYPES[l].en}) – ${TYPES[l].mota}</div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="card keep">
+    <h3><span class="num">2</span>Thế mạnh trí tuệ & năng lực học tập</h3>
+    <div class="grid2">
+      <div>${sorted.map(k=>barRow(MI[k].ten, r.mp[k], r.mp[k]>=60?'var(--teal)':'')).join('')}</div>
+      <div>
+        <p><b>Trí thông minh nổi bật:</b> ${sorted.slice(0,3).map(k=>MI[k].ten).join(', ')}.</p>
+        <p><b>Môn học thế mạnh:</b> ${r.strong.length? r.strong.map(k=>`${SUBJ[k].split(' (')[0]} <span class="muted">(${LEVEL[r.sub[k]]})</span>`).join(', ') : '<span class="muted">Chưa có môn đạt mức Khá – hãy chọn 1–2 môn yêu thích để tập trung cải thiện.</span>'}</p>
+        <p><b>Giá trị bạn coi trọng:</b> ${r.vals.map(v=>VALS[v]).join(', ')}.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span>Ngành nghề phù hợp nhất với bạn</h3>
+    <p class="muted noprint" style="margin-top:-6px">Chạm vào tên ngành để xem chi tiết.</p>
+    <div>${r.top.map((t,n)=>{const c=CAREERS[t.idx]; return `
+      <div class="career">
+        <div class="rank">${n+1}</div>
+        <div class="top"><div><span class="name link" data-i="${t.idx}" title="Xem chi tiết ngành">${GICON[c.g]||''} ${esc(c.n)}</span><div class="grp">${esc(c.g)} · mã ${c.c}</div></div>
+          <div class="match" style="color:${t.score>=75?'var(--ok)':t.score>=60?'var(--p2)':'var(--warn)'}">${t.score}% · ${matchLabel(t.score)}</div></div>
+        <div class="mbar"><div style="width:${t.score}%"></div></div>
+        <div style="margin-top:4px">${esc(c.d)}</div>
+        <div style="margin-top:6px">${c.mon.map(m=>`<span class="pill">${SUBJ[m].split(' (')[0].split(' /')[0]}</span>`).join('')}${r.info.cap==='THPT'?c.k.map(k=>`<span class="pill t">${k}</span>`).join(''):''}</div>
+        <div class="why">✔ ${t.why.join(' · ') || 'Phù hợp tổng thể'}${c.p?`<br>↳ Lối đi cao đẳng/nghề: ${esc(c.p)}`:''}</div>
+      </div>`;}).join('')}</div>
+    ${r.qt?`<div class="alert ${r.qt.found?'info':'warn'}">${r.qt.found
+      ? `Ngành bạn quan tâm (“${esc(r.qt.raw)}”) gần nhất với <b>${esc(r.qt.n)}</b>: mức phù hợp <b>${r.qt.score}%</b>, xếp hạng ${r.qt.rank}/${r.qt.total} ngành. ${r.qt.rank<=6?'Rất đáng để theo đuổi!':'Bạn vẫn có thể theo đuổi nếu thật sự đam mê – hãy chú ý cải thiện các môn và kỹ năng liên quan.'}`
+      : `Ngành “${esc(r.qt.raw)}” chưa có trong dữ liệu của công cụ. Hãy so sánh đặc điểm ngành đó với nhóm sở thích ${r.code} của bạn và hỏi thêm thầy cô.`}</div>`:''}
+  </div>
+
+  ${r.electives?`
+  <div class="card keep">
+    <h3><span class="num">4</span>Gợi ý môn học lựa chọn khi vào lớp 10</h3>
+    <p class="muted">Theo Chương trình GDPT 2018, học sinh lớp 10 chọn 4 môn trong nhóm môn lựa chọn (Toán, Ngữ văn, Tiếng Anh, Lịch sử là môn bắt buộc). 4 môn được gợi ý cho bạn:</p>
+    <div class="tblwrap"><table class="tbl"><tr><th>Môn</th><th>Mức học hiện tại</th><th>Cần cho các ngành</th></tr>
+      ${r.electives.map(e=>`<tr><td><b>${e.n}</b></td><td>${e.lv}</td><td>${e.used.length?esc(e.used.slice(0,3).join('; ')):'<span class="muted">Phù hợp năng lực, sở thích của bạn</span>'}</td></tr>`).join('')}
+    </table></div>
+    <p class="muted" style="margin-top:8px">Mỗi trường THPT chỉ mở một số tổ hợp cố định – hãy chọn tổ hợp có nhiều môn trùng với gợi ý nhất.</p>
+  </div>`:''}
+  ${r.khoi?`
+  <div class="card keep">
+    <h3><span class="num">4</span>Gợi ý tổ hợp (khối) xét tuyển</h3>
+    <div class="tblwrap"><table class="tbl"><tr><th>Tổ hợp</th><th>Môn</th><th>Mức học</th><th>Dùng cho ngành</th></tr>
+      ${r.khoi.map(k=>`<tr><td><b>${k.k}</b></td><td>${k.mon.join(' – ')}${k.nk?` – <i>${k.nk}</i>`:''}</td><td>${k.lv}</td><td>${esc([...new Set(k.used)].slice(0,3).join('; '))}</td></tr>`).join('')}
+    </table></div>
+    <p class="muted" style="margin-top:8px">Tổ hợp có môn năng khiếu cần dự thi năng khiếu riêng. Tổ hợp và phương thức xét tuyển thay đổi theo từng năm – luôn kiểm tra đề án tuyển sinh mới nhất của trường.</p>
+  </div>`:''}
+
+  <div class="card plan keep">
+    <h3><span class="num">5</span>Kế hoạch hành động của bạn</h3>
+    <h4>⚡ Ngay trong tuần này</h4><ul>${r.plan.ngay.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h4>📅 Trong học kỳ này</h4><ul>${r.plan.hk.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h4>🏁 Trong năm học</h4><ul>${r.plan.nam.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="disclaimer">Kết quả được tính từ câu trả lời tự đánh giá của bạn, chỉ mang tính tham khảo. Sở thích và năng lực có thể thay đổi theo thời gian – hãy kết hợp với ý kiến của thầy cô, gia đình và trải nghiệm thực tế trước khi quyết định.</div>
+  </div>
+
+  <div class="row noprint" style="justify-content:center;margin-bottom:10px">
+    <button class="btn ghost" id="bCmpTop">So sánh 3 ngành đầu</button>
+    <button class="btn ghost" id="bLib">Tra cứu tất cả ${CAREERS.length} ngành</button>
+  </div>
+  <div class="row noprint" style="justify-content:center">
+    <button class="btn" id="bPrint">In / Lưu PDF</button>
+    <button class="btn ghost" id="bAgain">Làm lại bài</button>
+    <button class="btn ghost" id="bHome">Về trang đầu</button>
+  </div>`;
+  $('#bPrint').onclick = ()=>window.print();
+  $('#bAgain').onclick = ()=>{ st=newState(); st.info={...r.info}; save(); go(renderInfo); };
+  $('#bHome').onclick = ()=>go(renderWelcome);
+  const back = ()=>renderResult(LS.get('hn_last',r), true);
+  $$('.career .name.link').forEach(e=>e.onclick=()=>go(()=>renderDetail(+e.dataset.i, back)));
+  $('#bCmpTop').onclick = ()=>{ LS.set('hn_cmp', r.top.slice(0,3).map(t=>CAREERS[t.idx].n)); updCmpN(); go(()=>renderCompare(back)); };
+  $('#bLib').onclick = ()=>go(renderLibrary);
+  setupSend(r, isReview);
+}
+
+/* ======================= GỬI KẾT QUẢ ======================= */
+function toPayload(r){
+  const short=k=>SUBJ[k].split(' (')[0].split(' /')[0];
+  const p = {hoten:r.info.hoten, lop:r.info.lop, truong:r.info.truong, cap:r.info.cap, holland:r.code};
+  TORDER.forEach(t=>p[t]=r.rp[t]); MORDER.forEach(k=>p[k]=r.mp[k]);
+  p.monmanh = r.strong.map(short).join(', ');
+  p.giatri = r.vals.map(v=>VALS[v]).join(', ');
+  p.dudinh = PLANS[r.info.cap][r.dudinh]||'';
+  p.quantam = r.quantam||'';
+  [0,1,2].forEach(i=>p['nganh'+(i+1)] = CAREERS[r.top[i].idx].n);
+  p.tohop = r.electives ? r.electives.map(e=>e.n).join(', ') : r.khoi.map(k=>k.k).join(', ');
+  return p;
+}
+async function postPayload(p){
+  const url=getUrl(); if(!url) throw new Error('nourl');
+  await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+}
+function setupSend(r, isReview){
+  const box=$('#sendBox');
+  if(!getUrl()){ box.innerHTML='<div class="alert info">Công cụ chưa được giáo viên kết nối Google Sheets nên kết quả chỉ lưu trên máy này. Hãy bấm “In / Lưu PDF” để nộp phiếu cho thầy cô.</div>'; return; }
+  const draw=(state)=>{
+    if(state==='sending') box.innerHTML='<div class="alert info">Đang gửi kết quả cho giáo viên…</div>';
+    if(state==='ok') box.innerHTML='<div class="alert ok">✔ Đã gửi kết quả cho giáo viên.</div>';
+    if(state==='fail'){ box.innerHTML='<div class="alert err spread"><span>Chưa gửi được (có thể do mất mạng). Kết quả đã được lưu, sẽ tự gửi lại khi mở công cụ có mạng.</span><button class="btn sm ghost" id="bRe">Gửi lại</button></div>'; $('#bRe').onclick=()=>doSend(); }
+    if(state==='idle'){ box.innerHTML='<div class="alert info spread"><span>Gửi kết quả này cho giáo viên?</span><button class="btn sm" id="bRe">Gửi</button></div>'; $('#bRe').onclick=()=>doSend(); }
+  };
+  const doSend=async()=>{
+    draw('sending'); const p=toPayload(r);
+    try{ await postPayload(p); r.sent=true; LS.set('hn_last',r); removePending(r.date+r.info.hoten); draw('ok'); }
+    catch(e){ addPending(r.date+r.info.hoten, p); draw('fail'); }
+  };
+  if(r.sent) draw('ok'); else if(isReview) draw('idle'); else doSend();
+}
+function addPending(id,p){ const q=LS.get('hn_pending',[]).filter(x=>x.id!==id); q.push({id,p}); LS.set('hn_pending',q); }
+function removePending(id){ LS.set('hn_pending', LS.get('hn_pending',[]).filter(x=>x.id!==id)); }
+async function flushPending(){
+  const q=LS.get('hn_pending',[]); if(!q.length || !getUrl() || !navigator.onLine) return;
+  for(const it of q){ try{ await postPayload(it.p); removePending(it.id); const l=LS.get('hn_last',null); if(l && l.date+l.info.hoten===it.id){ l.sent=true; LS.set('hn_last',l);} }catch(e){ return; } }
+}
+
+/* ======================= TRA CỨU – CHI TIẾT – SO SÁNH ======================= */
+const cmpList = ()=>LS.get('hn_cmp',[]).filter(n=>CAREERS.some(c=>c.n===n));
+function updCmpN(){ const n=cmpList().length; $('#cmpN').textContent = n?`(${n})`:''; }
+function toggleCmp(name){
+  let l=cmpList();
+  if(l.includes(name)) l=l.filter(x=>x!==name);
+  else { if(l.length>=3){ alert('Chỉ so sánh tối đa 3 ngành. Hãy bỏ bớt một ngành trước.'); return; } l.push(name); }
+  LS.set('hn_cmp',l); updCmpN();
+}
+const myResult = ()=>LS.get('hn_last',null);
+const electFor = c=>ELECT.filter(e=>c.mon.includes(e.src) && (e.k==='am'?c.mi.includes('AN'):e.k==='my'?!c.mi.includes('AN'):true)).map(e=>e.n);
+const khoiText = k=>{ const K=KHOI[k]; return `${k} (${K.m.map(shortSub).join(', ')}${K.nk?', '+K.nk:''})`; };
+const tvBadge = tv=>tv?`<span class="badge ${tv.m==='Rất cao'?'vh':tv.m==='Cao'?'h':'n'}">Nhu cầu: ${tv.m}</span>`:'';
+const matchHtml = s=>`<span class="match" style="color:${s>=75?'var(--ok)':s>=60?'var(--navy-2)':'var(--warn)'}">${s}% · ${matchLabel(s)}</span>`;
+const SCHOOL_NOTE = 'Danh sách trường chỉ mang tính tham khảo, chưa đầy đủ. Tên trường, ngành, tổ hợp và chỉ tiêu có thể thay đổi – luôn kiểm tra đề án tuyển sinh năm hiện hành.';
+
+let libF = {q:'', g:'', t:'', sort:'fit'};
+function renderLibrary(){
+  const r = myResult();
+  if(!r && libF.sort==='fit') libF.sort='az';
+  if(r && !libF.userSort) libF.sort='fit';
+  app.innerHTML = `
+  <div class="card">
+    <h2>Thư viện nghề nghiệp</h2>
+    <p class="muted">${CAREERS.length} ngành nghề · ${r?'Mức phù hợp được tính theo kết quả bài làm gần nhất của bạn.':'Hãy làm bài khảo sát để xem mức phù hợp của từng ngành với bạn.'} Bấm “+ So sánh” để chọn tối đa 3 ngành.</p>
+    <div class="filters">
+      <input type="text" id="lq" placeholder="Tìm ngành: bác sĩ, IT, giáo viên…" value="${esc(libF.q)}" aria-label="Tìm ngành">
+      <select id="lg" aria-label="Lĩnh vực"><option value="">Tất cả lĩnh vực</option>${GROUPS.map(g=>`<option ${libF.g===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+      <select id="lt" aria-label="Nhóm Holland"><option value="">Mọi nhóm Holland</option>${TORDER.map(t=>`<option value="${t}" ${libF.t===t?'selected':''}>${t} · ${TYPES[t].ten}</option>`).join('')}</select>
+      <select id="ls" aria-label="Sắp xếp">${r?`<option value="fit" ${libF.sort==='fit'?'selected':''}>Phù hợp nhất</option>`:''}<option value="az" ${libF.sort==='az'?'selected':''}>Tên A → Z</option><option value="tv" ${libF.sort==='tv'?'selected':''}>Nhu cầu cao</option></select>
+    </div>
+    <div class="spread" style="margin-bottom:10px"><span class="muted" id="lcount"></span><button class="btn sm" id="lcmp">Xem so sánh</button></div>
+    <div class="lgrid" id="llist"></div>
+  </div>`;
+  const draw=()=>{
+    const q=norm(libF.q).trim();
+    const TV={'Rất cao':3,'Cao':2,'Ổn định':1};
+    let L = CAREERS.map((c,i)=>({c,i,s:r?scoreCareer(c,r).score:null}))
+      .filter(x=>(!libF.g||x.c.g===libF.g) && (!libF.t||x.c.c[0]===libF.t) && (!q || (norm(x.c.n)+' '+x.c.a+' '+norm(x.c.g)).includes(q)));
+    if(libF.sort==='fit') L.sort((a,b)=>b.s-a.s);
+    else if(libF.sort==='tv') L.sort((a,b)=>(TV[b.c.tv&&b.c.tv.m]||0)-(TV[a.c.tv&&a.c.tv.m]||0) || a.c.n.localeCompare(b.c.n,'vi'));
+    else L.sort((a,b)=>a.c.n.localeCompare(b.c.n,'vi'));
+    const cl=cmpList();
+    $('#lcount').textContent = `Hiển thị ${L.length} ngành · Đã chọn so sánh: ${cl.length}/3`;
+    $('#llist').innerHTML = L.length ? L.map(({c,i,s})=>`
+      <div class="lcard">
+        <div class="lhead"><span class="gico" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><span class="name" data-i="${i}">${esc(c.n)}</span>
+          <div class="grp" style="font-size:12px;color:var(--muted)">${esc(c.g)} · mã ${c.c}</div></div></div>
+        <div class="spread">${tvBadge(c.tv)}${s!=null?matchHtml(s):''}</div>
+        <p>${esc(c.d)}</p>
+        <div class="row"><button class="btn sm ghost" data-d="${i}">Chi tiết</button><button class="btn sm ghost" data-c="${i}" aria-pressed="${cl.includes(c.n)}">${cl.includes(c.n)?'✔ Đã chọn':'+ So sánh'}</button></div>
+      </div>`).join('') : '<div class="alert info">Không tìm thấy ngành phù hợp bộ lọc. Hãy thử từ khóa khác.</div>';
+    $$('#llist [data-d], #llist .name').forEach(b=>b.onclick=()=>go(()=>renderDetail(+(b.dataset.d||b.dataset.i), renderLibrary)));
+    $$('#llist [data-c]').forEach(b=>b.onclick=()=>{ toggleCmp(CAREERS[+b.dataset.c].n); draw(); });
+  };
+  $('#lq').oninput=e=>{libF.q=e.target.value; draw();};
+  $('#lg').onchange=e=>{libF.g=e.target.value; draw();};
+  $('#lt').onchange=e=>{libF.t=e.target.value; draw();};
+  $('#ls').onchange=e=>{libF.sort=e.target.value; libF.userSort=true; draw();};
+  $('#lcmp').onclick=()=>go(()=>renderCompare(renderLibrary));
+  draw();
+}
+
+function renderDetail(i, back){
+  back = back || renderLibrary;
+  const c=CAREERS[i], r=myResult(), s=r?scoreCareer(c,r):null, inCmp=cmpList().includes(c.n);
+  const li = a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">Đang cập nhật.</p>';
+  app.innerHTML = `
+  <div class="card">
+    <div class="spread noprint" style="margin-bottom:10px"><button class="btn sm ghost" id="dBack">← Quay lại</button>
+      <div class="row"><button class="btn sm ghost" id="dCmp" aria-pressed="${inCmp}">${inCmp?'✔ Đã chọn so sánh':'+ Thêm vào so sánh'}</button><button class="btn sm ghost" id="dPrint">In</button></div></div>
+    <div class="lhead"><span class="gico" style="width:52px;height:52px;font-size:28px;border-radius:16px" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><h2>${esc(c.n)}</h2>${tvBadge(c.tv)}</div></div>
+    <p class="muted">${esc(c.g)} · Mã Holland <b>${c.c}</b> (${c.c.split('').map(l=>TYPES[l].ten).join(' – ')})</p>
+    <p>${esc(c.d)}</p>
+    ${s?`<div class="alert ${s.score>=60?'ok':'warn'}"><b>Mức phù hợp với bạn: ${s.score}% · ${matchLabel(s.score)}</b>${s.why.length?'<br>✔ '+esc(s.why.join(' · ')):''}${s.weak.length?`<br>⚠ Cần cải thiện: ${s.weak.map(shortSub).join(', ')}`:''}</div>`:`<div class="alert info noprint">Làm bài khảo sát để biết ngành này phù hợp với bạn đến mức nào.</div>`}
+    <div class="dgrid" style="margin-top:14px">
+      <div class="dsec"><h4>Công việc cụ thể</h4>${li(c.cv)}</div>
+      <div class="dsec"><h4>Nơi làm việc</h4><p>${esc(c.noi||'Đang cập nhật.')}</p><h4>Triển vọng</h4><p>${c.tv?`<b>${c.tv.m}</b> – ${esc(c.tv.t)}`:'Đang cập nhật.'}</p></div>
+      <div class="dsec"><h4>Môn học quan trọng</h4><p>${c.mon.map(m=>`<span class="pill">${shortSub(m)}</span>`).join('')}</p>
+        <h4>Môn lựa chọn nên học ở lớp 10</h4><p>${electFor(c).map(e=>`<span class="pill t">${e}</span>`).join('')||'<span class="muted">Các môn quan trọng đều là môn bắt buộc (Toán, Ngữ văn, Tiếng Anh, Lịch sử) – có thể chọn tổ hợp theo sở thích.</span>'}</p></div>
+      <div class="dsec"><h4>Tổ hợp xét tuyển thường dùng</h4>${c.k.length?`<ul>${c.k.map(k=>`<li>${khoiText(k)}</li>`).join('')}</ul>`:'<p>Chủ yếu học nghề: xét tuyển học bạ THCS/THPT.</p>'}</div>
+      <div class="dsec"><h4>Kỹ năng – phẩm chất cần có</h4>${li(c.s)}</div>
+      <div class="dsec"><h4>Lối đi cao đẳng / học nghề</h4><p>${esc(c.p||'Chủ yếu đào tạo trình độ đại học.')}</p></div>
+    </div>
+    <div class="dsec" style="margin-top:14px"><h4>Một số nơi đào tạo tiêu biểu</h4>${li(c.tr)}</div>
+    <div class="disclaimer">${SCHOOL_NOTE}</div>
+  </div>`;
+  $('#dBack').onclick=()=>go(back);
+  $('#dPrint').onclick=()=>window.print();
+  $('#dCmp').onclick=()=>{ toggleCmp(c.n); renderDetail(i, back); };
+}
+
+function renderCompare(back){
+  back = back || renderLibrary;
+  const names=cmpList(), r=myResult();
+  if(names.length<2){
+    app.innerHTML = `<div class="card"><h2>So sánh ngành</h2>
+      <div class="alert info">Hãy chọn ít nhất 2 ngành (tối đa 3) trong Thư viện nghề nghiệp để so sánh. Hiện đã chọn: ${names.length?esc(names.join(', ')):'chưa có ngành nào'}.</div>
+      <div class="row"><button class="btn" id="cLib">Mở thư viện nghề nghiệp</button>${r?'<button class="btn ghost" id="cTop">So sánh 3 ngành hợp nhất với tôi</button>':''}</div></div>`;
+    $('#cLib').onclick=()=>go(renderLibrary);
+    if(r) $('#cTop').onclick=()=>{ LS.set('hn_cmp', r.top.slice(0,3).map(t=>CAREERS[t.idx].n)); updCmpN(); go(()=>renderCompare(back)); };
+    return;
+  }
+  const C=names.map(n=>CAREERS.findIndex(c=>c.n===n)).map(i=>({c:CAREERS[i],i,s:r?scoreCareer(CAREERS[i],r):null}));
+  const ul=a=>a&&a.length?`<ul style="margin:0;padding-left:18px">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'—';
+  const ROWS = [
+    ['Lĩnh vực', x=>esc(x.c.g)],
+    ['Mã Holland', x=>`<b>${x.c.c}</b><br><span class="muted">${x.c.c.split('').map(l=>TYPES[l].ten).join(' – ')}</span>`],
+    ...(r?[['Mức phù hợp với bạn', x=>matchHtml(x.s.score)+(x.s.weak.length?`<br><span class="muted">Cần cải thiện: ${x.s.weak.map(shortSub).join(', ')}</span>`:'')]]:[]),
+    ['Mô tả', x=>esc(x.c.d)],
+    ['Công việc cụ thể', x=>ul(x.c.cv)],
+    ['Nơi làm việc', x=>esc(x.c.noi||'—')],
+    ['Triển vọng', x=>x.c.tv?`${tvBadge(x.c.tv)}<br>${esc(x.c.tv.t)}`:'—'],
+    ['Môn học quan trọng', x=>x.c.mon.map(m=>`<span class="pill">${shortSub(m)}</span>`).join('')],
+    ['Môn lựa chọn lớp 10', x=>electFor(x.c).join(', ')||'Chọn tự do (môn quan trọng đều là môn bắt buộc)'],
+    ['Tổ hợp xét tuyển', x=>x.c.k.length?x.c.k.map(khoiText).join('<br>'):'Xét học bạ (học nghề)'],
+    ['Kỹ năng cần có', x=>ul(x.c.s)],
+    ['Đáp ứng giá trị', x=>x.c.v.map(v=>VALS[v]).join(', ')],
+    ['Lối đi cao đẳng / nghề', x=>esc(x.c.p||'—')],
+    ['Nơi đào tạo tiêu biểu', x=>ul(x.c.tr)]
+  ];
+  app.innerHTML = `
+  <div class="card">
+    <div class="spread noprint" style="margin-bottom:10px"><button class="btn sm ghost" id="cBack">← Quay lại</button>
+      <div class="row"><button class="btn sm ghost" id="cLib">+ Chọn ngành khác</button><button class="btn sm ghost" id="cPrint">In bảng so sánh</button></div></div>
+    <h2>So sánh ngành nghề</h2>
+    <div class="tblwrap"><table class="tbl cmp">
+      <thead><tr><th></th>${C.map(x=>`<th>${esc(x.c.n)}<br><button class="btn sm ghost noprint" style="margin-top:6px" data-rm="${x.i}">Bỏ chọn</button></th>`).join('')}</tr></thead>
+      ${ROWS.map(([h,f])=>`<tr><th>${h}</th>${C.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`).join('')}
+    </table></div>
+    ${r?`<div class="alert info" style="margin-top:12px">Theo kết quả bài làm, ngành phù hợp nhất trong nhóm so sánh là <b>${esc(C.slice().sort((a,b)=>b.s.score-a.s.score)[0].c.n)}</b>. Hãy cân nhắc thêm đam mê, điều kiện gia đình và cơ hội việc làm tại địa phương.</div>`:''}
+    <div class="disclaimer">${SCHOOL_NOTE}</div>
+  </div>`;
+  $('#cBack').onclick=()=>go(back);
+  $('#cLib').onclick=()=>go(renderLibrary);
+  $('#cPrint').onclick=()=>window.print();
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{ toggleCmp(CAREERS[+b.dataset.rm].n); renderCompare(back); });
+}
+
+/* ======================= TRANG GIÁO VIÊN ======================= */
+let tData = null, tTab = 'stats', tDemo=false, tAuth=false;
+const SS = {
+  get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return tAuth?'1':null; } },
+  set(k,v){ tAuth=!!v; try{ v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k); }catch(e){} }
+};
+function renderTeacherLogin(){
+  if(SS.get('hn_t_ok')) return renderTeacher();
+  app.innerHTML = `
+  <div class="card" style="max-width:420px;margin:30px auto">
+    <h2>Dành cho giáo viên</h2>
+    <p class="muted">Nhập mã PIN để vào trang quản lý (mặc định: 1234 – hãy đổi trong phần Cài đặt).</p>
+    <label class="f" for="pin">Mã PIN</label><input type="password" id="pin" inputmode="numeric">
+    <div id="msg"></div>
+    <div class="nav"><button class="btn ghost" id="bBack">Quay lại</button><button class="btn" id="bIn">Vào</button></div>
+  </div>`;
+  const tryIn=()=>{ const pin=LS.get('hn_t_pin','')||CONFIG.teacherPin; if($('#pin').value===pin){ SS.set('hn_t_ok','1'); go(renderTeacher);} else $('#msg').innerHTML='<div class="alert err">Mã PIN không đúng.</div>'; };
+  $('#bIn').onclick=tryIn; $('#pin').onkeydown=e=>{ if(e.key==='Enter') tryIn(); }; $('#pin').focus();
+  $('#bBack').onclick=()=>go(renderWelcome);
+}
+function renderTeacher(){
+  app.innerHTML = `
+  <div class="card">
+    <div class="spread"><h2>Trang giáo viên</h2><button class="btn sm ghost" id="bOut">Thoát</button></div>
+    <div class="tabs">
+      <button data-t="stats" class="${tTab==='stats'?'on':''}">Thống kê lớp</button>
+      <button data-t="setup" class="${tTab==='setup'?'on':''}">Cài đặt & phát file</button>
+      <button data-t="guide" class="${tTab==='guide'?'on':''}">Hướng dẫn kết nối Google Sheets</button>
+    </div>
+    <div id="tbody"></div>
+  </div>`;
+  $$('.tabs button').forEach(b=>b.onclick=()=>{ tTab=b.dataset.t; renderTeacher(); });
+  $('#bOut').onclick=()=>{ SS.set('hn_t_ok',''); go(renderWelcome); };
+  ({stats:tStats, setup:tSetup, guide:tGuide})[tTab]();
+}
+
+function tSetup(){
+  const b=$('#tbody');
+  b.innerHTML = `
+    <label class="f" for="sSchool">Tên trường / đơn vị (hiện trên giao diện và phiếu kết quả)</label>
+    <input type="text" id="sSchool" value="${esc(getSchool())}" placeholder="Trường THCS ...">
+    <label class="f" for="sUrl">URL ứng dụng web Google Apps Script</label>
+    <input type="url" id="sUrl" value="${esc(getUrl())}" placeholder="https://script.google.com/macros/s/.../exec">
+    <label class="f" for="sKey">Mã bí mật để xem thống kê (trùng với MA_BI_MAT trong Apps Script)</label>
+    <input type="password" id="sKey" value="${esc(LS.get('hn_t_key',''))}">
+    <p class="muted">Mã bí mật chỉ lưu trên máy này, <b>không</b> đưa vào file phát cho học sinh.</p>
+    <label class="f" for="sPin">Đổi mã PIN trang giáo viên (để trống nếu giữ nguyên)</label>
+    <input type="password" id="sPin" inputmode="numeric">
+    <div id="msg"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="bSave">Lưu cài đặt</button>
+      <button class="btn ghost" id="bTest">Gửi thử 1 dòng</button>
+      <button class="btn ghost" id="bExport">Tải file HTML phát cho học sinh</button>
+    </div>
+    <p class="muted" style="margin-top:12px">“Tải file HTML phát cho học sinh” tạo một bản sao của công cụ đã gắn sẵn tên trường, URL Google Sheets và mã PIN. Gửi file đó cho học sinh qua Zalo, email hoặc LMS; học sinh mở bằng trình duyệt (Chrome, Edge…) là dùng được.</p>`;
+  const msg=(t,c)=>$('#msg').innerHTML=`<div class="alert ${c}">${t}</div>`;
+  const store=()=>{
+    LS.set('hn_t_school',$('#sSchool').value.trim()); LS.set('hn_t_url',$('#sUrl').value.trim()); LS.set('hn_t_key',$('#sKey').value);
+    if($('#sPin').value) LS.set('hn_t_pin',$('#sPin').value);
+    setSchoolLabel();
+  };
+  $('#bSave').onclick=()=>{ const u=$('#sUrl').value.trim(); if(u && !/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) return msg('URL không đúng dạng https://script.google.com/macros/s/.../exec','err'); store(); msg('Đã lưu cài đặt trên máy này.','ok'); };
+  $('#bTest').onclick=async()=>{ store(); if(!getUrl()) return msg('Chưa nhập URL.','err');
+    msg('Đang gửi thử…','info');
+    try{ await postPayload({hoten:'(Dòng thử nghiệm)',lop:'TEST',truong:getSchool()||'TEST',cap:'THPT',holland:'IRC'}); msg('Đã gửi. Hãy mở Google Sheet kiểm tra trang “KetQua” (xóa dòng thử nghiệm sau khi kiểm tra).','ok'); }
+    catch(e){ msg('Gửi thất bại: kiểm tra kết nối mạng và URL.','err'); } };
+  $('#bExport').onclick=()=>{
+    store();
+    const pin = LS.get('hn_t_pin','') || CONFIG.teacherPin;
+    const J = v=>JSON.stringify(v).replace(/</g,'\\u003c');
+    const cfg = `const CONFIG = {\n  schoolName: ${J(getSchool())},\n  scriptUrl: ${J(getUrl())},\n  teacherPin: ${J(pin)}\n};`;
+    const html = PRISTINE.replace(/const CONFIG = \{[\s\S]*?\n\};/, ()=>cfg);
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    a.download='KhamPhaNgheNghiep_HocSinh'+(getSchool()?'_'+norm(getSchool()).replace(/[^a-z0-9]+/g,'_').slice(0,40):'')+'.html'; document.body.appendChild(a); a.click(); a.remove();
+    msg(getUrl()?'Đã tạo file phát cho học sinh.':'Đã tạo file, nhưng chưa có URL Google Sheets nên kết quả học sinh sẽ không tự gửi về.', getUrl()?'ok':'warn');
+  };
+}
+
+function tGuide(){
+  $('#tbody').innerHTML = `
+  <ol class="guide">
+    <li>Mở <b>Google Sheets</b>, tạo một bảng tính mới (ví dụ: “Kết quả hướng nghiệp 2026”).</li>
+    <li>Vào menu <b>Tiện ích mở rộng › Apps Script</b>. Xóa hết mã có sẵn, dán đoạn mã bên dưới vào.</li>
+    <li>Đổi dòng <code>const MA_BI_MAT = 'doi-ma-nay';</code> thành mã riêng của thầy/cô, rồi bấm <b>Lưu</b>.</li>
+    <li>Chọn hàm <b>caiDat</b> ở thanh công cụ, bấm <b>Chạy</b>, cấp quyền khi được hỏi. Bảng tính sẽ có 2 trang: <b>KetQua</b> và <b>TongHop</b>.</li>
+    <li>Bấm <b>Triển khai › Tùy chọn triển khai mới</b> › chọn loại <b>Ứng dụng web</b>. Thực thi dưới dạng: <b>Tôi</b>; Người có quyền truy cập: <b>Bất kỳ ai</b>. Bấm Triển khai.</li>
+    <li>Sao chép <b>URL ứng dụng web</b> (kết thúc bằng <code>/exec</code>), dán vào tab <b>Cài đặt & phát file</b>, nhập mã bí mật, bấm Lưu, rồi “Gửi thử 1 dòng”.</li>
+    <li>Bấm <b>Tải file HTML phát cho học sinh</b> và gửi file đó cho học sinh.</li>
+  </ol>
+  <div class="alert warn">Nếu sau này sửa mã Apps Script, cần vào <b>Triển khai › Quản lý triển khai › Chỉnh sửa › Phiên bản mới</b> để cập nhật (URL giữ nguyên).</div>
+  <div class="spread" style="margin-top:12px"><b>Mã Apps Script</b><button class="btn sm" id="bCopy">Sao chép mã</button></div>
+  <pre class="code" id="gsBox"></pre>`;
+  const code=$('#gsCode').textContent.trim();
+  $('#gsBox').textContent=code;
+  $('#bCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(code); $('#bCopy').textContent='Đã sao chép ✔'; }catch(e){ const r=document.createRange(); r.selectNodeContents($('#gsBox')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#bCopy').textContent='Nhấn Ctrl+C để sao chép'; } };
+}
+
+function loadJSONP(url){
+  return new Promise((ok,fail)=>{
+    const cb='hncb_'+Date.now(); const s=document.createElement('script');
+    const t=setTimeout(()=>{cleanup(); fail(new Error('Hết thời gian chờ'));},20000);
+    const cleanup=()=>{clearTimeout(t); delete window[cb]; s.remove();};
+    window[cb]=d=>{cleanup(); ok(d);};
+    s.onerror=()=>{cleanup(); fail(new Error('Không tải được dữ liệu'));};
+    s.src=url+(url.includes('?')?'&':'?')+'action=list&key='+encodeURIComponent(LS.get('hn_t_key',''))+'&callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+
+function demoRows(){
+  const names=['An','Bình','Chi','Dũng','Giang','Hà','Hải','Hoa','Huy','Khánh','Lan','Linh','Long','Mai','Minh','Nam','Ngọc','Phúc','Quân','Quỳnh','Sơn','Tâm','Thảo','Trang','Tú','Uyên','Việt','Vy','Yến','Đức'];
+  const hos=['Nguyễn','Trần','Lê','Phạm','Hoàng','Vũ','Đặng','Bùi'];
+  const rows=[];
+  names.forEach((nm,i)=>{
+    const cap=i<15?'THCS':'THPT', lop=cap==='THCS'?(i%2?'9A1':'9A2'):(i%2?'12A1':'12A2');
+    const bias=TORDER[i%6];
+    const s={info:{hoten:hos[i%8]+' '+(i%3?'Thị ':'Văn ')+nm,lop,truong:getSchool()||'Trường mẫu',cap},ans:{},vals:[],dudinh:Object.keys(PLANS[cap])[i%2],xa:'xa',quantam:''};
+    RIASEC_Q.forEach(q=>s.ans[q.id]=q.t===bias?2:Math.floor(Math.random()*3));
+    MI_Q.forEach(q=>s.ans[q.id]=Math.floor(Math.random()*3));
+    SORDER.forEach(k=>s.ans['s_'+k]=1+Math.floor(Math.random()*3));
+    s.vals=Object.keys(VALS).sort(()=>Math.random()-.5).slice(0,3);
+    const p=toPayload(computeResult(s));
+    rows.push(['10/12/2026 08:'+String(10+i).padStart(2,'0'),p.hoten,p.lop,p.truong,p.cap,p.holland,...TORDER.map(t=>p[t]),...MORDER.map(k=>p[k]),p.monmanh,p.giatri,p.dudinh,p.quantam,p.nganh1,p.nganh2,p.nganh3,p.tohop]);
+  });
+  return rows;
+}
+
+function tStats(){
+  const b=$('#tbody');
+  if(!tData){
+    b.innerHTML = `<p>Tải kết quả học sinh từ Google Sheets để xem thống kê.</p>
+      <div class="row"><button class="btn" id="bLoad">Tải dữ liệu từ Google Sheets</button><button class="btn ghost" id="bDemo">Xem với dữ liệu mẫu</button></div><div id="msg"></div>`;
+    $('#bDemo').onclick=()=>{ tData=demoRows(); tDemo=true; tStats(); };
+    $('#bLoad').onclick=async()=>{
+      if(!getUrl()) return $('#msg').innerHTML='<div class="alert err">Chưa có URL. Vào tab “Cài đặt & phát file” để nhập.</div>';
+      $('#msg').innerHTML='<div class="alert info">Đang tải…</div>';
+      try{ const d=await loadJSONP(getUrl()); if(!d.ok) throw new Error(d.error||'Lỗi'); tData=d.rows; tDemo=false; tStats(); }
+      catch(e){ $('#msg').innerHTML=`<div class="alert err">${esc(e.message)}. Kiểm tra URL, mã bí mật và kết nối mạng.</div>`; }
+    };
+    return;
+  }
+  const uniq=i=>[...new Set(tData.map(r=>String(r[i])))].filter(Boolean).sort();
+  const f = LS.get('hn_t_filter',{cap:'',lop:'',truong:''});
+  b.innerHTML = `
+    ${tDemo?'<div class="alert warn">Đang hiển thị dữ liệu mẫu (ngẫu nhiên) để minh họa.</div>':''}
+    <div class="row noprint" style="margin-bottom:12px">
+      <select id="fCap" style="width:auto"><option value="">Tất cả cấp</option>${['THCS','THPT'].map(v=>`<option ${f.cap===v?'selected':''}>${v}</option>`).join('')}</select>
+      <select id="fLop" style="width:auto"><option value="">Tất cả lớp</option>${uniq(2).map(v=>`<option ${f.lop===v?'selected':''}>${esc(v)}</option>`).join('')}</select>
+      <select id="fTr" style="width:auto"><option value="">Tất cả trường</option>${uniq(3).map(v=>`<option ${f.truong===v?'selected':''}>${esc(v)}</option>`).join('')}</select>
+      <button class="btn sm ghost" id="bReload">Tải lại</button>
+      <button class="btn sm ghost" id="bCsv">Xuất Excel (CSV)</button>
+      <button class="btn sm ghost" id="bPrintT">In báo cáo</button>
+    </div>
+    <div id="dash"></div>`;
+  const apply=()=>{ f.cap=$('#fCap').value; f.lop=$('#fLop').value; f.truong=$('#fTr').value; LS.set('hn_t_filter',f); drawDash(); };
+  ['fCap','fLop','fTr'].forEach(id=>$('#'+id).onchange=apply);
+  $('#bReload').onclick=()=>{ tData=null; tStats(); };
+  $('#bPrintT').onclick=()=>window.print();
+  const rowsF=()=>tData.filter(r=>(!f.cap||r[4]===f.cap)&&(!f.lop||String(r[2])===f.lop)&&(!f.truong||String(r[3])===f.truong));
+  $('#bCsv').onclick=()=>{
+    const H=['Thời gian','Họ tên','Lớp','Trường','Cấp học','Mã Holland','R','I','A','S','E','C',...MORDER.map(k=>MI[k].ten),'Môn học mạnh','Giá trị','Dự định','Ngành quan tâm','Ngành gợi ý 1','Ngành gợi ý 2','Ngành gợi ý 3','Tổ hợp/Khối gợi ý'];
+    const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const csv='﻿'+[H,...rowsF()].map(r=>r.map(q).join(',')).join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='ket_qua_huong_nghiep.csv'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  function drawDash(){
+    const R=rowsF(), n=R.length, d=$('#dash');
+    if(!n){ d.innerHTML='<div class="alert info">Chưa có kết quả nào phù hợp bộ lọc.</div>'; return; }
+    const dom={}; TORDER.forEach(t=>dom[t]=0); R.forEach(r=>{const l=String(r[5])[0]; if(dom[l]!==undefined) dom[l]++;});
+    const avg=i=>Math.round(R.reduce((a,r)=>a+(+r[i]||0),0)/n);
+    const nganh={}; R.forEach(r=>[24,25,26].forEach(i=>{ if(r[i]) nganh[r[i]]=(nganh[r[i]]||0)+1; }));
+    const topN=Object.entries(nganh).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    const th={}; R.forEach(r=>String(r[27]||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>th[x]=(th[x]||0)+1));
+    const topTh=Object.entries(th).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const plan={}; R.forEach(r=>{ if(r[22]) plan[r[22]]=(plan[r[22]]||0)+1; });
+    const topType=TORDER.slice().sort((a,b)=>dom[b]-dom[a])[0];
+    const pc=v=>Math.round(v/n*100);
+    d.innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><b>${n}</b><span>học sinh đã làm bài</span></div>
+        <div class="kpi"><b>${topType}</b><span>nhóm Holland phổ biến nhất (${TYPES[topType].ten})</span></div>
+        <div class="kpi"><b>${topN[0]?topN[0][1]:0}</b><span>HS được gợi ý ngành phổ biến nhất: ${esc(topN[0]?topN[0][0]:'')}</span></div>
+        <div class="kpi"><b>${new Set(R.map(r=>r[2])).size}</b><span>lớp</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card keep"><h3>Nhóm Holland nổi trội (% HS)</h3>${TORDER.map(t=>barRow(`${t} · ${TYPES[t].ten} (${dom[t]})`,pc(dom[t]),`var(--${t})`)).join('')}</div>
+        <div class="card keep"><h3>Điểm sở thích trung bình</h3>${TORDER.map((t,i)=>barRow(`${t} · ${TYPES[t].ten}`,avg(6+i),`var(--${t})`)).join('')}</div>
+        <div class="card keep"><h3>Trí thông minh trung bình</h3>${MORDER.map((k,i)=>barRow(MI[k].ten,avg(12+i))).join('')}</div>
+        <div class="card keep"><h3>${R.every(r=>r[4]==='THCS')?'Môn lựa chọn lớp 10 được gợi ý':'Tổ hợp / môn được gợi ý'} (% HS)</h3>${topTh.map(([k,v])=>barRow(esc(k)+` (${v})`,pc(v),'var(--teal)')).join('')}</div>
+      </div>
+      <div class="card keep"><h3>Top 10 ngành được gợi ý (trong 3 ngành đầu của mỗi HS)</h3>${topN.map(([k,v])=>barRow(`<span title="${esc(k)}">${esc(k.length>26?k.slice(0,25)+'…':k)}</span> (${v})`,pc(v))).join('')}
+        <p class="muted" style="margin-top:8px">Dự định của HS: ${Object.entries(plan).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')}</p></div>
+      <div class="card"><h3>Danh sách học sinh</h3><div class="tblwrap"><table class="tbl">
+        <tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Holland</th><th>Ngành gợi ý (1 – 3)</th><th>Tổ hợp/Khối</th><th>Dự định</th></tr>
+        ${R.slice().sort((a,b)=>String(a[2]).localeCompare(String(b[2]))||String(a[1]).split(' ').pop().localeCompare(String(b[1]).split(' ').pop(),'vi')).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><b>${esc(r[5])}</b></td><td>${esc(r[24])}<br><span class="muted">${esc(r[25])}; ${esc(r[26])}</span></td><td>${esc(r[27])}</td><td>${esc(r[22])}</td></tr>`).join('')}
+      </table></div></div>`;
+  }
+  drawDash();
+}
+
+/* ======================= KHỞI ĐỘNG ======================= */
+$('#teacherLink').onclick=e=>{ e.preventDefault(); go(renderTeacherLogin); };
+$$('.tnav button').forEach(b=>b.onclick=()=>go({home:renderWelcome, lib:renderLibrary, cmp:()=>renderCompare()}[b.dataset.go]));
+updCmpN();
+setSchoolLabel();
+go(renderWelcome);
+flushPending();
+window.addEventListener('online', flushPending);
+</script>
+</body>
+</html>
