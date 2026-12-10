@@ -180,6 +180,21 @@ footer a{color:var(--p);font-weight:600}
 .dsec p:last-child{margin:0}
 .badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700}
 .badge.vh{background:#d1fae5;color:#047857} .badge.h{background:#dbeafe;color:#1d4ed8} .badge.n{background:#f1f5f9;color:var(--muted)}
+/* Hướng dẫn */
+.gsteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gstep{display:flex;gap:12px;align-items:flex-start;background:var(--p-xl);border-radius:14px;padding:14px}
+.gnum{flex:none;width:34px;height:34px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{padding:12px 14px;border-radius:12px;background:var(--p-xl);font-size:14.5px}
+.tip.ok{background:#ecfdf5}
+.tip.no{background:#fff1f2}
+.faq details{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;transition:.2s}
+.faq details[open]{border-color:#93c5fd;background:var(--p-xl)}
+.faq summary{cursor:pointer;padding:14px 44px 14px 16px;font-weight:600;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:8px;background:var(--p-l);color:var(--p);display:grid;place-items:center;font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq details > div{padding:0 16px 14px;color:#334155;font-size:14.5px}
 .cmp th{width:170px}
 .cmp td,.cmp th{font-size:14px}
 .cmp thead th{background:var(--grad);color:#fff;width:auto}
@@ -207,13 +222,13 @@ ol.guide li{margin:8px 0}
   .topbar h1{font-size:16px}
   .topbar .logo{width:34px;height:34px;border-radius:10px}
   /* Thanh điều hướng dưới đáy */
-  .tnav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,64,175,.08)}
+  .tnav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,64,175,.08)}
   .tnav button{flex-direction:column;gap:2px;background:none;border:0;color:var(--muted);border-radius:12px;padding:6px 4px;font-size:12px}
   .tnav button .ic{font-size:22px}
   .tnav button.on{color:var(--p);background:var(--p-xl)}
   body.quiz .tnav{display:none}
   body.quiz{padding-bottom:0}
-  .grid2,.two,.kpis,.lgrid,.dgrid{grid-template-columns:1fr}
+  .grid2,.two,.kpis,.lgrid,.dgrid,.gsteps,.tips{grid-template-columns:1fr}
   .filters{grid-template-columns:1fr 1fr;gap:8px}
   .filters input,.filters select:last-child{grid-column:1/-1}
   .filters select{font-size:14px;padding:10px}
@@ -267,6 +282,7 @@ ol.guide li{margin:8px 0}
     <button data-go="home"><span class="ic" aria-hidden="true">🏠</span><span>Trang đầu</span></button>
     <button data-go="lib"><span class="ic" aria-hidden="true">🔎</span><span>Tra cứu nghề</span></button>
     <button data-go="cmp"><span class="ic" aria-hidden="true">⚖️</span><span>So sánh <span id="cmpN"></span></span></button>
+    <button data-go="help"><span class="ic" aria-hidden="true">📘</span><span>Hướng dẫn</span></button>
   </nav>
 </header>
 <main id="app"></main>
@@ -654,7 +670,7 @@ const PAGES = buildPages();
 function go(fn){
   document.body.classList.remove('quiz');
   fn();
-  const v = {renderWelcome:'home', renderLibrary:'lib'}[fn.name] || (String(fn).includes('renderCompare')?'cmp':'');
+  const v = {renderWelcome:'home', renderLibrary:'lib', renderGuide:'help'}[fn.name] || (String(fn).includes('renderCompare')?'cmp':'');
   $$('.tnav button').forEach(b=>b.classList.toggle('on', b.dataset.go===v));
   window.scrollTo({top:0, behavior:'instant'});
 }
@@ -680,6 +696,10 @@ function renderWelcome(){
     <div class="step"><div class="ico" style="background:#ccfbf1">💎</div><b>Giá trị</b><span class="muted">Điều bạn coi trọng</span></div>
   </div>
   <div class="card" style="margin-top:18px">
+    <div class="feat"><div class="ico" style="background:#dbeafe">📘</div><div style="flex:1"><b>Lần đầu sử dụng?</b><p class="muted" style="margin:2px 0 0">Xem hướng dẫn 2 phút: các bước làm bài, mẹo để kết quả chính xác, cách đọc phiếu kết quả và dùng trên điện thoại.</p></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="bGuide">Xem hướng dẫn sử dụng →</button></div>
+  </div>
+  <div class="card">
     <div class="feat"><div class="ico">🎁</div><div><b>Bạn sẽ nhận được</b><p class="muted" style="margin:2px 0 0">Mã Holland, thế mạnh trí tuệ, 6 ngành phù hợp nhất, gợi ý môn lớp 10 hoặc tổ hợp xét tuyển, và kế hoạch hành động riêng cho bạn.</p></div></div>
   </div>
   <div class="card">
@@ -687,6 +707,7 @@ function renderWelcome(){
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="bLibW">Mở thư viện nghề nghiệp →</button></div>
   </div>`;
   $('#bLibW').onclick = ()=>go(renderLibrary);
+  $('#bGuide').onclick = ()=>go(renderGuide);
   $('#bNew').onclick = ()=>{ st=newState(); save(); go(renderInfo); };
   if(resume) $('#bResume').onclick = ()=> go(()=>renderPage(st.page));
   if(last) $('#bLast').onclick = ()=> go(()=>renderResult(last, true));
@@ -1060,6 +1081,114 @@ async function flushPending(){
   for(const it of q){ try{ await postPayload(it.p); removePending(it.id); const l=LS.get('hn_last',null); if(l && l.date+l.info.hoten===it.id){ l.sent=true; LS.set('hn_last',l);} }catch(e){ return; } }
 }
 
+/* ======================= HƯỚNG DẪN SỬ DỤNG ======================= */
+function renderGuide(){
+  const step=(n,ico,t,d)=>`<div class="gstep"><div class="gnum">${n}</div><div><b>${ico} ${t}</b><p class="muted" style="margin:2px 0 0">${d}</p></div></div>`;
+  const qa=(q,a)=>`<details><summary>${q}</summary><div>${a}</div></details>`;
+  app.innerHTML = `
+  <div class="card hero">
+    <span class="tag">📘 Hướng dẫn sử dụng</span>
+    <h2>Dùng công cụ thế nào cho hiệu quả?</h2>
+    <p>Chỉ 10 phút làm bài, nhưng muốn kết quả thật sự hữu ích, bạn hãy đọc qua vài lưu ý dưới đây nhé.</p>
+    <div class="row" style="margin-top:14px"><button class="btn" id="gStart">🚀 Bắt đầu làm bài</button></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">1</span>Các bước làm bài</h3>
+    <div class="gsteps">
+      ${step(1,'👋','Nhập thông tin','Họ tên, lớp, trường và chọn đúng cấp học (THCS hoặc THPT) – kết quả gợi ý sẽ khác nhau theo cấp.')}
+      ${step(2,'🎯','Phần 1 – Sở thích (24 câu)','Chọn mức độ bạn THÍCH làm việc đó, không phải mức bạn LÀM GIỎI.')}
+      ${step(3,'🧠','Phần 2 – Thế mạnh (16 câu)','Chọn mức độ câu đó giống con người bạn trong cuộc sống hằng ngày.')}
+      ${step(4,'📚','Phần 3 – Năng lực học tập','Tự đánh giá từng môn dựa vào điểm tổng kết gần nhất (Giỏi ≈ từ 8,0; Khá ≈ 6,5–7,9; Trung bình ≈ 5,0–6,4).')}
+      ${step(5,'💎','Phần 4 – Giá trị & dự định','Chọn tối đa 3 điều bạn coi trọng nhất khi đi làm và dự định sau khi tốt nghiệp.')}
+      ${step(6,'🎉','Xem kết quả','Nhận mã Holland, 6 ngành phù hợp, gợi ý môn học/tổ hợp và kế hoạch hành động. Kết quả tự gửi cho giáo viên (nếu thầy cô đã kết nối).')}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">2</span>Mẹo để kết quả chính xác</h3>
+    <div class="tips">
+      <div class="tip ok">✅ Trả lời <b>thật lòng</b>, theo cảm nhận của chính bạn – không có đáp án đúng/sai.</div>
+      <div class="tip ok">✅ Trả lời <b>theo cảm giác đầu tiên</b>, đừng suy nghĩ quá lâu ở một câu.</div>
+      <div class="tip ok">✅ Làm ở nơi <b>yên tĩnh</b>, làm một mạch trong khoảng 10 phút.</div>
+      <div class="tip ok">✅ Dùng <b>“Bình thường / Hơi giống”</b> khi thật sự phân vân.</div>
+      <div class="tip no">❌ Đừng chọn theo mong muốn của bố mẹ, bạn bè hay theo “nghề hot”.</div>
+      <div class="tip no">❌ Đừng chọn “Rất thích” cho mọi câu – kết quả sẽ không phân biệt được thế mạnh.</div>
+      <div class="tip no">❌ Đừng đánh giá môn học cao hơn thực tế – gợi ý môn cần cải thiện sẽ bị sai.</div>
+      <div class="tip no">❌ Đừng làm hộ hay làm cùng bạn – mỗi người có sở thích khác nhau.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">3</span>Đọc phiếu kết quả như thế nào?</h3>
+    <div class="dgrid">
+      <div class="dsec"><h4>🔤 Mã Holland (ví dụ: IRC)</h4><p>3 chữ cái là 3 nhóm sở thích mạnh nhất, xếp từ cao xuống thấp; chữ đầu tiên quan trọng nhất. Nghề phù hợp thường có mã trùng 2–3 chữ với bạn.</p></div>
+      <div class="dsec"><h4>📊 Mức phù hợp (%)</h4><p>Tổng hợp từ sở thích (40%), năng lực môn học (25%), thế mạnh trí tuệ (20%) và giá trị (15%). <b>Từ 75%: rất phù hợp · 60–74%: phù hợp · dưới 60%: khá phù hợp.</b></p></div>
+      <div class="dsec"><h4>⚠️ Môn cần cải thiện</h4><p>Là môn quan trọng của ngành nhưng bạn đang ở mức Trung bình/Yếu – “bài tập về nhà” nếu bạn muốn theo ngành đó.</p></div>
+      <div class="dsec"><h4>🗺️ Kế hoạch hành động</h4><p>Chia theo 3 mốc: tuần này – học kỳ này – năm học. Hãy chọn 2–3 việc và bắt tay làm ngay.</p></div>
+    </div>
+    <div class="alert info" style="margin-top:14px">💡 Kết quả là <b>gợi ý để tham khảo</b>, không phải quyết định cuối cùng. Một ngành ở vị trí thấp vẫn có thể phù hợp nếu bạn thật sự đam mê và chịu cố gắng.</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">4</span>Khám phá sâu hơn sau khi có kết quả</h3>
+    <div class="gsteps">
+      ${step('🔎','','Tra cứu nghề',`Mở <b>Thư viện nghề nghiệp</b> với ${CAREERS.length} ngành: lọc theo lĩnh vực, nhóm Holland, sắp xếp theo mức phù hợp hoặc nhu cầu nhân lực.`)}
+      ${step('📄','','Xem chi tiết ngành','Chạm vào tên ngành để xem công việc cụ thể, nơi làm việc, triển vọng, môn học, tổ hợp xét tuyển, trường đào tạo.')}
+      ${step('⚖️','','So sánh 2–3 ngành','Bấm “+ So sánh” ở các ngành bạn phân vân, rồi mở mục <b>So sánh</b> để xem bảng đối chiếu.')}
+      ${step('🖨️','','Lưu & chia sẻ','Bấm <b>In / Lưu PDF</b> để lưu phiếu kết quả, gửi bố mẹ, thầy cô cùng trao đổi.')}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">5</span>Dùng trên điện thoại</h3>
+    <div class="tips">
+      <div class="tip">📱 Thanh điều hướng nằm ở <b>cuối màn hình</b>: Trang đầu · Tra cứu · So sánh · Hướng dẫn.</div>
+      <div class="tip">👆 Khi làm bài, chọn đáp án là trang <b>tự cuộn tới câu tiếp theo</b>; nút Quay lại / Tiếp tục luôn ở cuối màn hình.</div>
+      <div class="tip">💾 Bài làm <b>được lưu tự động</b> – lỡ thoát ra, mở lại và chọn “Tiếp tục bài đang làm”.</div>
+      <div class="tip">🏠 Thêm vào màn hình chính: Chrome (Android) bấm <b>⋮ → Thêm vào màn hình chính</b>; Safari (iPhone) bấm <b>Chia sẻ → Thêm vào MH chính</b>.</div>
+      <div class="tip">🖨️ Lưu PDF trên điện thoại: bấm <b>In / Lưu PDF</b> → chọn máy in <b>“Lưu dưới dạng PDF”</b>.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="num">6</span>Dành cho giáo viên</h3>
+    <div class="gsteps">
+      ${step('⚙️','','Cài đặt một lần','Bấm “Dành cho giáo viên” ở cuối trang → làm theo tab <b>Hướng dẫn kết nối Google Sheets</b> → nhập tên trường, URL, đổi mã PIN.')}
+      ${step('📤','','Phát cho học sinh','Bấm <b>Tải file HTML phát cho học sinh</b>, rồi gửi file hoặc đưa lên web (GitHub Pages, Netlify) và chia sẻ link/mã QR.')}
+      ${step('📊','','Theo dõi cả lớp','Tab <b>Thống kê lớp</b>: biểu đồ nhóm Holland, thế mạnh, ngành được gợi ý nhiều nhất, danh sách HS, xuất Excel.')}
+    </div>
+    <h4 style="color:var(--p);margin:16px 0 8px">Gợi ý tổ chức tiết hướng nghiệp (45 phút)</h4>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Thời gian</th><th>Hoạt động</th></tr>
+      <tr><td><b>5 phút</b></td><td>Giới thiệu mục đích, cho HS đọc phần “Mẹo để kết quả chính xác”.</td></tr>
+      <tr><td><b>10–12 phút</b></td><td>HS làm bài trên điện thoại/máy tính.</td></tr>
+      <tr><td><b>10 phút</b></td><td>HS đọc phiếu kết quả, tra cứu 1–2 ngành, chia sẻ theo cặp: “Mình bất ngờ/đồng ý với điều gì?”.</td></tr>
+      <tr><td><b>10 phút</b></td><td>GV chiếu Thống kê lớp, thảo luận nhóm theo mã Holland chính.</td></tr>
+      <tr><td><b>8 phút</b></td><td>Mỗi HS chọn 3 việc từ “Kế hoạch hành động”; về nhà chia sẻ phiếu kết quả với gia đình.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card faq">
+    <h3><span class="num">7</span>Câu hỏi thường gặp</h3>
+    ${qa('Kết quả có chính xác tuyệt đối không?','Không. Công cụ dựa trên câu trả lời tự đánh giá nên chỉ mang tính tham khảo. Hãy kết hợp với ý kiến thầy cô, gia đình và trải nghiệm thực tế.')}
+    ${qa('Làm lại bài có được không? Kết quả có thay đổi không?','Được. Bấm “Làm lại bài” ở cuối phiếu kết quả. Nên làm lại sau mỗi học kỳ – sở thích và năng lực thay đổi theo thời gian là chuyện bình thường.')}
+    ${qa('Ngành tôi thích không nằm trong 6 ngành gợi ý thì sao?','Hãy gõ tên ngành ở ô “Ngành bạn quan tâm” (Phần 4) để xem mức phù hợp và thứ hạng, hoặc tra trong Thư viện nghề. Nếu thật sự đam mê, bạn vẫn có thể theo đuổi – chú ý cải thiện các môn và kỹ năng còn thiếu.')}
+    ${qa('Các nhóm Holland của tôi điểm gần bằng nhau?','Điều đó cho thấy bạn có sở thích đa dạng. Hãy xem các ngành có mã kết hợp những nhóm đó và thử trải nghiệm nhiều hoạt động khác nhau.')}
+    ${qa('Kết quả của tôi có bị người khác xem không?','Kết quả lưu trên máy của bạn và (nếu trường đã kết nối) gửi riêng về bảng tính của giáo viên. Bạn bè không xem được.')}
+    ${qa('Thông tin tổ hợp, trường đào tạo có cập nhật không?','Đây là thông tin tham khảo. Tổ hợp, chỉ tiêu, tên trường có thể thay đổi theo năm – luôn kiểm tra đề án tuyển sinh mới nhất trên trang của trường.')}
+    ${qa('Mất mạng khi đang làm bài thì sao?','Công cụ vẫn chạy bình thường. Kết quả chưa gửi được sẽ tự gửi lại khi bạn mở công cụ lúc có mạng.')}
+  </div>
+
+  <div class="row noprint" style="justify-content:center">
+    <button class="btn big" id="gStart2">🚀 Bắt đầu làm bài</button>
+    <button class="btn ghost" id="gLib">🔎 Mở thư viện nghề</button>
+  </div>`;
+  const start=()=>{ if(st && st.page>=0 && st.page<PAGES.length) go(()=>renderPage(st.page)); else { st=newState(); save(); go(renderInfo); } };
+  $('#gStart').onclick=start; $('#gStart2').onclick=start;
+  $('#gLib').onclick=()=>go(renderLibrary);
+}
+
 /* ======================= TRA CỨU – CHI TIẾT – SO SÁNH ======================= */
 const cmpList = ()=>LS.get('hn_cmp',[]).filter(n=>CAREERS.some(c=>c.n===n));
 function updCmpN(){ const n=cmpList().length; $('#cmpN').textContent = n?`(${n})`:''; }
@@ -1401,7 +1530,7 @@ function tStats(){
 
 /* ======================= KHỞI ĐỘNG ======================= */
 $('#teacherLink').onclick=e=>{ e.preventDefault(); go(renderTeacherLogin); };
-$$('.tnav button').forEach(b=>b.onclick=()=>go({home:renderWelcome, lib:renderLibrary, cmp:()=>renderCompare()}[b.dataset.go]));
+$$('.tnav button').forEach(b=>b.onclick=()=>go({home:renderWelcome, lib:renderLibrary, cmp:()=>renderCompare(), help:renderGuide}[b.dataset.go]));
 updCmpN();
 setSchoolLabel();
 go(renderWelcome);
