@@ -194,6 +194,24 @@ footer a{color:var(--p);font-weight:600}
 .ailv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .aibox{border-radius:14px;padding:14px;margin-top:14px;border:1px solid var(--line);background:linear-gradient(135deg,#eef2ff,#ecfdf5)}
 .aibox h4{margin:0 0 6px;color:var(--navy)}
+/* Kiểm tra mức sẵn sàng */
+.rhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{--v:0;--c:var(--ok);flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e2e8f0 0)}
+.ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center;text-align:center}
+.ring b{font-size:30px;line-height:1;color:var(--ink)} .ring span{font-size:12px;color:var(--muted)}
+.bar.rbar{grid-template-columns:minmax(0,300px) 1fr 44px}
+.rh4{color:var(--p);margin:16px 0 8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff;font-size:15px}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--teal)}
+.chk:has(input:checked){border-color:#6ee7b7;background:#ecfdf5}
+.chk.hard{border-style:dashed;border-color:#fdba74}
+.chk.hard:has(input:checked){border-style:solid;border-color:#6ee7b7}
+.gaps{display:grid;gap:10px}
+.gap{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--p-xl)}
+.gap.hard{background:#fff7ed;border:1px solid #fed7aa}
+.gap .gi{font-size:20px;flex:none}
+.gap .muted{margin-top:4px;font-size:14px}
+.rcta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#dbeafe,#dcfce7)}
 /* Hướng dẫn */
 .gsteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gstep{display:flex;gap:12px;align-items:flex-start;background:var(--p-xl);border-radius:14px;padding:14px}
@@ -264,6 +282,8 @@ ol.guide li{margin:8px 0}
   .career{padding:14px 14px 14px 58px}
   .career .rank{left:12px;top:14px;width:34px;height:34px}
   .bar{grid-template-columns:100px 1fr 40px}
+  .bar.rbar{grid-template-columns:1fr 40px} .bar.rbar>span:first-child{grid-column:1/-1;margin-bottom:-6px}
+  .ring{width:112px;height:112px} .ring>div{width:88px;height:88px} .ring b{font-size:26px}
   .row > .btn{flex:1 1 auto}
   .kpis{grid-template-columns:1fr 1fr}
   .cmp th{width:120px;min-width:120px}
@@ -731,11 +751,16 @@ function renderWelcome(){
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="bLibW">Mở thư viện nghề nghiệp →</button></div>
   </div>
   <div class="card">
+    <div class="feat"><div class="ico" style="background:#dcfce7">🎯</div><div style="flex:1"><b>Em đã có ngành mơ ước?</b><p class="muted" style="margin:2px 0 0">Kiểm tra mức sẵn sàng: em đáp ứng yêu cầu của ngành đến đâu (môn học, kỹ năng, điều kiện sức khỏe, năng khiếu…) và cần chuẩn bị gì.</p></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="bReadyW">Kiểm tra ngành em thích →</button></div>
+  </div>
+  <div class="card">
     <div class="feat"><div class="ico" style="background:#e0e7ff">🤖</div><div style="flex:1"><b>Nghề nghiệp trong thời đại AI</b><p class="muted" style="margin:2px 0 0">Nghề nào tăng, nghề nào giảm đến năm 2032 theo báo cáo của Diễn đàn Kinh tế Thế giới (WEF)? Mỗi ngành đều có nhãn tác động của AI và 7 kỹ năng tương lai bạn cần rèn luyện.</p></div></div>
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="bAiW">Xem xu hướng nghề nghiệp →</button></div>
   </div>`;
   $('#bLibW').onclick = ()=>go(renderLibrary);
   $('#bAiW').onclick = ()=>go(renderTrends);
+  $('#bReadyW').onclick = ()=>go(()=>renderReady(null, renderWelcome));
   $('#bGuide').onclick = ()=>go(renderGuide);
   $('#bNew').onclick = ()=>{ st=newState(); save(); go(renderInfo); };
   if(resume) $('#bResume').onclick = ()=> go(()=>renderPage(st.page));
@@ -1027,6 +1052,8 @@ function renderResult(r, isReview){
     ${r.qt?`<div class="alert ${r.qt.found?'info':'warn'}">${r.qt.found
       ? `Ngành bạn quan tâm (“${esc(r.qt.raw)}”) gần nhất với <b>${esc(r.qt.n)}</b>: mức phù hợp <b>${r.qt.score}%</b>, xếp hạng ${r.qt.rank}/${r.qt.total} ngành. ${r.qt.rank<=6?'Rất đáng để theo đuổi!':'Bạn vẫn có thể theo đuổi nếu thật sự đam mê – hãy chú ý cải thiện các môn và kỹ năng liên quan.'}`
       : `Ngành “${esc(r.qt.raw)}” chưa có trong dữ liệu của công cụ. Hãy so sánh đặc điểm ngành đó với nhóm sở thích ${r.code} của bạn và hỏi thêm thầy cô.`}</div>`:''}
+    <div class="rcta noprint"><div style="flex:1;min-width:200px"><b>🎯 Em đã có ngành mơ ước?</b><div class="muted">Kiểm tra xem em đáp ứng yêu cầu của ngành đó đến đâu: môn học, kỹ năng, điều kiện đặc thù – và cần làm gì tiếp theo.</div></div>
+      <button class="btn" id="bReady">${r.qt&&r.qt.found?'Kiểm tra ngành '+esc(r.qt.n):'Kiểm tra ngành em thích'}</button></div>
   </div>
 
   ${r.electives?`
@@ -1083,6 +1110,7 @@ function renderResult(r, isReview){
   $$('.career .name.link').forEach(e=>e.onclick=()=>go(()=>renderDetail(+e.dataset.i, back)));
   $('#bCmpTop').onclick = ()=>{ LS.set('hn_cmp', r.top.slice(0,3).map(t=>CAREERS[t.idx].n)); updCmpN(); go(()=>renderCompare(back)); };
   $('#bLib').onclick = ()=>go(renderLibrary);
+  $('#bReady').onclick = ()=>{ const k=r.qt&&r.qt.found?CAREERS.findIndex(c=>c.n===r.qt.n):null; go(()=>renderReady(k<0?null:k, back)); };
   setupSend(r, isReview);
 }
 
@@ -1181,6 +1209,7 @@ function renderGuide(){
     <h3><span class="num">4</span>Khám phá sâu hơn sau khi có kết quả</h3>
     <div class="gsteps">
       ${step('🔎','','Tra cứu nghề',`Mở <b>Thư viện nghề nghiệp</b> với ${CAREERS.length} ngành: lọc theo lĩnh vực, nhóm Holland, sắp xếp theo mức phù hợp, nhu cầu nhân lực hoặc mức bền vững trước AI.`)}
+      ${step('🎯','','Kiểm tra ngành em thích','Bấm <b>Kiểm tra mức sẵn sàng</b> (ở phiếu kết quả hoặc trang chi tiết ngành): công cụ đối chiếu em với yêu cầu của ngành, em tự tích kỹ năng và điều kiện đặc thù, rồi nhận danh sách việc cần làm.')}
       ${step('🤖','','Xem xu hướng thời AI','Mở mục <b>Xu hướng</b> để biết nghề tăng – giảm đến 2032 theo WEF và 7 kỹ năng tương lai cần rèn luyện.')}
       ${step('📄','','Xem chi tiết ngành','Chạm vào tên ngành để xem công việc cụ thể, nơi làm việc, triển vọng, môn học, tổ hợp xét tuyển, trường đào tạo.')}
       ${step('⚖️','','So sánh 2–3 ngành','Bấm “+ So sánh” ở các ngành bạn phân vân, rồi mở mục <b>So sánh</b> để xem bảng đối chiếu.')}
@@ -1221,7 +1250,7 @@ function renderGuide(){
     <h3><span class="num">7</span>Câu hỏi thường gặp</h3>
     ${qa('Kết quả có chính xác tuyệt đối không?','Không. Công cụ dựa trên câu trả lời tự đánh giá nên chỉ mang tính tham khảo. Hãy kết hợp với ý kiến thầy cô, gia đình và trải nghiệm thực tế.')}
     ${qa('Làm lại bài có được không? Kết quả có thay đổi không?','Được. Bấm “Làm lại bài” ở cuối phiếu kết quả. Nên làm lại sau mỗi học kỳ – sở thích và năng lực thay đổi theo thời gian là chuyện bình thường.')}
-    ${qa('Ngành tôi thích không nằm trong 6 ngành gợi ý thì sao?','Hãy gõ tên ngành ở ô “Ngành bạn quan tâm” (Phần 4) để xem mức phù hợp và thứ hạng, hoặc tra trong Thư viện nghề. Nếu thật sự đam mê, bạn vẫn có thể theo đuổi – chú ý cải thiện các môn và kỹ năng còn thiếu.')}
+    ${qa('Ngành tôi thích không nằm trong 6 ngành gợi ý thì sao?','Hãy dùng chức năng <b>🎯 Kiểm tra mức sẵn sàng</b>: chọn ngành em thích để biết em đã đáp ứng tiêu chí nào, còn thiếu gì (môn học, kỹ năng, điều kiện sức khỏe/năng khiếu) và cần làm gì. Em cũng có thể gõ tên ngành ở ô “Ngành bạn quan tâm” (Phần 4) hoặc tra trong Thư viện nghề. Nếu thật sự đam mê, bạn vẫn có thể theo đuổi – chú ý cải thiện các môn và kỹ năng còn thiếu.')}
     ${qa('Các nhóm Holland của tôi điểm gần bằng nhau?','Điều đó cho thấy bạn có sở thích đa dạng. Hãy xem các ngành có mã kết hợp những nhóm đó và thử trải nghiệm nhiều hoạt động khác nhau.')}
     ${qa('AI có “cướp” mất việc của ngành tôi chọn không?','AI thay thế <b>một số công việc</b> chứ hiếm khi thay thế cả một nghề. Theo WEF, AI vừa xóa bỏ vừa tạo ra việc làm mới với số lượng gần ngang nhau. Hãy xem nhãn tác động AI của ngành trong Thư viện nghề, mục “Xu hướng”, và chuẩn bị kỹ năng tương lai – người biết dùng AI sẽ có lợi thế hơn người không biết.')}
     ${qa('Kết quả của tôi có bị người khác xem không?','Kết quả lưu trên máy của bạn và (nếu trường đã kết nối) gửi riêng về bảng tính của giáo viên. Bạn bè không xem được.')}
@@ -1440,6 +1469,185 @@ function renderTrends(){
   $('#tLib').onclick=()=>{ libF.sort='ai'; libF.userSort=true; go(renderLibrary); };
 }
 
+/* ======================= KIỂM TRA MỨC SẴN SÀNG CHO NGÀNH EM THÍCH ======================= */
+// Ngành cạnh tranh cao: môn quan trọng cần mức Giỏi
+const COMP = ['Y khoa (Bác sĩ)','Răng – Hàm – Mặt','Dược học','Công nghệ thông tin – Kỹ thuật phần mềm','Khoa học dữ liệu – Trí tuệ nhân tạo','An toàn thông tin','Vi mạch – Bán dẫn','Quan hệ quốc tế – Kinh tế đối ngoại','Công an – Quân đội','Hàng không','Luật'];
+// Yêu cầu đặc thù (dấu ! = điều kiện bắt buộc khi tuyển sinh/tuyển dụng)
+const VE = ['!Nhiều trường thi năng khiếu Vẽ (khối H00/V00) – cần luyện vẽ từ sớm','Có sản phẩm vẽ/thiết kế cá nhân (portfolio)'];
+const LAP = ['Đã thử tự học lập trình (Scratch, Python…) và thấy thích','Đọc hiểu được tài liệu tiếng Anh đơn giản'];
+const REQ = {
+ 'Y khoa (Bác sĩ)':['Sẵn sàng học dài: 6 năm đại học + thời gian thực hành, học chuyên khoa','!Toán, Hóa, Sinh đạt mức Giỏi – điểm chuẩn ngành Y thuộc nhóm cao nhất','Không sợ máu, chịu được môi trường bệnh viện, trực đêm'],
+ 'Răng – Hàm – Mặt':['Sẵn sàng học 6 năm, điểm chuẩn rất cao','Đôi tay khéo léo, thị lực tốt, tỉ mỉ'],
+ 'Dược học':['Sẵn sàng học 5 năm','Cẩn thận, chính xác tuyệt đối (liều lượng thuốc)'],
+ 'Điều dưỡng':['Sức khỏe tốt, chịu được trực ca, trực đêm','Kiên nhẫn, không ngại chăm sóc người bệnh'],
+ 'Kỹ thuật phục hồi chức năng (Vật lý trị liệu)':['Sức khỏe, thể lực tốt','Kiên nhẫn đồng hành cùng người bệnh lâu dài'],
+ 'Kỹ thuật xét nghiệm y học':['Cẩn thận, tỉ mỉ, không sợ máu và mẫu bệnh phẩm'],
+ 'Thú y':['Yêu và không sợ động vật, kể cả gia súc lớn'],
+ 'Kiến trúc':['!Thi năng khiếu Vẽ mỹ thuật (khối V00/V01)','Đã/đang luyện vẽ tĩnh vật, phối cảnh'],
+ 'Thiết kế đồ họa':VE, 'Thiết kế thời trang':VE, 'Thiết kế nội thất':VE,
+ 'Thiết kế game – Đa phương tiện':['Có sản phẩm cá nhân: tranh vẽ, video, game nhỏ…'],
+ 'Âm nhạc – Nghệ thuật biểu diễn':['!Thi năng khiếu âm nhạc / sân khấu (khối N00, S00)','Đã học nhạc cụ, thanh nhạc hoặc biểu diễn từ sớm'],
+ 'Điện ảnh – Nhiếp ảnh':['!Một số trường thi năng khiếu sân khấu – điện ảnh (S00)','Có sản phẩm ảnh/video cá nhân'],
+ 'Giáo dục thể chất – Huấn luyện thể thao':['!Thi năng khiếu Thể dục thể thao (khối T00)','Thể lực tốt, chơi giỏi ít nhất 1 môn thể thao'],
+ 'Giáo dục Mầm non':['!Thi năng khiếu Đọc diễn cảm, Hát (khối M00)','Yêu trẻ, kiên nhẫn, giọng nói rõ ràng'],
+ 'Sư phạm (Giáo viên)':['!Học lực lớp 12 xếp loại Giỏi (Tốt) trở lên – ngưỡng xét tuyển ngành sư phạm','Giọng nói rõ ràng, tự tin nói trước đông người'],
+ 'Công an – Quân đội':['!Đạt tiêu chuẩn sức khỏe, chiều cao, cân nặng, thị lực theo quy định tuyển sinh','!Lý lịch rõ ràng, đạo đức tốt','!Đăng ký sơ tuyển tại công an / ban chỉ huy quân sự địa phương','Học lực, rèn luyện Khá trở lên các năm THPT'],
+ 'Hàng không':['!Nếu học phi công: sức khỏe, thị lực đạt chuẩn y tế hàng không','Tiếng Anh tốt'],
+ 'Tiếp viên – Dịch vụ hàng không':['!Chiều cao, ngoại hình đạt tiêu chuẩn của hãng bay','!Tiếng Anh giao tiếp tốt (thường yêu cầu chứng chỉ TOEIC)','Biết bơi'],
+ 'Hàng hải – Điều khiển tàu biển':['!Sức khỏe, thị lực, không mù màu theo tiêu chuẩn thuyền viên','Biết bơi, chịu được thời gian dài xa nhà trên biển'],
+ 'Điện công nghiệp – Điện lạnh':['Không mù màu (phân biệt màu dây điện)','Không sợ độ cao khi lắp đặt'],
+ 'Kỹ thuật xây dựng':['Chịu được làm việc ngoài công trường, nắng mưa'],
+ 'Gia công cơ khí – Hàn – CNC':['Sức khỏe tốt, khéo tay, tuân thủ an toàn lao động'],
+ 'Luật':['Thích đọc, viết lập luận chặt chẽ, tranh luận có lý lẽ'],
+ 'Ngôn ngữ Anh – Biên phiên dịch':['Tiếng Anh từ mức Khá trở lên, đang luyện chứng chỉ (IELTS…)'],
+ 'Quan hệ quốc tế – Kinh tế đối ngoại':['Tiếng Anh tốt, thường xuyên theo dõi thời sự quốc tế'],
+ 'Du lịch – Khách sạn – Nhà hàng':['Giao tiếp tốt, chịu được làm việc ngày lễ, cuối tuần'],
+ 'Chăm sóc sắc đẹp – Spa':['Khéo tay, có gu thẩm mỹ'],
+ 'Kỹ thuật chế biến món ăn – Ẩm thực':['Chịu được nóng, đứng lâu, làm theo ca'],
+ 'Công nghệ thông tin – Kỹ thuật phần mềm':LAP, 'Khoa học dữ liệu – Trí tuệ nhân tạo':LAP, 'An toàn thông tin':LAP,
+ 'Tâm lý học':['Biết lắng nghe, giữ bí mật cho người khác'],
+ 'Báo chí – Truyền thông':['Viết tốt, có bài viết hoặc sản phẩm truyền thông cá nhân'],
+ 'Sáng tạo nội dung số – Truyền thông đa phương tiện':['Đã thử làm video/bài đăng và duy trì đều đặn']
+};
+const REQ_ALL = 'Đã tìm hiểu thực tế về nghề (xem video “một ngày làm nghề”, trò chuyện với người đang làm nghề)';
+const EXP = {R:'làm mô hình, sửa chữa đồ dùng, tham gia CLB STEM/robot',I:'làm thí nghiệm, tham gia dự án nghiên cứu khoa học',A:'vẽ, viết, chụp ảnh, làm video, tham gia CLB nghệ thuật',S:'tình nguyện, dạy kèm bạn, tham gia CLB thiện nguyện',E:'làm cán bộ lớp, tổ chức sự kiện, thử bán hàng nhỏ',C:'quản lý quỹ lớp, làm bảng tính, sắp xếp hồ sơ, sổ sách'};
+const reqOf = c=>[...(REQ[c.n]||[]), REQ_ALL].map(t=>({hard:t[0]==='!', t:t.replace(/^!/,'')}));
+
+function readiness(c, r, chk){
+  chk = chk || {s:[], q:[]};
+  const need = COMP.includes(c.n)?3:2;
+  const w=[1,.6,.35]; let rf=0, ws=0;
+  c.c.split('').forEach((l,i)=>{rf+=w[i]*r.rp[l]/100; ws+=w[i];}); rf/=ws;
+  const mf = c.mi.reduce((a,k)=>a+r.mp[k]/100,0)/c.mi.length;
+  const subs = c.mon.map(k=>({k, lv:r.sub[k], ok:r.sub[k]>=need}));
+  const sf = subs.reduce((a,x)=>a+(x.lv>=need?1:x.lv===need-1?.5:0),0)/subs.length;
+  const hit = c.v.filter(v=>r.vals.includes(v)); const vf = hit.length?1:.3;
+  const reqs = reqOf(c);
+  const kf = c.s.length? chk.s.length/c.s.length : 1;
+  const qf = chk.q.length/reqs.length;
+  const parts = [
+    {k:'hol', ico:'🎯', t:'Sở thích nghề nghiệp', w:.25, v:rf},
+    {k:'mi',  ico:'🧠', t:'Thế mạnh trí tuệ', w:.10, v:mf},
+    {k:'mon', ico:'📚', t:`Môn học quan trọng (cần mức ${LEVEL[need]})`, w:.30, v:sf},
+    {k:'val', ico:'💎', t:'Giá trị nghề nghiệp', w:.10, v:vf},
+    {k:'sk',  ico:'🛠️', t:'Kỹ năng – phẩm chất (em tự đánh giá)', w:.15, v:kf},
+    {k:'rq',  ico:'📋', t:'Điều kiện đặc thù của ngành (em tự đánh giá)', w:.10, v:qf}
+  ];
+  const score = Math.round(parts.reduce((a,p)=>a+p.w*p.v,0)*100);
+  const auto = Math.round((.25*rf+.10*mf+.30*sf+.10*vf)/.75*100);
+  // Khối tốt nhất (THPT)
+  let khoi=null;
+  if(c.k.length){ khoi = c.k.map(k=>({k, avg:KHOI[k].m.reduce((a,m)=>a+r.sub[m],0)/KHOI[k].m.length, nk:KHOI[k].nk})).sort((a,b)=>b.avg-a.avg)[0]; }
+  const hardMiss = reqs.filter((q,i)=>q.hard && !chk.q.includes(i));
+  // Điểm mạnh & việc cần làm
+  const good=[], gaps=[];
+  if(rf>=.6) good.push(`Sở thích hợp với ngành (nhóm ${c.c.split('').map(l=>TYPES[l].ten).join(' – ')}).`);
+  else { const low=c.c.split('').filter(l=>r.rp[l]<60).slice(0,2);
+    gaps.push({ico:'🎯', t:`Sở thích của em chưa thật nghiêng về nhóm <b>${low.map(l=>TYPES[l].ten).join(', ')||TYPES[c.c[0]].ten}</b> của ngành này.`, a:`Trước khi quyết định, hãy trải nghiệm thử: ${(low.length?low:[c.c[0]]).map(l=>EXP[l]).join('; ')}. Nếu thấy hứng thú thật sự, đó là dấu hiệu tốt.`}); }
+  const strongMi=c.mi.filter(k=>r.mp[k]>=60), weakMi=c.mi.filter(k=>r.mp[k]<50);
+  if(strongMi.length) good.push(`Có thế mạnh ${strongMi.map(k=>MI[k].ten).join(', ')}.`);
+  if(weakMi.length) gaps.push({ico:'🧠', t:`Thế mạnh <b>${weakMi.map(k=>MI[k].ten).join(', ')}</b> còn chưa nổi bật.`, a:'Thế mạnh trí tuệ có thể rèn luyện: chọn hoạt động, CLB, dự án liên quan và luyện tập đều đặn mỗi tuần.'});
+  subs.filter(x=>x.ok).length && good.push(`Đã đạt yêu cầu môn ${subs.filter(x=>x.ok).map(x=>shortSub(x.k)).join(', ')}.`);
+  subs.filter(x=>!x.ok).forEach(x=>gaps.push({ico:'📚', t:`Môn <b>${shortSub(x.k)}</b>: em đang ở mức “${LEVEL[x.lv]}”, ngành cần mức “${LEVEL[need]}”.`, a:`Đặt mục tiêu nâng ${shortSub(x.k)} lên ${LEVEL[need]} trong ${need-x.lv>1?'1 năm học':'học kỳ này'}: học lại kiến thức nền, làm thêm bài tập mỗi tuần, hỏi thầy cô/bạn học giỏi, nhờ AI giải thích bài khó (nhưng tự làm bài).`}));
+  if(hit.length) good.push(`Ngành đáp ứng điều em coi trọng: ${hit.map(v=>VALS[v].toLowerCase()).join(', ')}.`);
+  else gaps.push({ico:'💎', t:`Ngành này mạnh về <b>${c.v.map(v=>VALS[v].toLowerCase()).join(', ')}</b> – khác với điều em coi trọng (${r.vals.map(v=>VALS[v].toLowerCase()).join(', ')||'chưa chọn'}).`, a:'Hãy hỏi người đang làm nghề xem công việc có mang lại điều em mong muốn không, tránh chọn ngành rồi thấy không hợp.'});
+  if(khoi && r.info.cap==='THPT'){ if(khoi.avg>=need-.01) good.push(`Tổ hợp ${khoiText(khoi.k)} là tổ hợp mạnh nhất của em cho ngành này.`);
+    else gaps.push({ico:'📝', t:`Tổ hợp xét tuyển mạnh nhất của em là <b>${khoiText(khoi.k)}</b> nhưng điểm trung bình các môn chưa đạt mức ${LEVEL[need]}.`, a:'Tập trung ôn 3 môn của tổ hợp này; tìm hiểu thêm phương thức xét học bạ, đánh giá năng lực của các trường.'}); }
+  const skMiss=c.s.filter((s,i)=>!chk.s.includes(i));
+  if(chk.s.length) good.push(`Đã có kỹ năng: ${c.s.filter((s,i)=>chk.s.includes(i)).join(', ')}.`);
+  if(skMiss.length) gaps.push({ico:'🛠️', t:`Kỹ năng cần rèn: <b>${skMiss.join(', ')}</b>.`, a:'Chọn 1 kỹ năng để rèn trước qua CLB, dự án, khóa học ngắn hoặc video hướng dẫn; tự đánh giá lại sau 1–2 tháng.'});
+  reqs.forEach((q,i)=>{ if(!chk.q.includes(i)) gaps.push({ico:q.hard?'⚠️':'📋', hard:q.hard, t:`${q.hard?'<b>Điều kiện bắt buộc:</b> ':''}${esc(q.t)}.`, a:q.hard?'Tìm hiểu kỹ quy định trong đề án tuyển sinh của trường, hỏi thầy cô và chuẩn bị/kiểm tra sớm (ít nhất 1–2 năm trước khi xét tuyển).':'Hãy chuẩn bị dần điều này trong thời gian tới.'}); });
+  const verdict = hardMiss.length && score>=55 ? {cls:'warn', ic:'🟡', t:'Gần đáp ứng – còn điều kiện bắt buộc cần xác minh'}
+    : score>=75 ? {cls:'ok', ic:'🟢', t:'Em đã đáp ứng tốt yêu cầu của ngành'}
+    : score>=55 ? {cls:'warn', ic:'🟡', t:'Em gần đáp ứng – cần bổ sung thêm'}
+    : {cls:'err', ic:'🔴', t:'Em cần nỗ lực nhiều hơn để theo ngành này'};
+  return {score, auto, parts, subs, need, khoi, reqs, good, gaps, verdict, hardMiss};
+}
+
+function renderReady(i, back){
+  back = back || renderLibrary;
+  const r = myResult();
+  const opts = CAREERS.map((c,j)=>({c,j})).sort((a,b)=>a.c.n.localeCompare(b.c.n,'vi'));
+  const picker = `<select id="rPick" aria-label="Chọn ngành"><option value="">— Chọn ngành em thích —</option>${GROUPS.map(g=>`<optgroup label="${esc(g)}">${opts.filter(o=>o.c.g===g).map(o=>`<option value="${o.j}" ${o.j===i?'selected':''}>${esc(o.c.n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  const head = `<div class="card hero"><span class="tag">🎯 Kiểm tra mức sẵn sàng</span>
+    <h2>Em có đáp ứng được ngành mình thích?</h2>
+    <p>Chọn ngành em mơ ước. Công cụ đối chiếu kết quả bài làm của em với yêu cầu của ngành: sở thích, thế mạnh, môn học, giá trị, kỹ năng và điều kiện đặc thù – rồi chỉ ra em cần chuẩn bị gì.</p></div>`;
+  if(!r){
+    app.innerHTML = head+`<div class="card"><div class="alert info">Em cần làm bài khảo sát (khoảng 10 phút) trước để công cụ biết sở thích, thế mạnh và năng lực học tập của em.</div>
+      <div class="row"><button class="btn" id="rStart">🚀 Làm bài khảo sát</button><button class="btn ghost" id="rBack">← Quay lại</button></div></div>`;
+    $('#rStart').onclick=()=>{ st=newState(); save(); go(renderInfo); };
+    $('#rBack').onclick=()=>go(back);
+    return;
+  }
+  const c = i!=null && i>=0 ? CAREERS[i] : null;
+  app.innerHTML = head+`<div class="card noprint"><label for="rPick"><b>Ngành em thích:</b></label>${picker}
+    ${c?'':'<p class="muted" style="margin-top:8px">Gợi ý: có thể chọn ngành em ghi ở mục “Ngành bạn quan tâm”, hoặc một ngành trong danh sách gợi ý.</p>'}</div>
+    <div id="rBody"></div>`;
+  $('#rPick').onchange=e=>{ const v=e.target.value; go(()=>renderReady(v===''?null:+v, back)); };
+  if(!c) return;
+  const ALL = LS.get('hn_ready',{});
+  const chk = ALL[c.n] || {s:[], q:[]};
+  const draw = ()=>{
+    const R = readiness(c, r, chk), a=aiOf(c);
+    const col = R.score>=75?'var(--ok)':R.score>=55?'var(--warn)':'#e11d48';
+    const alt = CAREERS.map((x,j)=>({x,j,s:readiness(x,r).auto})).filter(o=>o.x.n!==c.n && (o.x.g===c.g || o.x.c[0]===c.c[0]) && o.s>=R.auto+5).sort((p,q)=>q.s-p.s).slice(0,3);
+    $('#rBody').innerHTML = `
+    <div class="card keep">
+      <div class="rhead">
+        <div class="ring" style="--v:${R.score};--c:${col}"><div><b>${R.score}%</b><span>sẵn sàng</span></div></div>
+        <div style="flex:1;min-width:200px"><div class="muted">${esc(r.info.hoten)} · Lớp ${esc(r.info.lop)}</div>
+          <h2 style="margin:2px 0">${GICON[c.g]||''} ${esc(c.n)}</h2>
+          <div class="badges">${tvBadge(c.tv)}${aiBadge(c)}${COMP.includes(c.n)?'<span class="badge ai3">🔥 Cạnh tranh cao</span>':''}</div>
+          <div class="alert ${R.verdict.cls}" style="margin:10px 0 0">${R.verdict.ic} <b>${R.verdict.t}</b></div></div>
+      </div>
+      <h3 style="margin-top:18px">Mức đáp ứng từng tiêu chí</h3>
+      ${R.parts.map(p=>{const v=Math.round(p.v*100); return `<div class="bar rbar"><span>${p.ico} ${p.t}</span><div class="tr"><div style="width:${v}%;background:${v>=75?'var(--ok)':v>=50?'var(--warn)':'#f43f5e'}"></div></div><span class="v">${v}%</span></div>`;}).join('')}
+      <div class="dgrid" style="margin-top:12px">
+        <div class="dsec"><h4>📚 Môn học quan trọng</h4><table class="tbl"><tr><th>Môn</th><th>Em đang</th><th>Ngành cần</th></tr>
+          ${R.subs.map(x=>`<tr><td>${shortSub(x.k)}</td><td>${LEVEL[x.lv]}</td><td>${x.ok?'✅':'❌'} ${LEVEL[R.need]}</td></tr>`).join('')}</table>
+          ${R.khoi&&r.info.cap==='THPT'?`<p class="muted" style="margin:8px 0 0">Tổ hợp phù hợp nhất với em: <b>${khoiText(R.khoi.k)}</b>${R.khoi.nk?' – cần dự thi năng khiếu':''}.</p>`:''}
+          ${r.info.cap==='THCS'&&electFor(c).length?`<p class="muted" style="margin:8px 0 0">Lên lớp 10 nên chọn môn: <b>${electFor(c).join(', ')}</b>.</p>`:''}</div>
+        <div class="dsec"><h4>✅ Điểm mạnh của em</h4>${R.good.length?`<ul>${R.good.map(g=>`<li>${g}</li>`).join('')}</ul>`:'<p class="muted">Chưa có điểm nổi bật – đừng nản, hãy xem phần việc cần làm bên dưới.</p>'}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🛠️ Em tự đánh giá</h3>
+      <p class="muted" style="margin-top:-6px">Tích vào những điều em <b>đã có</b>. Hãy trung thực – kết quả cập nhật ngay.</p>
+      <h4 class="rh4">Kỹ năng – phẩm chất ngành cần</h4>
+      ${c.s.map((s,j)=>`<label class="chk"><input type="checkbox" data-s="${j}" ${chk.s.includes(j)?'checked':''}> ${esc(s)}</label>`).join('')}
+      <h4 class="rh4">Điều kiện đặc thù của ngành</h4>
+      ${R.reqs.map((q,j)=>`<label class="chk ${q.hard?'hard':''}"><input type="checkbox" data-q="${j}" ${chk.q.includes(j)?'checked':''}> ${q.hard?'<b>Bắt buộc:</b> ':''}${esc(q.t)}</label>`).join('')}
+    </div>
+
+    <div class="card plan keep">
+      <h3>🗺️ Em cần làm gì để đáp ứng ngành này?</h3>
+      ${R.gaps.length?`<div class="gaps">${R.gaps.sort((p,q)=>(q.hard?1:0)-(p.hard?1:0)).map(g=>`<div class="gap ${g.hard?'hard':''}"><div class="gi">${g.ico}</div><div><div>${g.t}</div><div class="muted">👉 ${g.a}</div></div></div>`).join('')}</div>`:'<div class="alert ok">Tuyệt vời! Em đã đáp ứng đầy đủ các tiêu chí. Hãy duy trì kết quả học tập và tìm hiểu kỹ đề án tuyển sinh của các trường.</div>'}
+      <div class="aibox"><h4>🤖 Lưu ý về AI: <span class="badge ${a.cls}">${a.ic} ${a.t}</span></h4><p style="margin:0">${esc(a.note)}</p></div>
+      ${alt.length?`<h4 class="rh4">💡 Ngành gần với ngành em thích nhưng hợp với em hơn</h4>
+        <div>${alt.map(o=>`<span class="pill link" data-alt="${o.j}">${esc(o.x.n)} · ${o.s}%</span>`).join('')}</div>
+        <p class="muted" style="margin-top:6px">Đây là gợi ý để em cân nhắc thêm, không phải để em từ bỏ ước mơ. Chạm vào ngành để kiểm tra.</p>`:''}
+      <div class="disclaimer">Mức sẵn sàng tính từ: sở thích 25%, thế mạnh trí tuệ 10%, môn học 30%, giá trị 10%, kỹ năng 15%, điều kiện đặc thù 10%. Kết quả dựa trên tự đánh giá nên chỉ mang tính tham khảo – điều kiện tuyển sinh cụ thể phải xem đề án của từng trường. Ước mơ và nỗ lực có thể thay đổi kết quả này!</div>
+      <div class="credit">Công cụ “Khám phá nghề nghiệp phù hợp” – Người biên soạn: ThS. Dương Thị Thu Hiền, Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk · ĐT: 035.3036.999</div>
+    </div>
+    <div class="row noprint" style="justify-content:center">
+      <button class="btn" id="rPrint">🖨️ In / Lưu PDF</button>
+      <button class="btn ghost" id="rDet">📄 Xem chi tiết ngành</button>
+      <button class="btn ghost" id="rBack">← Quay lại</button>
+    </div>`;
+    $$('#rBody input[type=checkbox]').forEach(b=>b.onchange=()=>{
+      const key=b.dataset.s!=null?'s':'q', j=+(b.dataset.s??b.dataset.q);
+      chk[key]=b.checked?[...new Set([...chk[key],j])]:chk[key].filter(x=>x!==j);
+      ALL[c.n]=chk; LS.set('hn_ready',ALL); const y=window.scrollY; draw(); window.scrollTo(0,y);
+    });
+    $$('#rBody [data-alt]').forEach(b=>b.onclick=()=>go(()=>renderReady(+b.dataset.alt, back)));
+    $('#rPrint').onclick=()=>window.print();
+    $('#rDet').onclick=()=>go(()=>renderDetail(i, ()=>renderReady(i, back)));
+    $('#rBack').onclick=()=>go(back);
+  };
+  draw();
+}
+
 const SCHOOL_NOTE = 'Danh sách trường chỉ mang tính tham khảo, chưa đầy đủ. Tên trường, ngành, tổ hợp và chỉ tiêu có thể thay đổi – luôn kiểm tra đề án tuyển sinh năm hiện hành.';
 
 let libF = {q:'', g:'', t:'', sort:'fit'};
@@ -1501,6 +1709,7 @@ function renderDetail(i, back){
     <div class="lhead"><span class="gico" style="width:52px;height:52px;font-size:28px;border-radius:16px" aria-hidden="true">${GICON[c.g]||'💼'}</span><div style="flex:1"><h2>${esc(c.n)}</h2><div class="badges">${tvBadge(c.tv)}${aiBadge(c)}</div></div></div>
     <p class="muted">${esc(c.g)} · Mã Holland <b>${c.c}</b> (${c.c.split('').map(l=>TYPES[l].ten).join(' – ')})</p>
     <p>${esc(c.d)}</p>
+    <div class="rcta noprint"><div style="flex:1;min-width:200px"><b>🎯 Em thích ngành này?</b><div class="muted">Kiểm tra xem em đã đáp ứng được yêu cầu của ngành chưa và cần chuẩn bị gì.</div></div><button class="btn" id="dReady">Kiểm tra mức sẵn sàng</button></div>
     ${s?`<div class="alert ${s.score>=60?'ok':'warn'}"><b>Mức phù hợp với bạn: ${s.score}% · ${matchLabel(s.score)}</b>${s.why.length?'<br>✔ '+esc(s.why.join(' · ')):''}${s.weak.length?`<br>⚠ Cần cải thiện: ${s.weak.map(shortSub).join(', ')}`:''}</div>`:`<div class="alert info noprint">Làm bài khảo sát để biết ngành này phù hợp với bạn đến mức nào.</div>`}
     <div class="dgrid" style="margin-top:14px">
       <div class="dsec"><h4>Công việc cụ thể</h4>${li(c.cv)}</div>
@@ -1520,6 +1729,7 @@ function renderDetail(i, back){
   $('#dBack').onclick=()=>go(back);
   $('#dPrint').onclick=()=>window.print();
   $('#dCmp').onclick=()=>{ toggleCmp(c.n); renderDetail(i, back); };
+  $('#dReady').onclick=()=>go(()=>renderReady(i, ()=>renderDetail(i, back)));
 }
 
 function renderCompare(back){
