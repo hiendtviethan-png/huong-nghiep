@@ -733,6 +733,10 @@ function renderWelcome(){
       ${last?`<button class="btn ghost" id="bLast">📄 Xem kết quả gần nhất</button>`:''}
     </div>
   </div>
+  <div class="rcta" style="margin:0 0 18px">
+    <div style="flex:1;min-width:200px"><b>🎯 Em đã có ngành mơ ước? <span class="badge ai0">Mới</span></b><div class="muted">Kiểm tra mức sẵn sàng: em đáp ứng yêu cầu của ngành đến đâu (môn học, kỹ năng, sức khỏe, năng khiếu…) và cần chuẩn bị gì.</div></div>
+    <button class="btn" id="bReadyW">Kiểm tra ngành em thích →</button>
+  </div>
   <div class="steps">
     <div class="step"><div class="ico" style="background:#dbeafe">🎯</div><b>Sở thích</b><span class="muted">24 câu theo mô hình Holland</span></div>
     <div class="step"><div class="ico" style="background:#e0f2fe">🧠</div><b>Thế mạnh</b><span class="muted">8 loại trí thông minh</span></div>
@@ -749,10 +753,6 @@ function renderWelcome(){
   <div class="card">
     <div class="feat"><div class="ico" style="background:#dbeafe">🔎</div><div style="flex:1"><b>Thư viện nghề nghiệp</b><p class="muted" style="margin:2px 0 0">${CAREERS.length} ngành thuộc ${GROUPS.length} lĩnh vực: công việc, nơi làm việc, triển vọng, môn học, tổ hợp, trường đào tạo. So sánh tối đa 3 ngành.</p></div></div>
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="bLibW">Mở thư viện nghề nghiệp →</button></div>
-  </div>
-  <div class="card">
-    <div class="feat"><div class="ico" style="background:#dcfce7">🎯</div><div style="flex:1"><b>Em đã có ngành mơ ước?</b><p class="muted" style="margin:2px 0 0">Kiểm tra mức sẵn sàng: em đáp ứng yêu cầu của ngành đến đâu (môn học, kỹ năng, điều kiện sức khỏe, năng khiếu…) và cần chuẩn bị gì.</p></div></div>
-    <div class="row" style="margin-top:14px"><button class="btn ghost" id="bReadyW">Kiểm tra ngành em thích →</button></div>
   </div>
   <div class="card">
     <div class="feat"><div class="ico" style="background:#e0e7ff">🤖</div><div style="flex:1"><b>Nghề nghiệp trong thời đại AI</b><p class="muted" style="margin:2px 0 0">Nghề nào tăng, nghề nào giảm đến năm 2032 theo báo cáo của Diễn đàn Kinh tế Thế giới (WEF)? Mỗi ngành đều có nhãn tác động của AI và 7 kỹ năng tương lai bạn cần rèn luyện.</p></div></div>
